@@ -1,0 +1,29 @@
+# runtime state and data (created by the engine; never commit your own trading data)
+*.jsonl
+paper_portfolio.json
+claude_portfolio.json
+*_cooldown.json
+cooldown_tracker.json
+performance_metrics.json
+last_eval.json
+live_candidates.json
+oi_history.json
+last_scan.json
+.engine.lock
+.cache/
+snapshots/
+backup_*/
+*.log
+*.out
+
+# python / editor
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+
+# secrets, just in case
+.env
+*.key
+*.pem

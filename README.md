@@ -1,0 +1,89 @@
+﻿# paper-trading-lab
+
+> **Work in progress.** This is an early, basic experiment, not a finished product. Expect rough edges, missing features and breaking changes.
+>
+> **Paper trading only.** Nothing here places real orders, holds keys or touches real money. It is **not financial advice** and the strategies are **not proven profitable**. Do not use it to trade real funds.
+
+A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "€100 → €1,000" paper challenge, and grew into:
+
+| Piece | File | What it does |
+|---|---|---|
+| Rules engine | `paper_engine.py` | Deterministic scan / entry / exit loop for one paper account. Run it every 5 minutes. No LLM needed. |
+| Discretionary desk | `claude_trader.py` | CLI for a *second* paper account where a human (or an AI assistant) enters trades with a written thesis. Exits are still managed by the engine tick. |
+| Scanner | `fast_scanner.py` | Optional: pulls public Hyperliquid leaderboard / fills to flag "elite wallet" confluence (a small score bonus). |
+| Backtest | `backtest.py` | Replays the engine's exact rules on historical candles and compares variants. |
+| Dashboard | `dashboard/` | Local, dark-mode web control panel: both accounts side by side, open positions with a live chart and a plain-language "why taken / why held", decision feed, equity curve, logs. Phone-friendly. |
+
+## Quick start
+
+Requirements: Python 3.10+ and `pip install -r requirements.txt` (only `requests`). Tested on Windows 11 only.
+
+```bash
+# 1. one engine tick (prints events only; prints nothing when idle). State files are created next to the code.
+python paper_engine.py
+python paper_engine.py --dry        # evaluate everything, write nothing
+python paper_engine.py --report     # account summary
+
+# 2. run it on a schedule (every 5 minutes) with cron / Windows Task Scheduler. Example wrapper for the Hermes agent scheduler: examples/
+
+# 3. the dashboard (http://127.0.0.1:8765)
+python dashboard/server.py          # or: powershell -File dashboard/start_dashboard.ps1
+
+# 4. backtest the live rules on the last 50 days of the 20 most liquid perps (takes ~1 minute)
+python backtest.py 50 20
+
+# 5. optional second account
+python claude_trader.py scan
+python claude_trader.py open SOL SHORT --sl 58.75 --tp1 55.3 --tp2 53.3 --thesis "why" --setup fade --counter "evidence if against the 4H trend"
+python claude_trader.py status
+```
+
+Set `TRADING_LAB_DIR` to keep state files somewhere else.
+
+## How the rules engine decides
+
+Hyperliquid perps, paper fills with fees (0.045%/side), slippage (0.03%/side) and funding.
+
+1. **Universe:** liquid perps (>= $5M 24h volume, >= $8M open interest): the top 6 plus the 10 biggest movers.
+2. **Trend filters:** 1H EMA20/50 trend sets the direction, the **4H trend must agree**, BTC's 1H trend and **BTC's 4H trend must not oppose**.
+3. **Trigger (15m):** a pullback to the EMA20 with RSI in range, or a 20-bar breakout on volume.
+4. **Stop and targets:** ATR/swing stop (0.8-4%), TP1 1.5R sells half and moves the stop to breakeven, TP2 3R. A net R:R gate (after costs) and a points score gate the entry.
+5. **Risk:** 2% of equity per trade (1.5% above a 600 balance), max 3x leverage per position, max 3 open and max 2 in the same direction, 12h time stop, cooldown after 2 losses, 24h / week / month loss limits, hard stop at 60% of starting equity.
+
+Every evaluation (including every "no") is logged with a reason code and the numbers behind it (`decisions.jsonl`), and shown in the dashboard.
+
+## Honest results so far
+
+- **There are no live results worth quoting.** Only a couple of paper trades have run; none had closed when this was written.
+- **Backtest (50 days, 20 coins, 15m candles, fees included):**
+  - the original rules had **no edge** (about -0.02R per trade, profit factor 0.96);
+  - adding the 4H-trend and BTC-4H filters gave about **+0.10R per trade, profit factor ~1.2**, positive in both halves of the period;
+  - widening the trade limits made results *worse*, so they were not changed;
+  - an equity simulation at 2-3% risk per trade still showed **30-45% drawdowns** for a small gain. Do not expect anything like 10x.
+- **Backtest caveats:** one market regime (mostly falling), no whale/open-interest bonuses (not available historically), funding assumed neutral, today's top-volume coins (survivorship), stops assumed to hit before targets inside the same candle, and the filters were chosen after looking at this same data (the half-by-half check reduces, but does not remove, that risk).
+- In that sample **long signals lost money** (about -0.5R) while shorts made it. That is probably the regime, not a rule, but it is unresolved.
+
+## Dashboard notes
+
+- Binds to `127.0.0.1` by default and has **no login**. Do not expose it to the internet.
+- `PANEL_REMOTE=1` also accepts connections from the **Tailscale range (100.64.0.0/10) only**, strictly **read-only** (control buttons hidden, `POST` refused). You still need a firewall rule allowing that range on the port.
+- The "Qwen / model health" panel reads a local Ollama and Hermes agent if you have them and **degrades gracefully if you don't**; the trading sections work on their own.
+- Control buttons: *force scan* and *emergency close* act on this project's paper accounts only. *Pause/resume* control the Hermes scheduler job and do nothing useful without Hermes.
+
+## Known limitations / TODO
+
+- Windows-centric helpers (`nvidia-smi`, `tasklist`, PowerShell) in the dashboard's health panel; Linux/macOS untested.
+- Paper-fill model is simple (mid price + fixed slippage, no order book, no partial fills, no liquidation engine).
+- No automated tests beyond an informal accounting check; no CI.
+- The discretionary desk's CLI is rough, and it's the part most likely to change.
+- Strategy parameters live in `CFG` at the top of `paper_engine.py`; there is no config file yet.
+- Ideas not done: trailing stops, per-regime rules, proper walk-forward testing, longer backtests.
+
+## Disclaimer
+
+Educational / research code, provided as is, with no warranty. Trading leveraged derivatives is risky and most people lose money. Nothing here is investment advice.
+
+## License
+
+MIT, see `LICENSE`.
+
