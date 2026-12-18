@@ -27,3 +27,4 @@ __pycache__/
 .env
 *.key
 *.pem
+panel_history.jsonl

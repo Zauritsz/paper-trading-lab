@@ -174,11 +174,22 @@ def log_stats():
         now = datetime.now()
         h1 = h24 = rep = 0
         last_to = None
+        hb = {"timeouts": [0] * 24, "slow": [0] * 24, "loops": [0] * 24}
+
+        def hidx(ts):
+            try:
+                a = (now - datetime.strptime(ts, "%Y-%m-%d %H:%M:%S")).total_seconds()
+            except ValueError:
+                return None
+            return 23 - int(a // 3600) if 0 <= a < 86400 else None
         for m in ep.finditer(errs):
             try:
                 age = (now - datetime.strptime(m[1], "%Y-%m-%d %H:%M:%S")).total_seconds()
             except ValueError:
                 continue
+            hi = hidx(m[1])
+            if hi is not None:
+                hb["loops" if "repetition" in m[2] else "timeouts"][hi] += 1
             if age <= 86400:
                 h24 += 1
                 last_to = m[1]
@@ -187,11 +198,99 @@ def log_stats():
             if age <= 3600:
                 h1 += 1
         slow = [c for c in calls if c["lat"] > 60 and (now - datetime.strptime(c["ts"], "%Y-%m-%d %H:%M:%S")).total_seconds() <= 86400]
-        return {"last": last, "tok_s": tps, "ttfb_watchdog_s": int(ttfb[-1][1]) if ttfb else None,
+        for c in calls:
+            if c["lat"] > 60:
+                hi = hidx(c["ts"])
+                if hi is not None:
+                    hb["slow"][hi] += 1
+        recent50 = [{"ts": c["ts"][11:], "lat": c["lat"], "tin": c["tin"], "tps": round(c["tout"] / c["lat"], 1) if c["tout"] >= 20 and c["lat"] > 0 else None} for c in calls[-50:]]
+        return {"calls50": recent50, "hourly": hb, "last": last, "tok_s": tps, "ttfb_watchdog_s": int(ttfb[-1][1]) if ttfb else None,
                 "timeouts_1h": h1, "timeouts_24h": h24, "repetition_loops_24h": rep, "last_timeout": last_to,
                 "slow_calls_24h": len(slow), "calls_seen": len(calls),
                 "avg_prompt_tokens": int(sum(c["tin"] for c in calls[-40:]) / max(1, len(calls[-40:]))) if calls else None}
     return cached("logstats", 5, f)
+
+
+# ----------------------------------------------------------------------------- rolling history (tiny ring buffer, persisted)
+HIST_FILE = LAB / "panel_history.jsonl"
+HIST_MAX = 2880  # 24 h at one sample per 30 s
+_hist, _ticks, _hlock = [], [], threading.Lock()
+
+
+def _hist_load():
+    for r in jsonl(HIST_FILE, tail=HIST_MAX + 800):
+        if "tick" in r:
+            _ticks.append(int(r["tick"]))
+        elif "t" in r:
+            _hist.append(r)
+    del _hist[:-HIST_MAX]
+    del _ticks[:-400]
+    if not _ticks:  # first run: rebuild recent scan ticks from the decision log (decisions of one tick are seconds apart)
+        last = 0
+        for r in jsonl(LAB / "decisions.jsonl", tail=3500):
+            t = int(r.get("ts") or 0)
+            if t and t - last > 120:
+                _ticks.append(t)
+            last = t or last
+        del _ticks[:-400]
+
+
+def _hist_append(rec):
+    try:
+        with open(HIST_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+    except OSError:
+        pass
+
+
+def sampler():
+    n = 0
+    last_tick = _ticks[-1] if _ticks else 0
+    while True:
+        try:
+            now = int(time.time())
+            g, r = gpu(), ram()
+            rec = {"t": now, "v": round(g["used_mb"] / 1024, 2), "vt": round(g["total_mb"] / 1024, 1),
+                   "r": round(r["used_gb"], 2), "rt": round(r["total_gb"], 1)}
+            with _hlock:
+                _hist.append(rec)
+                del _hist[:-HIST_MAX]
+            _hist_append(rec)
+            lt = int((jload(LAB / "performance_metrics.json", {}) or {}).get("last_tick_ts") or 0)
+            if lt and lt != last_tick:
+                last_tick = lt
+                with _hlock:
+                    _ticks.append(lt)
+                    del _ticks[:-400]
+                _hist_append({"tick": lt})
+            n += 1
+            if n % 400 == 0 and HIST_FILE.exists() and HIST_FILE.stat().st_size > 700_000:  # keep the file small
+                with _hlock:
+                    keep = list(_hist)
+                    tk = list(_ticks)
+                with open(HIST_FILE, "w", encoding="utf-8") as f:
+                    for x in keep:
+                        f.write(json.dumps(x) + "\n")
+                    for x in tk:
+                        f.write(json.dumps({"tick": x}) + "\n")
+        except Exception:
+            pass
+        time.sleep(30)
+
+
+def history(hours):
+    hours = max(1, min(int(hours), 24))
+    cut = time.time() - hours * 3600
+    with _hlock:
+        s = [x for x in _hist if x["t"] >= cut]
+        tk = [t for t in _ticks if t >= time.time() - 6 * 3600]
+    step = max(1, len(s) // 160)
+    pts = []
+    for i in range(0, len(s), step):
+        ch = s[i:i + step]
+        pts.append([ch[-1]["t"], round(sum(c["v"] for c in ch) / len(ch), 2), round(sum(c["r"] for c in ch) / len(ch), 2)])
+    last = s[-1] if s else {}
+    return {"hours": hours, "pts": pts, "vt": last.get("vt"), "rt": last.get("rt"), "ticks": tk[-80:], "now": int(time.time())}
 
 
 def show_model(name):
@@ -699,6 +798,8 @@ class H(BaseHTTPRequestHandler):
                     return self._send(400, {"error": "bad request"})
                 pl = chart_payload(ac, coin)  # only coins with an OPEN position in that account are served
                 return self._send(200 if pl else 404, pl or {"error": "no open position"})
+            if u.path == "/api/history":
+                return self._send(200, history(q.get("h", 6)))
             if u.path == "/api/logs":
                 return self._send(200, {"lines": get_logs(q.get("src", "agent"), q.get("n", 200), q.get("errors_only") == "1")})
             return self._send(404, {"error": "not found"})
@@ -724,6 +825,11 @@ class H(BaseHTTPRequestHandler):
 
 
 def main():
+    try:
+        _hist_load()
+    except Exception:
+        pass
+    threading.Thread(target=sampler, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0" if REMOTE else "127.0.0.1", PORT), H)
     srv.daemon_threads = True
     print(f"Control panel: http://127.0.0.1:{PORT}   (Ctrl+C to stop)")

@@ -415,6 +415,19 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 .rawrow{margin-top:10px;text-align:right}.rawrow .xbtn,.mh .xbtn{opacity:.7;font-size:12px}
 .mh{padding:14px;overflow:auto}.mh pre{margin:8px 0 0;padding:10px;border:1px solid #2a0c16;border-radius:10px;font-size:11px;white-space:pre-wrap;overflow:auto;max-height:40vh}
 @media(max-width:760px){.tgt{grid-template-columns:auto 1fr}.tgt .amt{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}.tgt .amt small{display:inline}}
+
+/* ---------- system graphs ---------- */
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.gc{padding:12px 14px 10px;border:1px solid #2a0c16;border-radius:14px;background:linear-gradient(160deg,#12060b,#050203);min-width:0}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}.gh b{font-weight:600}
+.gc svg{width:100%;height:84px;display:block}
+.gl{stroke:#2a0c16;stroke-width:1}.gt{stroke:#ff5d6c;stroke-width:1;stroke-dasharray:4 3;opacity:.8}.gx{fill:#a08589;font:9px var(--ui)}
+.gk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:var(--soft)}.gk i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.gempty{height:84px;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:12.5px;text-align:center}.gempty.ok{color:#2ee08a}
+.seg2{display:inline-flex;gap:2px}.seg2 button{min-height:26px;padding:0 10px;font-size:12px;border-radius:14px;background:#0d0508}.seg2 button.on{background:#3a1020;color:#fff;border-color:var(--wine2)}
+.mt{margin:8px 0 12px}.mh2{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.mbar{position:relative;height:12px;border-radius:7px;background:#14070c;border:1px solid #2a0c16;overflow:hidden}.mbar i{position:absolute;left:0;top:0;bottom:0;transition:width .6s}.mbar s{position:absolute;top:0;bottom:0;width:1px;background:#ffffff44}
+@media(max-width:760px){.gg{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
 <body>
@@ -432,7 +445,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 <main>
   <section class="c12" data-tab="over" id="hero">
     <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
-      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v10</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
+      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v11</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
     </div>
   </section>
   <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what each one is doing right now</span></h2>
@@ -470,6 +483,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
   </section>
 
   <section class="c4" data-tab="sys"><h2>Qwen 4 &amp; system health <span class="r mu" id="mver"></span></h2>
+    <div class="pad gr" id="graphs"></div>
     <div class="pad" id="health"></div>
   </section>
 
@@ -567,7 +581,7 @@ function render(){
     K('Max drawdown',n(a.max_dd_pct)+'%','closed + live equity',a.max_dd_pct<-5?'rd':'')+
     K('Trades',`${a.n}`,`${t.positions.length} open${ACC==='qwen'?' · '+(t.metrics.total_ticks||0)+' ticks':''}`)+
     K('Capital in use',n(t.margin_pct,1)+'%',`margin ${cur()}${n(t.margin_used,0)} · ${n(Math.max(0,100-t.margin_pct),1)}% idle · notional ${cur()}${n(t.exposure_usd,0)} (${n(t.exposure_usd/t.equity,1)}x)`);
-  kpiFlash();renderPositions(t);renderFeed();renderHealth();renderEquity(a);renderBreakdown(a);renderTrades(t);renderCfg();renderH2H();renderNotes();renderCards();renderLive();
+  kpiFlash();renderGraphs();renderPositions(t);renderFeed();renderHealth();renderEquity(a);renderBreakdown(a);renderTrades(t);renderCfg();renderH2H();renderNotes();renderCards();renderLive();
   $('#mver').textContent=m.version?'ollama '+m.version:'';
 }
 
@@ -630,6 +644,62 @@ function renderHealth(){
     kv('Last tick result',esc(p.last_tick_result||'–'))+
     (p.jobs||[]).filter(x=>x.id!==j.id).map(x=>kv(esc(x.name),`${x.enabled?'on':'off'} · ${esc(x.last_status||'-')}`)).join('');
 }
+
+// ================= system graphs (plain SVG, no library) =================
+let HIST=null,HR=6,LATMODE='lat',GSIG='';
+async function histTick(){if(document.hidden)return;try{const r=await fetch('/api/history?h='+HR,{cache:'no-store'});if(r.ok){HIST=await r.json();GSIG='';if(S)renderGraphs()}}catch(e){}}
+setInterval(histTick,30000);setTimeout(histTick,1200);
+function svgLine(series,{w=320,h=84,max=100,ymin=0,thr=null,fmt=v=>v}={}){
+  const all=series.flatMap(s=>s.d.map(p=>p[0]));if(!all.length)return `<div class="gempty">collecting data…</div>`;
+  const t0=Math.min(...all),t1=Math.max(...all)||t0+1,X=t=>6+(t-t0)/Math.max(1,t1-t0)*(w-12),Y=v=>h-14-(Math.min(max,Math.max(ymin,v))-ymin)/(max-ymin)*(h-22);
+  let g=[25,50,75].map(p=>`<line x1="6" x2="${w-6}" y1="${Y(ymin+(max-ymin)*p/100)}" y2="${Y(ymin+(max-ymin)*p/100)}" class="gl"/>`).join('');
+  if(thr!=null)g+=`<line x1="6" x2="${w-6}" y1="${Y(thr)}" y2="${Y(thr)}" class="gt"/>`;
+  g+=series.map(s=>{const pts=s.d.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');return `<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="1.8" stroke-linejoin="round"/>`}).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img">${g}</svg>`}
+function svgBars(vals,{w=320,h=84,max=null,colors=null,thr=null,lab=['','']}={}){
+  const mx=max||Math.max(1e-9,...vals.map(v=>Array.isArray(v)?v.reduce((a,b)=>a+b,0):v)),bw=(w-12)/vals.length,Y=v=>h-16-v/mx*(h-24);let g='';
+  if(thr!=null)g+=`<line x1="6" x2="${w-6}" y1="${Y(thr)}" y2="${Y(thr)}" class="gt"/>`;
+  vals.forEach((v,i)=>{const x=6+i*bw;if(Array.isArray(v)){let acc=0;v.forEach((q,k)=>{if(q>0)g+=`<rect x="${(x+1).toFixed(1)}" y="${Y(acc+q).toFixed(1)}" width="${Math.max(1,bw-2).toFixed(1)}" height="${(q/mx*(h-24)).toFixed(1)}" fill="${colors[k]}"/>`;acc+=q})}
+    else if(v!=null){const c=typeof colors==='function'?colors(v,i):colors||'#d9647d';g+=`<rect x="${(x+.5).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${Math.max(1,v/mx*(h-24)).toFixed(1)}" fill="${c}"/>`}});
+  g+=`<text x="6" y="${h-3}" class="gx">${lab[0]}</text><text x="${w-6}" y="${h-3}" text-anchor="end" class="gx">${lab[1]}</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img">${g}</svg>`}
+const meter=(label,val,txt,warn,bad)=>{const p=Math.min(100,val),c=val>=bad?'#ff5d6c':val>=warn?'#f2b134':'#2ee08a';return `<div class="mt"><div class="mh2"><span>${label}</span><b style="color:${c}">${txt}</b></div><div class="mbar"><i style="width:${p}%;background:${c}"></i><s style="left:${Math.min(99,warn)}%"></s><s style="left:${Math.min(99,bad)}%"></s></div></div>`};
+function renderGraphs(){
+  const el=$('#graphs');if(!el||!S)return;
+  const m=S.model,l=m.log||{},last=l.last,ld=m.loaded,ctx=(ld&&ld.context_length)||(m.configured&&m.configured.num_ctx)||null,p=S.pipeline;
+  const sig=[HIST&&HIST.now,l.calls50&&l.calls50.length&&l.calls50[l.calls50.length-1].ts,LATMODE,HR,last&&last.tin,ctx,p.engine_age_s>>4,p.scanner_age_s>>5,(l.timeouts_24h||0)+'/'+(l.slow_calls_24h||0)].join('|');
+  if(sig===GSIG)return;GSIG=sig;
+  // 1) memory
+  let mem='<div class="gempty">collecting data…</div>',vtxt='',rtxt='';
+  if(HIST&&HIST.pts.length>1){const vt=HIST.vt||8,rt=HIST.rt||32,lp=HIST.pts[HIST.pts.length-1];
+    mem=svgLine([{c:'#d9647d',d:HIST.pts.map(x=>[x[0],x[1]/vt*100])},{c:'#8fd3ff',d:HIST.pts.map(x=>[x[0],x[2]/rt*100])}],{max:100});
+    vtxt=`${n(lp[1],1)} / ${n(vt,1)} GB`;rtxt=`${n(lp[2],1)} / ${n(rt,1)} GB`}
+  // 2) latency / tokens per second
+  const c50=l.calls50||[];let lat='<div class="gempty">no calls in the log yet</div>';
+  if(c50.length){const lab=[c50[0].ts.slice(0,5),c50[c50.length-1].ts.slice(0,5)];
+    if(LATMODE==='lat')lat=svgBars(c50.map(c=>c.lat),{max:Math.max(70,...c50.map(c=>c.lat))*1.05,thr:60,colors:v=>v>60?'#ff5d6c':v>30?'#f2b134':'#d9647d',lab});
+    else{const tp=c50.filter(c=>c.tps!=null);lat=tp.length?svgBars(c50.map(c=>c.tps),{colors:'#8fd3ff',lab}):'<div class="gempty">no token data</div>'}}
+  const slowN=c50.filter(c=>c.lat>60).length,avgL=c50.length?c50.reduce((a,c)=>a+c.lat,0)/c50.length:null;
+  // 3) context gauge
+  const cp=last&&ctx?last.tin/ctx*100:null,ctxH=cp!=null?meter('Context used',cp,`${n(last.tin,0)} / ${n(ctx,0)} (${n(cp,0)}%)`,70,85):'<div class="gempty">no context data</div>';
+  // 4) 24h errors
+  const hb=l.hourly,hbv=hb?hb.timeouts.map((_,i)=>[hb.timeouts[i],hb.slow[i],hb.loops[i]]):null,tot=hb?[hb.timeouts,hb.slow,hb.loops].map(a=>a.reduce((x,y)=>x+y,0)):[0,0,0];
+  const errs=hbv?(tot.some(x=>x)?svgBars(hbv,{colors:['#ff5d6c','#f2b134','#c58bff'],lab:['24h ago','now']}):'<div class="gempty ok">no timeouts, slow calls or loops in the last 24 h</div>'):'';
+  // 5) tick cadence
+  let cad='<div class="gempty">collecting data…</div>',ticksN=0,late=0;
+  if(HIST&&HIST.ticks&&HIST.ticks.length>2){const tk=HIST.ticks,gaps=tk.slice(1).map((t,i)=>t-tk[i]);ticksN=tk.length;late=gaps.filter(g=>g>600).length;
+    cad=svgBars(gaps,{max:Math.max(660,...gaps)*1.05,thr:360,colors:v=>v>600?'#ff5d6c':v>420?'#f2b134':'#2ee08a',lab:[tm(tk[0]).slice(0,5),tm(tk[tk.length-1]).slice(0,5)]})}
+  const age=p.engine_age_s,wage=p.scanner_age_s,j=p.job||{};
+  el.innerHTML=`<div class="gg">
+   <div class="gc"><div class="gh"><b>Memory</b><span class="seg2"><button data-hr="1" class="${HR===1?'on':''}">1h</button><button data-hr="6" class="${HR===6?'on':''}">6h</button><button data-hr="24" class="${HR===24?'on':''}">24h</button></span></div>${mem}<div class="gk"><span><i style="background:#d9647d"></i>GPU memory ${vtxt||'–'}</span><span><i style="background:#8fd3ff"></i>RAM ${rtxt||'–'}</span></div></div>
+   <div class="gc"><div class="gh"><b>Last ${c50.length||50} model calls</b><span class="seg2"><button data-lm="lat" class="${LATMODE==='lat'?'on':''}">Seconds</button><button data-lm="tps" class="${LATMODE==='tps'?'on':''}">Tokens/s</button></span></div>${lat}<div class="gk"><span>${LATMODE==='lat'?`red line = 60 s limit \u2022 ${slowN} slow of ${c50.length} \u2022 avg ${avgL!=null?n(avgL,1)+' s':'–'}`:`now ${l.tok_s?n(l.tok_s,1):'–'} tokens/s`}</span></div></div>
+   <div class="gc"><div class="gh"><b>Context window</b></div>${ctxH}<div class="gk"><span>green below 70% \u2022 amber 70\u201385% \u2022 red above 85% (timeout risk)</span></div></div>
+   <div class="gc"><div class="gh"><b>Problems per hour, last 24 h</b></div>${errs}<div class="gk"><span><i style="background:#ff5d6c"></i>timeouts ${tot[0]}</span><span><i style="background:#f2b134"></i>slow calls ${tot[1]}</span><span><i style="background:#c58bff"></i>loops ${tot[2]}</span></div></div>
+   <div class="gc"><div class="gh"><b>Scan rhythm</b><span class="mu">gap between scans${ticksN?', '+late+' late':''}</span></div>${cad}<div class="gk"><span>green = on time (about every 6 min) \u2022 red = over 10 min \u2022 errors in a row: <b class="${j.failure_streak?'rd':''}">${j.failure_streak??'–'}</b></span></div></div>
+   <div class="gc"><div class="gh"><b>Data freshness</b></div>${age!=null?meter('Last scan',age/900*100,dur(age)+' ago',47,100):''}${wage!=null?meter('Whale scanner data',wage/1800*100,dur(wage)+' old',80,100):''}<div class="gk"><span>bars fill toward the stale limit (scan 15 min, whale data 30 min)</span></div></div>
+  </div>`;
+}
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hr]');if(h){HR=+h.dataset.hr;HIST=null;GSIG='';histTick();renderGraphs();return}const m=e.target.closest('[data-lm]');if(m){LATMODE=m.dataset.lm;GSIG='';renderGraphs()}});
 function renderCountdown(){renderHealth();renderLive()}
 // ---- ASCII centipede v4: roams the WHOLE screen on a fixed overlay (pointer-events:none, so it never blocks or shifts anything)
 const MONO='"Cascadia Code","Cascadia Mono",Consolas,monospace',GLY='01/\\|<>=+*#:%&';
