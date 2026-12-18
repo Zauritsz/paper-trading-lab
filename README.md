@@ -70,6 +70,18 @@ Every evaluation (including every "no") is logged with a reason code and the num
 - The "Qwen / model health" panel reads a local Ollama and Hermes agent if you have them and **degrades gracefully if you don't**; the trading sections work on their own.
 - Control buttons: *force scan* and *emergency close* act on this project's paper accounts only. *Pause/resume* control the Hermes scheduler job and do nothing useful without Hermes.
 
+## Panel highlights
+
+- Red/black theme with an **Agents live** strip: a countdown ring to the engine's next scan, a scanning sweep, a ticker of the latest decisions, and what the discretionary desk is holding.
+- Every open position has a **Trade plan** ladder: stop, entry, now, TP1 and TP2 sorted by price, with the money at stake, the R multiple and the distance from the current price, plus what happens at each level (sell half, move stop to entry, time stop).
+- Animations are CSS-only and switch off when the OS asks for reduced motion.
+
+## Security and privacy
+
+- The server sends `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` and a strict Content-Security-Policy (no outside connections from the page).
+- `python -I scripts/security_check.py` is the pre-publish gate: it fails on state files, API keys/tokens, e-mail addresses, Tailscale device IPs, absolute user paths, the local user name, invisible characters and risky constructs (`eval`, `exec`, `os.system`, `shell=True`, `pickle`). Run it before every push.
+- Never commit your own `*.jsonl`, portfolio, journal or notes files (they are git-ignored).
+
 ## Known limitations / TODO
 
 - Windows-centric helpers (`nvidia-smi`, `tasklist`, PowerShell) in the dashboard's health panel; Linux/macOS untested.
