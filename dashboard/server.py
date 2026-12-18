@@ -540,7 +540,7 @@ def config_state():
 
 def build_state():
     return cached("state", 1.5, lambda: {
-        "ts": time.time(), "model": model_state(), "trading": trading_state(), "pipeline": pipeline_state(),
+        "ts": time.time(), "ui_v": int((HERE / "index.html").stat().st_mtime), "model": model_state(), "trading": trading_state(), "pipeline": pipeline_state(),
         "config": config_state(), "feed": decisions(50),
         "claude": trading_state("claude"), "claude_notes": jsonl(LAB / "claude_notes.jsonl", tail=60)[::-1]})
 
