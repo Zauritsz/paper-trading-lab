@@ -185,6 +185,19 @@ button:hover{border-color:var(--bl);box-shadow:0 0 8px #e5263c55}
   .seg button{font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){.tkin,.sweep,.breath,.pl.now,header::after,.ag::after,.live-dot{animation:none!important}}
+
+/* ---------- centipede hero ---------- */
+:root{--serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;--glow:#e5263c;--glow2:#ff6b6b}
+section>h2{text-transform:none;letter-spacing:.02em;font-size:12px}
+#hero{background:radial-gradient(900px 260px at 50% 55%,#2a0a10 0,#0a0405 70%);border-color:#3a1a20}
+#hero .stage{position:relative;height:300px}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero .ttl{position:absolute;left:22px;top:16px;pointer-events:none;max-width:60%}
+#hero h1{margin:0;font:400 34px/1.1 var(--serif);color:#fff;text-shadow:0 0 18px #e5263c99}
+#hero .sub{margin:6px 0 0;color:var(--m);font-size:12px;line-height:1.45}
+#hero .rd2{position:absolute;right:20px;bottom:14px;display:flex;gap:22px;pointer-events:none;text-align:right}
+#hero .rd2 div{font-size:11px;color:var(--m)}#hero .rd2 b{display:block;font:400 20px/1.2 var(--serif);color:#fff}
+@media(max-width:760px){#hero .stage{height:230px}#hero h1{font-size:23px}#hero .ttl{left:12px;top:10px;max-width:75%}#hero .sub{font-size:11px}#hero .rd2{right:10px;bottom:8px;gap:12px}#hero .rd2 b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -199,6 +212,12 @@ button:hover{border-color:var(--bl);box-shadow:0 0 8px #e5263c55}
 </header>
 <div id="stale">DATA STALE &mdash; no update from the panel backend. Is <b>server.py</b> still running?</div>
 <main>
+  <section class="c12" data-tab="over" id="hero">
+    <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
+      <div class="ttl"><h1>The Centipede</h1><p class="sub" id="cp-sub">The head is the scanner. Every marked segment is an open paper trade, coloured by profit or loss.</p></div>
+      <div class="rd2"><div>Qwen<b id="rd-q">–</b></div><div>Claude<b id="rd-c">–</b></div></div>
+    </div>
+  </section>
   <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what each one is doing right now</span></h2>
     <div class="lv">
       <div class="ag" id="ag-q"><div class="orb"><svg viewBox="0 0 56 56"><circle class="rg0" cx="28" cy="28" r="24"/><circle class="rg1" id="q-ring" cx="28" cy="28" r="24" transform="rotate(-90 28 28)"/></svg><div class="sweep"></div><b id="q-cd">–</b></div>
@@ -393,6 +412,67 @@ function renderHealth(){
     (p.jobs||[]).filter(x=>x.id!==j.id).map(x=>kv(esc(x.name),`${x.enabled?'on':'off'} · ${esc(x.last_status||'-')}`)).join('');
 }
 function renderCountdown(){renderHealth();renderLive()}
+// ---- ASCII centipede (canvas text, ~30 fps, paused when hidden/off-screen; static frame under reduced motion)
+const CP={st:{scan:false,paused:false,pos:[]},t:0,last:0,vis:true,parts:[],rm:matchMedia('(prefers-reduced-motion: reduce)').matches};
+function cpSize(){const cv=$('#cp');if(!cv)return;const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(10,r.width*d);cv.height=Math.max(10,r.height*d);CP.d=d;CP.w=r.width;CP.h=r.height;
+  const N=Math.round(Math.min(70,r.width/14));CP.parts=Array.from({length:N},()=>({x:Math.random()*r.width,y:Math.random()*r.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4}))}
+function cpFit(){const r=$('#cp').getBoundingClientRect();if(r.width>20&&(Math.abs(r.width-CP.w)>1||Math.abs(r.height-CP.h)>1))cpSize()}  // the hero can be display:none at load on phones
+function cpFrame(now){
+  requestAnimationFrame(cpFrame);
+  if(document.hidden||!CP.vis||document.body.dataset.tab!=='over'&&matchMedia('(max-width:760px)').matches)return;
+  if(now-CP.last<33)return;const dt=Math.min(.1,(now-CP.last)/1000);CP.last=now;
+  const st=CP.st,sp=st.paused?.05:st.scan?1.1:.38;if(!CP.rm)CP.t+=dt*sp;
+  cpFit();cpDraw();
+}
+function cpDraw(){
+  const cv=$('#cp');if(!cv||!CP.w)return;const c=cv.getContext('2d'),d=CP.d,W=CP.w,H=CP.h,st=CP.st,t=CP.t;
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
+  // drifting particle web (cheap O(n^2), n<=70)
+  c.lineWidth=.6;const P=CP.parts;
+  for(const p of P){if(!CP.rm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}}
+  for(let i=0;i<P.length;i++){const a=P[i];c.fillStyle='rgba(229,38,60,.55)';c.beginPath();c.arc(a.x,a.y,a.r,0,6.283);c.fill();
+    for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,q=dx*dx+dy*dy;if(q<8100){c.strokeStyle='rgba(229,38,60,'+(.22*(1-q/8100)).toFixed(3)+')';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}}
+  // body path: slow figure-eight, head leads, segments trail along the same curve
+  const N=22,gap=.17,mob=W<520,ax=W*(mob?.36:.34),ay=H*(mob?.17:.27),cx=W/2+(mob?0:W*.08),cy=H*(mob?.6:.5)+(mob?0:6);
+  const at=s=>({x:cx+ax*Math.sin(s*.8),y:cy+ay*Math.sin(s*1.6+.5)});
+  const tradeAt={};st.pos.forEach((p,k)=>{tradeAt[3+k*3]=p});
+  c.textAlign='center';c.textBaseline='middle';
+  for(let i=N-1;i>=0;i--){
+    const s=t-i*gap,p0=at(s),p1=at(s+.02),ang=Math.atan2(p1.y-p0.y,p1.x-p0.x),k=1-i/N*.45,tr=tradeAt[i];
+    const col=st.paused?'#6b4a4f':tr?(tr.u>=0?'#2ee08a':'#ff5d6c'):'#e5263c';
+    c.save();c.translate(p0.x,p0.y);c.rotate(ang);
+    c.shadowColor=tr?col:'#e5263c';c.shadowBlur=(tr?14:8)*(CP.rm?.5:1);
+    // legs: swing between / | \ with a travelling phase
+    c.font=(11*k+3).toFixed(1)+'px "Cascadia Mono",Consolas,monospace';c.fillStyle=st.paused?'#4a3035':'#8f1c2b';
+    const ph=Math.sin(t*(st.scan?16:9)-i*.9),L=ph>.33?'/':ph<-.33?'\\':'|',R=ph>.33?'\\':ph<-.33?'/':'|',off=13*k+3;
+    c.fillText(L,-2,-off);c.fillText(L,5,-off-1);c.fillText(R,-2,off);c.fillText(R,5,off+1);
+    c.font='bold '+(15*k+4).toFixed(1)+'px "Cascadia Mono",Consolas,monospace';c.fillStyle=col;
+    if(i===0){ // head
+      const blink=st.scan&&Math.floor(t*6)%2?'#ffffff':'#ffd0d4';
+      c.fillStyle='#ff6b6b';c.fillText('{',-9,0);c.fillStyle=blink;c.fillText('@@',3,0);c.fillStyle='#ff6b6b';c.fillText('}>',19,0);
+      const sw=Math.sin(t*5)*3;c.fillStyle='#e5263c';c.fillText('\\',30,-9+sw);c.fillText('/',30,9-sw);c.fillText('~',38,-13+sw);c.fillText('~',38,13-sw);
+    }else if(i===N-1){c.fillText('~',0,0);c.fillText('~',-9,Math.sin(t*6)*3)}
+    else c.fillText(tr?'(#)':(i%2?'(0)':'(O)'),0,0);
+    c.restore();
+    if(tr){c.shadowBlur=0;c.font='11px "Cascadia Mono",Consolas,monospace';c.fillStyle=col;const ly=(i/3|0)%2?p0.y+(mob?20:26):p0.y-(mob?20:26);
+      c.fillText((mob?'':(tr.a==='C'?'C ':'Q '))+tr.coin+' '+(tr.u>=0?'+':'')+tr.u.toFixed(2),Math.max(48,Math.min(W-48,p0.x)),ly)}
+  }
+  c.shadowBlur=0;
+}
+function cpData(){ // called from renderLive with live state
+  const q=S.trading,cl=S.claude,j=(S.pipeline.job||{}),age=S.pipeline.engine_age_s;
+  const cd=j.next_run_at?(new Date(j.next_run_at)-Date.now())/1000:null;
+  CP.st.paused=!!(j.name&&!j.enabled)||age==null||age>900;CP.st.scan=!CP.st.paused&&cd!=null&&cd<=2&&cd>-40;
+  CP.st.pos=q.positions.map(p=>({coin:p.coin,u:p.unreal,a:'Q'})).concat(cl.positions.map(p=>({coin:p.coin,u:p.unreal,a:'C'}))).slice(0,6);
+  const f=x=>cur()+n(x.equity)+'  '+sg((x.equity/x.start-1)*100)+'%';
+  $('#rd-q').textContent=f(q);$('#rd-c').textContent=f(cl);
+  $('#cp-sub').textContent=(CP.st.paused?'Engine paused or stale: the centipede is resting. ':CP.st.scan?'Scanning the market now. ':'Crawling: scanner idle until the next tick. ')+CP.st.pos.length+' open trade'+(CP.st.pos.length===1?'':'s')+', each marked segment is one.';
+  cpFit();if(CP.rm)cpDraw();
+}
+(function(){const cv=$('#cp');if(!cv)return;cpSize();addEventListener('resize',()=>{cpSize();if(CP.rm)cpDraw()});
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{CP.vis=e[0].isIntersecting}).observe(cv);
+  requestAnimationFrame(cpFrame)})();
+
 // ---- agents live: DOM built once; only text / dash-offset change each tick, ticker rebuilt only when its content changes (keeps CSS animations running)
 const TKS={};
 function setTicker(id,items){const el=$(id);const key=items.join('|');if(TKS[id]===key)return;TKS[id]=key;
@@ -421,7 +501,7 @@ function renderLive(){
   const wr=ca.positions.length?ca.positions.map(x=>x.coin+' '+(x.unreal>=0?'+':'')+n(x.unreal,2)).join(' · '):'no open trades';
   $('#c-ds').textContent=(ln?`last note ${dur(Date.now()/1000-ln.ts)} ago (${ln.kind}${ln.coin?' '+ln.coin:''})`:'no notes yet')+' · '+wr;
   setTicker('#c-tk',notes.slice(0,8).map(r=>`<span class="tc"><i class="${r.kind==='TRADE'?'E':r.kind==='PASS'?'S':'N'}">${esc(r.kind)}</i> ${r.coin?'<b>'+esc(r.coin)+'</b> ':''}${esc((r.text||'').slice(0,90))}</span>`));
-  $('#live-sub').textContent=`${qa.positions.length+ca.positions.length} open trades across both agents`;
+  cpData();$('#live-sub').textContent=`${qa.positions.length+ca.positions.length} open trades across both agents`;
 }
 
 

@@ -72,6 +72,7 @@ Every evaluation (including every "no") is logged with a reason code and the num
 
 ## Panel highlights
 
+- **The Centipede** hero: a live ASCII centipede on a drifting red particle web. The head is the scanner (it speeds up and flashes while a scan runs, and rests when the engine is paused or stale); every marked segment is an open paper trade, labelled with its coin and P&L and coloured green or red. Canvas-drawn at about 30 fps, paused when hidden or scrolled away, and a still frame under reduced motion.
 - Red/black theme with an **Agents live** strip: a countdown ring to the engine's next scan, a scanning sweep, a ticker of the latest decisions, and what the discretionary desk is holding.
 - Every open position has a **Trade plan** ladder: stop, entry, now, TP1 and TP2 sorted by price, with the money at stake, the R multiple and the distance from the current price, plus what happens at each level (sell half, move stop to entry, time stop).
 - Animations are CSS-only and switch off when the OS asks for reduced motion.
