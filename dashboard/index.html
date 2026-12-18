@@ -317,11 +317,83 @@ tr.click:hover td{background:#3a0f2077}
   header{animation:none}
 }
 @media(prefers-reduced-motion:reduce){header,#hero,header h1,section>h2::after,.k.flash,.ok .dot{animation:none!important}header h1{color:#fff;background:none}}
+
+/* ================= v9 noir console: rail nav, open panels, big numerals ================= */
+:root{--hair:#3a1020;--ink:#f3e6e8;--soft:#b79ba1;--vin:#8a1830;--vin2:#d9647d}
+body{font-family:var(--ui);color:var(--ink)}
+body::after{opacity:.14}
+/* header: a slim bar, not a box */
+header{margin:0;top:0;border-radius:0;border:0;border-bottom:1px solid var(--hair);background:#030102d9;box-shadow:none;animation:none;padding:10px 22px}
+header h1{font:500 17px/1 var(--ui);letter-spacing:0;display:flex;align-items:baseline;gap:7px;background:none;color:var(--ink);-webkit-text-fill-color:currentColor;animation:none}
+header h1 b{font-weight:700}header h1 b:first-child{color:#8fd3ff}header h1 b:nth-child(2){color:#ffb454}
+header h1 small{font-size:12px;color:var(--soft);margin-left:6px;font-weight:400}
+#strip{margin:0;border-radius:0;border:0;border-bottom:1px solid var(--hair);background:#05020388;height:30px}
+/* panels: open, hairline-topped, no boxes */
+main{padding:22px 26px 60px;gap:30px 26px;max-width:1500px;margin:0 auto}
+section{background:none;border:0;border-top:1px solid var(--hair);border-radius:0;box-shadow:none;overflow:visible;padding-top:2px}
+section:hover{box-shadow:none}
+section::before{display:block;content:"";position:absolute;left:0;top:-1px;width:64px;height:2px;background:linear-gradient(90deg,var(--vin2),transparent);border:0;animation:none}
+section::after{display:none}
+section>h2{padding:16px 0 12px;font:600 18px/1.2 var(--ui);color:var(--ink);letter-spacing:0;gap:10px}
+section>h2::before,section>h2::after{display:none}
+section>h2 .r{font:400 12.5px var(--ui);color:var(--soft)}
+.pad,.note,.scroll,.lv{padding-left:0;padding-right:0}
+.note{color:var(--soft);font-size:12.5px;max-width:78ch}
+/* the account numbers: big type, no tiles */
+.prog{margin:2px 0 18px;height:10px}
+.kpis{padding:0 0 6px;gap:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.k{background:none;border:0;border-left:1px solid var(--hair);border-radius:0;padding:4px 20px 6px;overflow:visible}
+.k:first-child{border-left:0;padding-left:0}
+.k::after{display:none}.k:hover{transform:none;border-color:var(--hair)}
+.k .v{font:600 clamp(26px,3.1vw,42px)/1.05 var(--ui);letter-spacing:-.02em;text-shadow:0 0 24px #a31f4088}
+.k .l{font-size:12.5px;color:var(--soft);margin-top:6px}
+.k.flash{animation:kf .95s ease-out;border-radius:8px}
+/* tables: airy */
+th{background:none;color:var(--soft);font:500 12.5px var(--ui);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--hair)}
+td{border-bottom:1px solid #1d0a11;padding:9px 8px}
+tr.click:hover td{background:linear-gradient(90deg,#3a102033,transparent)}
+.ag{background:linear-gradient(135deg,#1a070e,#060203 70%);border:1px solid var(--hair);border-radius:18px}
+button{border-radius:22px}
+/* ------ hero: full-bleed, feathered, text sits on the glow ------ */
+#hero{background:none!important;border:0;border-top:0;animation:none;margin:-22px -26px 0;padding:0}
+#hero::before{display:none}
+#hero .stage{height:clamp(420px,58vh,600px);touch-action:pan-y}
+#hero canvas{-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 38%,transparent 100%)}
+#cf{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#hero .stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 50% 52%,#4a0b2066,transparent 72%)}
+.hstat{left:26px;top:20px;background:#0a030788}
+.hq{left:26px;bottom:24px;gap:30px}
+.hq div{background:none;border:0;backdrop-filter:none;padding:0}
+.hq small{font-size:13px;margin-bottom:2px}
+.hq b{font:600 clamp(30px,4.4vw,60px)/1 var(--ui);letter-spacing:-.025em;text-shadow:0 0 30px #a31f4099}
+/* ------ desktop: left rail nav ------ */
+@media(min-width:1001px){
+  body{padding-left:84px}
+  #bnav{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:84px;z-index:50;justify-content:center;gap:4px;background:linear-gradient(90deg,#050203,#030102);border-right:1px solid var(--hair);padding:0}
+  #bnav button{flex:none;min-height:70px;border-radius:0;background:none;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;box-shadow:none;border:0;position:relative}
+  #bnav button i{font-style:normal;font-size:20px}
+  #bnav button:hover{color:#fff;box-shadow:none}
+  #bnav button.on{color:#fff;background:linear-gradient(90deg,#a31f4044,transparent)}
+  #bnav button.on::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--vin2);box-shadow:0 0 12px var(--vin2)}
+  #bnav .bdg{left:calc(50% + 8px)}
+  header{padding-left:26px}
+}
+@media(max-width:1000px){main{padding:14px 12px 40px;gap:24px}#hero{margin:-14px -12px 0}}
+@media(max-width:760px){
+  header{padding:8px 12px}header h1 small{display:none}
+  #hero .stage{height:380px}
+  .hstat{left:12px;top:12px}.hq{left:12px;bottom:14px;gap:18px}
+  .k{padding:4px 14px 6px}
+  .card{background:linear-gradient(160deg,#14060c,#050203);border:1px solid var(--hair);border-radius:16px}
+  section>h2{font-size:16px;padding:14px 0 8px}
+}
+@media(max-width:760px){.hstat .mu{display:none}}
+@media(prefers-reduced-motion:reduce){.k.flash{animation:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1>QWEN4 vs CLAUDE // CONTROL PANEL</h1>
+  <h1><b>Qwen</b> vs <b>Claude</b><small>paper trading desk</small></h1>
   <span class="tabs" id="acc-tabs"><button data-acc="qwen" class="on">Qwen account</button> <button data-acc="claude">Claude account</button></span>
   <span class="pill" id="p-conn"><i class="dot"></i><span>connecting</span></span>
   <span class="pill" id="p-model"><i class="dot"></i><span>model</span></span>
@@ -334,7 +406,7 @@ tr.click:hover td{background:#3a0f2077}
 <main>
   <section class="c12" data-tab="over" id="hero">
     <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
-      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v8</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
+      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v9</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
     </div>
   </section>
   <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what each one is doing right now</span></h2>
@@ -538,13 +610,14 @@ const MONO='"Cascadia Code","Cascadia Mono",Consolas,monospace',GLY='01/\\|<>=+*
 const CP={st:{scan:false,paused:false,pos:[]},t:0,last:0,vis:true,parts:[],rain:[],ch:[],emb:[],rings:[],hd:{x:0,y:0,a:Math.PI},ptr:null,ptrT:-99,trav:0,w:0,h:0,d:1,hw:0,hh:0,hd2:1,N:26,sp:48,fs:20,init:false,lastAge:null,wasScan:false,rm:matchMedia('(prefers-reduced-motion: reduce)').matches};
 let CF=null;
 function cpSize(){
-  const W=innerWidth,H=innerHeight,mob=W<520,d=Math.min(mob?1.25:1,devicePixelRatio||1);
-  if(!CF){CF=document.createElement('canvas');CF.id='cf';CF.setAttribute('aria-hidden','true');document.body.appendChild(CF)}
-  CF.width=Math.round(W*d);CF.height=Math.round(H*d);CP.d=d;CP.w=W;CP.h=H;CP.fs=mob?13:20;CP.sp=5*CP.fs*.6*.8;CP.N=mob?22:26;
+  const stg=$('#cp').parentNode,sr=stg.getBoundingClientRect(),W=sr.width,H=sr.height,mob=W<520,d=Math.min(mob?1.25:1,devicePixelRatio||1);
+  if(W<20)return;
+  if(!CF){CF=document.createElement('canvas');CF.id='cf';CF.setAttribute('aria-hidden','true');stg.appendChild(CF)}
+  CF.width=Math.round(W*d);CF.height=Math.round(H*d);CP.d=d;CP.w=W;CP.h=H;CP.fs=mob?12:19;CP.sp=5*CP.fs*.6*.8;CP.N=mob?22:26;
   const hc=$('#cp');if(hc){const r=hc.getBoundingClientRect(),dd=Math.min(1.5,devicePixelRatio||1);if(r.width>20){hc.width=r.width*dd;hc.height=r.height*dd;CP.hd2=dd;CP.hw=r.width;CP.hh=r.height;
     CP.parts=Array.from({length:Math.round(Math.min(46,r.width/24))},()=>({x:Math.random()*r.width,y:Math.random()*r.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.3+.4}));
     const cs=mob?16:20;CP.rain=Array.from({length:Math.floor(r.width/cs)},(_,i)=>({x:i*cs+cs/2,y:Math.random()*r.height,v:25+Math.random()*60,s:Math.floor(Math.random()*99)}))}}
-  if(!CP.init||CP.ch.length!==CP.N){const hd=CP.hd;hd.x=W*.3;hd.y=Math.min(H*.35,260);hd.a=Math.PI;CP.ch=Array.from({length:CP.N},(_,i)=>({x:hd.x+i*CP.sp,y:hd.y+Math.sin(i*.45)*CP.fs*1.8}));CP.init=true}
+  if(!CP.init||CP.ch.length!==CP.N){const hd=CP.hd;hd.x=W*.5;hd.y=H*.5;hd.a=Math.PI;CP.ch=Array.from({length:CP.N},(_,i)=>({x:hd.x+i*CP.sp,y:hd.y+Math.sin(i*.45)*CP.fs*1.8}));CP.init=true}
 }
 function heroFit(){const hc=$('#cp');if(!hc)return;const r=hc.getBoundingClientRect();if(r.width>20&&(Math.abs(r.width-CP.hw)>1||Math.abs(r.height-CP.hh)>1))cpSize()}
 function cpRing(x,y,big){CP.rings.push({x,y,r:6,a:1,big:big?1:0})}
@@ -565,8 +638,7 @@ function cpFrame(now){
   requestAnimationFrame(cpFrame);if(document.hidden)return;
   if(now-CP.last<33)return;const dt=Math.min(.1,(now-CP.last)/1000);CP.last=now;heroFit();
   if(!CP.rm){CP.t+=dt;cpStep(dt)}
-  cpDrawCreature();
-  if(CP.vis&&CP.hw>20&&!(document.body.dataset.tab!=='over'&&matchMedia('(max-width:760px)').matches))cpDrawHero();
+  if(CP.vis&&CP.hw>20&&!(document.body.dataset.tab!=='over'&&matchMedia('(max-width:760px)').matches)){cpDrawCreature();cpDrawHero()}
 }
 function cpDrawHero(){
   const cv=$('#cp');if(!cv)return;const c=cv.getContext('2d'),d=CP.hd2,W=CP.hw,H=CP.hh,fs=W<520?10:13;
@@ -629,9 +701,10 @@ function cpData(){
   heroFit();if(CP.rm){cpDrawCreature();if(CP.hw>20)cpDrawHero()}
 }
 (function(){const cv=$('#cp');cpSize();addEventListener('resize',()=>{cpSize();if(CP.rm){cpDrawCreature();cpDrawHero()}});
-  addEventListener('pointermove',e=>{if(CP.rm)return;CP.ptr={x:e.clientX,y:e.clientY};CP.ptrT=CP.t},{passive:true});
-  document.addEventListener('pointerleave',()=>{CP.ptrT=-99});
-  addEventListener('pointerdown',e=>{if(CP.rm)return;CP.ptr={x:e.clientX,y:e.clientY};CP.ptrT=CP.t;cpRing(e.clientX,e.clientY,true)},{passive:true});
+  const stg=cv.parentNode,pt=e=>{const r=stg.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  stg.addEventListener('pointermove',e=>{if(CP.rm)return;CP.ptr=pt(e);CP.ptrT=CP.t},{passive:true});
+  stg.addEventListener('pointerleave',()=>{CP.ptrT=-99});
+  stg.addEventListener('pointerdown',e=>{if(CP.rm)return;const p=pt(e);CP.ptr=p;CP.ptrT=CP.t;cpRing(p.x,p.y,true)},{passive:true});
   if(cv&&'IntersectionObserver' in window)new IntersectionObserver(e=>{CP.vis=e[0].isIntersecting}).observe(cv);
   requestAnimationFrame(cpFrame)})();
 
@@ -810,7 +883,9 @@ setInterval(chartTick,4000);
 
 // ---- phone: nav, cards, compare
 let NAV='over';
-function setNav(t){NAV=t;document.body.dataset.tab=t;document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===t));window.scrollTo(0,0)}
+function setNav(t){NAV=t;document.body.dataset.tab=t;document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===t));
+  if(matchMedia('(max-width:760px)').matches){window.scrollTo(0,0);return}
+  const el=t==='over'?null:document.querySelector('main>section[data-tab='+t+']');window.scrollTo({top:el?el.getBoundingClientRect().top+scrollY-16:0,behavior:CP.rm?'auto':'smooth'})}
 document.body.dataset.tab='over';
 document.querySelectorAll('#bnav button').forEach(b=>b.addEventListener('click',()=>setNav(b.dataset.nav)));
 function renderCards(){
