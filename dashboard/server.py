@@ -414,7 +414,7 @@ def explain(p, acct, mark, equity):
         wl, ws = ctx.get("whales_long", 0), ctx.get("whales_short", 0)
         bits.append("elite wallets L/S %s/%s" % (wl, ws))
         taken.append(T("info", "Market at entry", ", ".join(bits)))
-    taken.append(T("info", "Risk", "$%.2f at risk (%.1f%% of equity), stop %.2f%% away, size $%.0f at %.1fx" % (
+    taken.append(T("info", "Risk", "€%.2f at risk (%.1f%% of equity), stop %.2f%% away, size €%.0f at %.1fx" % (
         p["risk_usd"], 100 * p["risk_usd"] / equity if equity else 0, stop_pct, p["notional"], p["leverage"])))
     taken.append(T("info", "Plan", "TP1 %s (+%.1fR) sells half and moves the stop to breakeven; TP2 %s (+%.1fR) closes the rest; stop %s (-1R)" % (
         fmt(p["tp1"]), r1, fmt(p["tp2"]), r2, fmt(sl0))))
@@ -442,7 +442,9 @@ def explain(p, acct, mark, equity):
     hold.append(T("info" if left > 3600 else "warn", "Time stop", ("closes at market in %dh %dm if nothing else triggers" % (left // 3600, left % 3600 // 60)) if left > 0 else "due now"))
     near = "stop" if abs(sl_dist) < abs(tp_dist) else ("TP2" if p.get("tp1_hit") else "TP1")
     verdict = "HOLD: no exit rule has triggered. Nearest event: %s. %s" % (near, "Watch the trend warning above." if warn else "Trend still supports the trade.")
-    return {"chips": chips, "taken": taken, "hold": hold, "verdict": verdict, "r": round(cur_r, 2)}
+    cx = dict(det)
+    cx["whales_long"], cx["whales_short"] = ctx.get("whales_long"), ctx.get("whales_short")
+    return {"chips": chips, "taken": taken, "hold": hold, "verdict": verdict, "r": round(cur_r, 2), "ctx": cx}
 
 
 def chart_payload(acct, coin):

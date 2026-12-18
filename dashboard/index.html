@@ -389,6 +389,32 @@ button{border-radius:22px}
 }
 @media(max-width:760px){.hstat .mu{display:none}}
 @media(prefers-reduced-motion:reduce){.k.flash{animation:none}}
+
+/* ---------- plain-English trade story ---------- */
+.st1{margin:2px 0 8px;line-height:1.4}
+.own{display:inline-block;padding:1px 9px;border-radius:12px;font:600 12px var(--ui);border:1px solid #2a0c16;vertical-align:middle}
+.own.qwen{color:#8fd3ff;border-color:#2a4a66}.own.claude{color:#ffb454;border-color:#6a4a1c}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:8px 0}
+.sgrid>div{padding:8px 10px;border-radius:12px;background:#0d0508;border:1px solid #2a0c16;min-width:0}
+.sgrid small{display:block;color:var(--soft);font-size:12px}.sgrid b{display:block;font:600 15px/1.3 var(--ui);margin:1px 0;overflow-wrap:anywhere}.sgrid em{font-style:normal;font-size:12px;color:var(--soft)}
+.tgts{display:grid;gap:8px;margin:6px 0}
+.tgt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid #2a0c16;border-radius:12px;background:#0b0407}
+.tgt.done{opacity:.8}.tgt b{font-size:14px}.tgt small{display:block;color:var(--soft);font-size:12px;line-height:1.35;margin-top:2px}.tgt .px{color:var(--soft);font-weight:400;margin-left:4px}
+.amt{text-align:right;font:600 14px var(--ui)}.amt small{font-weight:400}
+.bd2{font:600 11px var(--ui);padding:3px 8px;border-radius:10px;border:1px solid #3a1020;white-space:nowrap}
+.bd2.hit{color:#2ee08a;border-color:#1d6a44;background:#0b2318}.bd2.wait{color:var(--soft)}.bd2.stop{color:#ff7d8a;border-color:#6a1a28;background:#240a10}
+.rules,.wbody h5,.wcol h5{margin:12px 0 6px}
+h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;text-transform:none}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:13.5px;line-height:1.4}
+.ck i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #4a2a33;margin-top:1px;position:relative}
+.ck.on i{background:#0f3a26;border-color:#2ee08a}.ck.on i::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #2ee08a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck.warn i{border-color:#f2b134;background:#2a1d08}.ck.off{opacity:.55}
+.ck small{display:block;color:var(--soft);font-size:12px}.ck em{font-style:normal;color:var(--soft);font-size:12px}
+.mk2{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--soft)}
+.wbody p,.wcol p{margin:5px 0;font-size:13.5px;line-height:1.5}
+.rawrow{margin-top:10px;text-align:right}.rawrow .xbtn,.mh .xbtn{opacity:.7;font-size:12px}
+.mh{padding:14px;overflow:auto}.mh pre{margin:8px 0 0;padding:10px;border:1px solid #2a0c16;border-radius:10px;font-size:11px;white-space:pre-wrap;overflow:auto;max-height:40vh}
+@media(max-width:760px){.tgt{grid-template-columns:auto 1fr}.tgt .amt{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}.tgt .amt small{display:inline}}
 </style>
 </head>
 <body>
@@ -406,7 +432,7 @@ button{border-radius:22px}
 <main>
   <section class="c12" data-tab="over" id="hero">
     <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
-      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v9</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
+      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v10</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
     </div>
   </section>
   <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what each one is doing right now</span></h2>
@@ -479,7 +505,7 @@ button{border-radius:22px}
 </main>
 
 <nav id="bnav"><button data-nav="over" class="on"><i>&#9673;</i>Home</button><button data-nav="pos"><i>&#9650;</i><span id="nv-pos">Open</span></button><button data-nav="feed"><i>&#9776;</i>Scans</button><button data-nav="trades"><i>&#10003;</i>Trades</button><button data-nav="sys"><i>&#9881;</i>System</button></nav>
-<div class="modal" id="modal"><div><h3 id="m-t"></h3><pre id="m-b"></pre><div class="ft"><button id="m-no">Close</button><button id="m-yes" class="danger" style="display:none">Confirm</button></div></div></div>
+<div class="modal" id="modal"><div><h3 id="m-t"></h3><pre id="m-b"></pre><div id="m-h" class="mh" style="display:none"></div><div class="ft"><button id="m-no">Close</button><button id="m-yes" class="danger" style="display:none">Confirm</button></div></div></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -838,19 +864,93 @@ function chartSvg(ch,compact){
   g+=`<text x="${pl}" y="${H-4}">${dt(c[0][0]/1000)}</text><text x="${W-pr-(compact?52:60)}" y="${H-4}">${dt(c[c.length-1][0]/1000)}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="live price chart">${g}</svg>`;
 }
+// ================= plain-English trade story =================
+let RAWJ='';
+const pr=v=>v==null?'–':(+v>=1000?n(+v,1):(+v).toPrecision(4));
+const eur=v=>(v>=0?'+':'\u2212')+cur()+n(Math.abs(v),2);
+const own=()=>ACC==='claude'?'Claude':'Qwen';
+function whenTxt(ts){const d=new Date(ts*1000),t0=new Date(),sod=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((sod(t0)-sod(d))/864e5);
+  const hm=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+  return (diff===0?'today':diff===1?'yesterday':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' at '+hm}
+const FACT={'1h_trend':['Hourly trend agrees','The 1-hour chart is moving the same way as the trade.'],trigger:['Good entry timing','A short-term pullback or breakout gave the signal to enter.'],
+  btc_aligned:['Bitcoin agrees','Bitcoin is trending the same way, which usually helps other coins.'],volume:['Healthy trading volume','Enough activity for the order to fill cleanly.'],
+  funding:['Funding is not against us','Holding this side is not costing extra fees.'],net_rr:['Reward is worth the risk','The profit target is bigger than the possible loss, even after fees.'],
+  whales:['Big wallets on our side','Large profitable traders hold the same direction.'],oi:['Open interest rising','New money is entering this market.'],conviction:['Claude conviction','How sure Claude was, out of 10.']};
+const SETUP={pullback:'a pullback: the price dipped back toward its recent average inside a trend, then turned',breakout:'a breakout: the price pushed through a recent high or low'};
+function marketPlain(c){
+  if(!c)return [];const o=[],up=p=>p==='up'?'up':p==='down'?'down':'sideways';
+  const tr=[];if(c.trend_1h)tr.push('hourly trend is '+up(c.trend_1h));if(c.trend_4h)tr.push('4-hour trend is '+up(c.trend_4h));if(c.btc_1h)tr.push("Bitcoin's hourly trend is "+up(c.btc_1h));
+  if(tr.length)o.push('The '+tr.join(', the ')+'.');
+  if(c.rsi_15m!=null){const r=c.rsi_15m;o.push('Short-term momentum: '+(r>70?'very strong, close to overbought':r>=60?'strong, but not overbought':r>=45?'balanced':r>=30?'weak':'very weak, close to oversold')+' ('+n(r,0)+' out of 100).')}
+  if(c.stretch_atr!=null){const x=c.stretch_atr;o.push('Price is '+(Math.abs(x)<.5?'right at':Math.abs(x)<1.5?'slightly away from':'well away from')+' its recent average ('+n(Math.abs(x),1)+'\u00d7 a normal move).')}
+  if(c.vol_ratio!=null)o.push('Trading volume is '+n(c.vol_ratio,1)+'\u00d7 the usual level'+(c.vol_ratio<.7?' (quiet).':c.vol_ratio>1.5?' (busy).':'.'));
+  if(c.funding_8h!=null){const f=c.funding_8h*100;o.push('Funding is '+(Math.abs(f)<.01?'neutral':f>0?'paid by longs':'paid by shorts')+' ('+n(f,4)+'% per 8h).')}
+  if(c.whales_long!=null)o.push('Tracked big wallets: '+c.whales_long+' long, '+c.whales_short+' short.');
+  return o}
+function cleanReason(r){return String(r||'').replace(/\{[^}]*\}/g,'').replace(/\s*score\s*[\d.]+/i,'').replace(/\s{2,}/g,' ').replace(/\s*,\s*$/,'').trim()}
+function storySummary(p){
+  const long=p.side==='LONG',eq=(T&&T.equity)||1,sd=Math.abs(p.entry-(p.sl_orig||p.sl))/p.entry*100,x=p.explain||{};
+  const pts=p.pts||{},ks=Object.keys(pts),ok=ks.filter(k=>pts[k]>0).length;
+  const s1=`${own()} ${long?'bought '+p.coin+', betting the price rises':'sold '+p.coin+' short, betting the price falls'}, after ${SETUP[p.setup]||('a '+esc(p.setup||'rule-based')+' setup')}.`;
+  const s2=ACC==='claude'&&p.rationale?cleanReason(p.rationale).slice(0,240):(ks.length?`${ok} of ${ks.length} safety checks passed.`:'')+' '+marketPlain(x.ctx).slice(0,1).join(' ');
+  const s3=`It risked ${cur()}${n(p.risk_usd,2)} (${n(p.risk_usd/eq*100,1)}% of the account), with the stop ${n(sd,1)}% away from entry.`;
+  return [s1,s2.trim(),s3].filter(Boolean)}
+function barHtml(p){
+  const lo=Math.min(p.sl,p.tp2),hi=Math.max(p.sl,p.tp2),f=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+  const slP=f(p.sl),tp2P=f(p.tp2),enP=f(p.entry),tp1P=f(p.tp1),mk=f(p.mark);
+  return `<div class="bar"><div class="z" style="left:${Math.min(slP,enP)}%;width:${Math.abs(enP-slP)}%;background:#4a1a22"></div><div class="z" style="left:${Math.min(enP,tp2P)}%;width:${Math.abs(tp2P-enP)}%;background:#14452f"></div><div class="en" style="left:${enP}%"></div><div class="en" style="left:${tp1P}%;background:#2a8f5c"></div><div class="mk" style="left:${mk}%"></div></div>`}
+function storyTop(p){
+  const rl=p.realized||0,float=p.unreal-rl,half=p.qty?Math.round((p.qty_open/p.qty)*100):100,lev=n(p.leverage,1);
+  return `<div class="row"><span class="big"><b>${esc(p.coin)}</b> <span class="${p.side==='LONG'?'long':'short'}">${p.side}</span> <span class="own ${ACC}">${own()}</span></span><span class="big ${cl(p.unreal)}">${eur(p.unreal)}</span></div>
+  <div class="sub st1">Hyperliquid perpetuals (paper money) \u2022 entered ${whenTxt(p.entry_ts)} \u2022 open ${dur(p.age_s)}</div>
+  <div class="sgrid"><div><small>Entry \u2192 now</small><b>${pr(p.entry)} \u2192 ${pr(p.mark)}</b><em class="${cl(p.roi_pct)}">${sg(p.roi_pct,1)}% return on margin</em></div>
+   <div><small>Position size</small><b>${cur()}${n(p.notional,0)}</b><em>${lev}\u00d7 leverage${p.tp1_hit?' \u2022 '+half+'% still open':''}</em></div>
+   <div><small>Profit locked in</small><b class="${cl(rl)}">${eur(rl)}</b><em>${p.tp1_hit?'half sold at target 1':'nothing sold yet'}</em></div>
+   <div><small>Still floating</small><b class="${cl(float)}">${eur(float)}</b><em>on the open ${p.tp1_hit?'half':'position'}</em></div></div>${barHtml(p)}`}
+function targetsBlock(p){
+  const N=planNums(p),rl=p.realized||0,hit=!!p.tp1_hit,away=v=>n(Math.abs(N.away(v)),1)+'% away';
+  const rows=[
+   {v:p.tp2,h:`<div class="tgt"><span class="bd2 wait">PENDING</span><div><b>Target 2 <span class="px">${pr(p.tp2)}</span></b><small>${away(p.tp2)} \u2022 closes the ${hit?'remaining position':'other half'}</small></div><span class="amt g">${eur(N.tp2Pnl)}<small>trade total ${eur(rl+N.tp2Pnl)}</small></span></div>`},
+   {v:p.tp1,h:`<div class="tgt ${hit?'done':''}"><span class="bd2 ${hit?'hit':'wait'}">${hit?'HIT \u2713':'PENDING'}</span><div><b>Target 1 <span class="px">${pr(p.tp1)}</span></b><small>${hit?'half was sold here and the stop moved to breakeven':away(p.tp1)+' \u2022 sells half, then moves the stop to breakeven'}</small></div><span class="amt g">${hit?eur(rl):eur(N.tp1Pnl)}<small>${hit?'locked in so far':'if it gets there'}</small></span></div>`},
+   {v:p.sl,h:`<div class="tgt"><span class="bd2 stop">STOP</span><div><b>Stop-loss <span class="px">${pr(p.sl)}</span></b><small>${away(p.sl)} \u2022 ${hit?'at breakeven: the rest cannot lose money, fees aside':'closes the whole trade'}</small></div><span class="amt ${cl(rl+N.slPnl)}">${eur(rl+N.slPnl)}<small>trade would end here</small></span></div>`}
+  ].sort((a,b)=>b.v-a.v);
+  return `<div class="tgts">${rows.map(r=>r.h).join('')}</div><div class="plnote">Amounts are before the exit fee. Price now ${pr(p.mark)}.</div>`}
+function rulesBlock(p){
+  const tsh=ACC==='claude'?48:((S.config&&S.config.time_stop_h)||12),left=tsh*3600-p.age_s,hit=!!p.tp1_hit;
+  const it=(d,t)=>`<div class="ck ${d?'on':''}"><i></i><span>${t}</span></div>`;
+  return `<div class="rules"><h5>This trade closes when:</h5>${it(hit,'Target 1 is reached: sell half and move the stop to breakeven.')}${it(false,'Target 2 is reached: sell the rest.')}${it(false,hit?'The price falls back to breakeven: close the rest with no loss.':'The stop-loss is hit: close everything right away.')}${it(false,`The time limit passes (${tsh}h): close at market${left>0?', in '+dur(left):', due now'}.`)}</div>`}
+function takenBlock(p){
+  const pts=p.pts||{},ks=Object.keys(pts),x=p.explain||{};
+  const chk=ks.map(k=>{const F=FACT[k]||[k,''],ok=pts[k]>0;return `<div class="ck ${ok?'on':'off'}"><i></i><span><b>${F[0]}</b>${ok?'':' <em>(not a factor here)</em>'}<small>${F[1]}</small></span></div>`}).join('');
+  const sum=storySummary(p).map(t=>`<p>${t}</p>`).join('');
+  const mk=marketPlain(x.ctx);
+  return `<h5>Why it was bought</h5>${sum}${chk?'<h5>Checklist</h5>'+chk:''}${mk.length?'<h5>Market when it entered</h5><ul class="mk2">'+mk.map(t=>`<li>${t}</li>`).join('')+'</ul>':''}`}
+function holdBlock(p){
+  const x=p.explain||{hold:[]},up=(x.r||0)>=0,it=(t,h)=>`<div class="ck ${t}"><i></i><span>${h}</span></div>`;
+  const tr=(x.hold||[]).filter(r=>/trend now/i.test(r.k)).map(r=>it(r.t==='ok'?'on':'warn',`<b>${esc(r.k.replace('1H','Hourly').replace('4H','4-hour'))}:</b> ${esc(r.v.split(' (')[0])}${r.t==='ok'?', still agrees with the trade':', no longer fully agrees'}`)).join('');
+  const N=planNums(p);
+  return `<h5>Why it is still open</h5>${it('on','No exit rule has triggered yet.')}${it(up?'on':'warn',`The trade is ${up?'in profit':'below its entry'}: ${eur(p.unreal)}${x.r!=null?' ('+n(Math.abs(x.r),1)+'\u00d7 the amount risked'+(up?' gained':' lost')+')':''}.`)}${it('on',`Nearest exit: ${Math.abs(N.away(p.sl))<Math.abs(N.away(p.tp1_hit?p.tp2:p.tp1))?'the stop-loss':p.tp1_hit?'target 2':'target 1'}.`)}${tr}${(x.hold||[]).some(r=>r.t==='warn'||r.t==='bad')?`<div class="verdict w">Heads-up: the market trend no longer fully backs this trade, but exits are automatic, so it stays open until a stop, target or the time limit.</div>`:`<div class="verdict">Keep holding: the trend still supports the trade.</div>`}`}
+function recordHtml(j){
+  if(j.token){ // closed trade
+    const win=j.pnl_usd>=0,end={TP2:'hit target 2',TP1:'hit target 1',SL:'hit the stop-loss',STOP:'hit the stop-loss',TIME:'reached the time limit',TIME_STOP:'reached the time limit'}[String(j.closed_by||'').toUpperCase()]||('closed: '+esc(j.closed_by||'unknown'));
+    return `<div class="rec"><div class="row"><span class="big"><b>${esc(j.token)}</b> <span class="${j.direction==='LONG'?'long':'short'}">${esc(j.direction)}</span> <span class="own ${ACC}">${own()}</span></span><span class="big ${cl(j.pnl_usd)}">${eur(j.pnl_usd)}</span></div>
+    <p>${win?'A winning':'A losing'} trade that ${end}.</p><div class="sgrid"><div><small>Entry \u2192 exit</small><b>${pr(j.entry_price)} \u2192 ${pr(j.exit_price)}</b></div><div><small>Held for</small><b>${dur((j.hold_mins||0)*60)}</b></div><div><small>Result</small><b class="${cl(j.r_multiple)}">${sg(j.r_multiple,1)}\u00d7 the amount risked</b></div><div><small>Closed</small><b>${j.timestamp?whenTxt(j.timestamp):'–'}</b></div></div>
+    <p class="mu">Setup: ${esc(j.setup_type||'n/a')}. Paper money only.</p>${rawBtn()}</div>`}
+  return `<div class="rec"><p>${esc(j.coin||'')} ${esc(j.side||'')} \u2022 open since ${whenTxt(j.entry_ts)}</p>${rawBtn()}</div>`}
+const rawBtn=()=>`<button data-rawtoggle="1" class="xbtn">Show raw JSON (debug)</button><pre id="m-raw" style="display:none">${esc(RAWJ)}</pre>`;
+
 function whyBlock(p){
   const k=keyOf(p);if(!isOpenK(k))return '';
   const x=p.explain,ch=CH[k];if(!x)return '';
-  const mob=MOB(),tab=EXPT[k]||'plan',sig=[mob,tab,ch&&ch.at,x.r,p.mark,p.sl,p.tp1_hit].join('|');
-  const m=WM[k];if(m&&m.sig===sig&&Date.now()-m.at<8000)return m.h;   // reuse for up to 8 s: fewer DOM rewrites
-  const fx=a=>a.map(r=>`<div class="fx ${r.t}"><i>${ICON[r.t]||'›'}</i><span><b>${esc(r.k)}:</b> ${esc(r.v)}</span></div>`).join('');
-  const warn=x.hold.some(r=>r.t==='warn'||r.t==='bad'),verdict=`<div class="verdict ${warn?'w':''}">${esc(x.verdict)}</div>`;
-  const chartPart=`<div class="chartbox">${chartSvg(ch,mob)}<div class="cap"><span>${ch&&ch.at?'updated '+tm(ch.at/1000):''}</span><span>${mob?'red = risk · green = targets':'zones: red = risk to stop · green = path to TP2'}</span></div></div>`;
-  const chips=x.chips.length?'<div>'+x.chips.map(c=>`<span class="chip">${esc(c.k)} <b>${esc(c.v)}</b></span>`).join('')+'</div>':'';
+  const mob=MOB(),tab=EXPT[k]||'plan',sig=[mob,tab,ch&&ch.at,x.r,p.mark,p.sl,p.tp1_hit,p.age_s>>6].join('|');
+  const m=WM[k];if(m&&m.sig===sig&&Date.now()-m.at<8000)return m.h;
+  const chartPart=`<div class="chartbox">${chartSvg(ch,mob)}<div class="cap"><span>${ch&&ch.at?'updated '+tm(ch.at/1000):''}</span><span>red = risk \u2022 green = profit path</span></div></div>`;
+  const planPart=targetsBlock(p)+rulesBlock(p);
   let h;
-  if(!mob){h=`<div class="wgrid"><div class="wcol"><h4>Trade plan · SL / TP</h4>${planBlock(p)}</div><div class="wcol"><h4>Live chart · 15m</h4>${chartPart}</div><div class="wcol"><h4>Why it was taken</h4>${chips}${fx(x.taken)}</div><div class="wcol"><h4>Why it is still held</h4>${fx(x.hold)}${verdict}</div></div>`}
-  else{const T3={plan:'Plan',chart:'Chart',taken:'Why taken',hold:'Why held'};
-    h=`<div class="seg">${Object.keys(T3).map(t=>`<button data-seg="${esc(k)}|${t}" class="${t===tab?'on':''}">${T3[t]}</button>`).join('')}</div><div class="wbody">${tab==='plan'?planBlock(p):tab==='chart'?chartPart:tab==='taken'?chips+fx(x.taken):verdict+fx(x.hold)}</div>`}
+  if(!mob){h=`<div class="wgrid"><div class="wcol"><h4>Exit targets</h4>${planPart}</div><div class="wcol"><h4>Live chart (15 min)</h4>${chartPart}</div><div class="wcol"><h4>Why it was bought</h4>${takenBlock(p)}</div><div class="wcol"><h4>Why it is still open</h4>${holdBlock(p)}</div></div>`}
+  else{const T3={plan:'Exits',chart:'Chart',taken:'Why bought',hold:'Why open'};
+    h=`<div class="seg">${Object.keys(T3).map(t=>`<button data-seg="${esc(k)}|${t}" class="${t===tab?'on':''}">${T3[t]}</button>`).join('')}</div><div class="wbody">${tab==='plan'?planPart:tab==='chart'?chartPart:tab==='taken'?takenBlock(p):holdBlock(p)}</div>`}
+  h+=`<div class="rawrow"><button class="xbtn" data-raw="${p.entry_ts}">Debug: raw data</button></div>`;
   WM[k]={sig,at:Date.now(),h};return h;
 }
 
@@ -894,14 +994,8 @@ function renderCards(){
   $('#nv-pos').innerHTML='Open'+(tot?`<em class="bdg">${tot}</em>`:'');
   document.querySelector('[data-acc=qwen]').textContent=`Qwen · ${nQ} open`;document.querySelector('[data-acc=claude]').textContent=`Claude · ${nC} open`;
   const pitems=pos.map(p=>{
-    const lo=Math.min(p.sl,p.tp2),hi=Math.max(p.sl,p.tp2),f=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
-    const slP=f(p.sl),tp2P=f(p.tp2),enP=f(p.entry),tp1P=f(p.tp1),mk=f(p.mark);
-    const bar=`<div class="bar"><div class="z" style="left:${Math.min(slP,enP)}%;width:${Math.abs(enP-slP)}%;background:#4a1a22"></div><div class="z" style="left:${Math.min(enP,tp2P)}%;width:${Math.abs(tp2P-enP)}%;background:#14452f"></div><div class="en" style="left:${enP}%"></div><div class="en" style="left:${tp1P}%;background:#2a8f5c"></div><div class="mk" style="left:${mk}%"></div></div>`;
-    return {key:keyOf(p),html:`<div class="card" data-trade="${p.entry_ts}"><div class="row"><span class="big"><b>${esc(p.coin)}</b> <span class="${p.side==='LONG'?'long':'short'}">${p.side}</span> <button class="xbtn" data-exp="${esc(keyOf(p))}">${isOpen(p)?'&#9662;':'&#9656;'} why</button></span><span class="big ${cl(p.unreal)}">${cur()}${sg(p.unreal)}</span></div>
-    <div class="row sub"><span>entry ${px(p.entry)} &rarr; now ${px(p.mark)}</span><span class="${cl(p.roi_pct)}">${sg(p.roi_pct,1)}% ROI</span></div>${bar}
-    <div class="row sub"><span>SL ${px(p.sl)}${p.tp1_hit?' (BE)':''} <span class="${p.tp1_hit?'mu':'rd'}">${(()=>{const N=planNums(p);return (N.slPnl>=0?'+':'-')+cur()+n(Math.abs(N.slPnl),2)})()}</span></span><span>TP1 ${px(p.tp1)}${p.tp1_hit?' &#10003;':''} <span class="g">${p.tp1_hit?'':'+'+cur()+n(planNums(p).tp1Pnl,2)}</span></span><span>TP2 ${px(p.tp2)} <span class="g">+${cur()}${n(planNums(p).tp2Pnl,2)}</span></span></div>
-    <div class="row sub"><span>size ${cur()}${n(p.notional,0)} &middot; ${n(p.leverage,1)}x</span><span>to SL ${n(p.dist_sl_pct,1)}% &middot; to TP ${n(p.dist_tp_pct,1)}%</span><span>${dur(p.age_s)}</span></div>
-    ${isOpen(p)?'':'<div class="why">'+esc(p.rationale)+'</div>'}${whyBlock(p)}</div>`}});
+    return {key:keyOf(p),html:`<div class="card story" data-open="${p.entry_ts}">${storyTop(p)}<div class="row"><button class="xbtn" data-exp="${esc(keyOf(p))}">${isOpen(p)?'&#9662; Hide details':'&#9656; Why bought, exits &amp; chart'}</button></div>
+    ${whyBlock(p)}</div>`}});
   const pc=$('#pos-cards');
   if(pos.length)syncList(pc,pitems);else{pc._h=null;pc.innerHTML='<div class="card mu">No open positions.'+(ACC==='claude'?' Claude is flat: waiting for a setup worth taking.':' The engine scans every 5 min.')+'</div>'}
   const rows=feedOverride||S.feed;
@@ -922,18 +1016,21 @@ function renderCards(){
 }
 
 // ---- inspector + actions
+function modalH(title,html){$('#m-t').textContent=title;$('#m-b').style.display='none';const h=$('#m-h');h.style.display='';h.innerHTML=html;$('#m-yes').style.display='none';$('#modal').classList.add('on')}
 function modal(title,body,confirmCb){
-  $('#m-t').textContent=title;$('#m-b').textContent=body;$('#m-yes').style.display=confirmCb?'':'none';$('#m-yes').onclick=confirmCb?()=>{confirmCb()}:null;$('#modal').classList.add('on');
+  $('#m-h').style.display='none';$('#m-b').style.display='';$('#m-t').textContent=title;$('#m-b').textContent=body;$('#m-yes').style.display=confirmCb?'':'none';$('#m-yes').onclick=confirmCb?()=>{confirmCb()}:null;$('#modal').classList.add('on');
 }
 $('#m-no').onclick=()=>$('#modal').classList.remove('on');
 document.addEventListener('click',async e=>{
+  const rw=e.target.closest('[data-raw]');if(rw){e.stopPropagation();const r=await fetch(`/api/trade?acct=${ACC}&ts=${rw.dataset.raw}`);const j=await r.json();modal('Debug: raw trade data',JSON.stringify(j,null,2));return}
+  const rj=e.target.closest('[data-rawtoggle]');if(rj){const b=$('#m-raw');b.style.display=b.style.display==='none'?'':'none';rj.textContent=b.style.display==='none'?'Show raw JSON (debug)':'Hide raw JSON';return}
   const sg_=e.target.closest('[data-seg]');if(sg_){e.stopPropagation();const [k,t]=sg_.dataset.seg.split('|');EXPT[k]=t;delete WM[k];if(S)render();return}
   const ex=e.target.closest('[data-exp]');if(ex){e.stopPropagation();const k=ex.dataset.exp;EXP[k]=!isOpenK(k);if(S)render();chartTick();return}
   const ac=e.target.closest('[data-acc]');if(ac){ACC=ac.dataset.acc;if(S)render();return}
   const dec=e.target.closest('[data-dec]'),tr=e.target.closest('[data-trade]'),act=e.target.closest('[data-act]'),bd=e.target.closest('[data-bd]'),so=e.target.closest('[data-sort]');
   if(dec){const [ts,coin]=dec.dataset.dec.split('|');const r=await fetch(`/api/decision?ts=${ts}&coin=${encodeURIComponent(coin)}`);const j=await r.json();
     modal(`Decision · ${coin} · ${tm(+ts)}`,'NOTE: the scan engine is deterministic (no LLM prompt). Below are the exact inputs it evaluated and the output it produced.\n\n'+JSON.stringify(j,null,2))}
-  else if(tr){const r=await fetch(`/api/trade?acct=${ACC}&ts=${tr.dataset.trade}`);const j=await r.json();modal('Trade record',JSON.stringify(j,null,2))}
+  else if(tr){const r=await fetch(`/api/trade?acct=${ACC}&ts=${tr.dataset.trade}`);const j=await r.json();RAWJ=JSON.stringify(j,null,2);modalH('Trade record',recordHtml(j))}
   else if(bd){bdTab=bd.dataset.bd;renderBreakdown(T.analytics)}
   else if(so){const k=so.dataset.sort;sortD=sortK===k?-sortD:-1;sortK=k;renderTrades(T)}
   else if(act){
