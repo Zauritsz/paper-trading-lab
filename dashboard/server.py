@@ -214,17 +214,20 @@ def log_stats():
 # ----------------------------------------------------------------------------- rolling history (tiny ring buffer, persisted)
 HIST_FILE = LAB / "panel_history.jsonl"
 HIST_MAX = 2880  # 24 h at one sample per 30 s
-_hist, _ticks, _hlock = [], [], threading.Lock()
+_hist, _ticks, _eq, _hlock = [], [], [], threading.Lock()
 
 
 def _hist_load():
-    for r in jsonl(HIST_FILE, tail=HIST_MAX + 800):
-        if "tick" in r:
+    for r in jsonl(HIST_FILE, tail=HIST_MAX + 3000):
+        if "e" in r:
+            _eq.append(r)
+        elif "tick" in r:
             _ticks.append(int(r["tick"]))
         elif "t" in r:
             _hist.append(r)
     del _hist[:-HIST_MAX]
     del _ticks[:-400]
+    del _eq[:-1440]
     if not _ticks:  # first run: rebuild recent scan ticks from the decision log (decisions of one tick are seconds apart)
         last = 0
         for r in jsonl(LAB / "decisions.jsonl", tail=3500):
@@ -263,16 +266,26 @@ def sampler():
                     _ticks.append(lt)
                     del _ticks[:-400]
                 _hist_append({"tick": lt})
+            if n % 2 == 0:  # equity of both accounts once a minute (same cached state the page already uses)
+                st = build_state()
+                er = {"e": now, "q": round(st["trading"]["equity"], 3), "c": round(st["claude"]["equity"], 3)}
+                with _hlock:
+                    _eq.append(er)
+                    del _eq[:-1440]
+                _hist_append(er)
             n += 1
             if n % 400 == 0 and HIST_FILE.exists() and HIST_FILE.stat().st_size > 700_000:  # keep the file small
                 with _hlock:
                     keep = list(_hist)
                     tk = list(_ticks)
+                    eqs = list(_eq)
                 with open(HIST_FILE, "w", encoding="utf-8") as f:
                     for x in keep:
                         f.write(json.dumps(x) + "\n")
                     for x in tk:
                         f.write(json.dumps({"tick": x}) + "\n")
+                    for x in eqs:
+                        f.write(json.dumps(x) + "\n")
         except Exception:
             pass
         time.sleep(30)
@@ -284,13 +297,18 @@ def history(hours):
     with _hlock:
         s = [x for x in _hist if x["t"] >= cut]
         tk = [t for t in _ticks if t >= time.time() - 6 * 3600]
+        eqs = list(_eq)
+    stp = max(1, len(eqs) // 240)
+    eqo = [[x["e"], x["q"], x["c"]] for x in eqs[::stp]]
+    if eqs and eqo[-1][0] != eqs[-1]["e"]:
+        eqo.append([eqs[-1]["e"], eqs[-1]["q"], eqs[-1]["c"]])
     step = max(1, len(s) // 160)
     pts = []
     for i in range(0, len(s), step):
         ch = s[i:i + step]
         pts.append([ch[-1]["t"], round(sum(c["v"] for c in ch) / len(ch), 2), round(sum(c["r"] for c in ch) / len(ch), 2)])
     last = s[-1] if s else {}
-    return {"hours": hours, "pts": pts, "vt": last.get("vt"), "rt": last.get("rt"), "ticks": tk[-80:], "now": int(time.time())}
+    return {"hours": hours, "pts": pts, "vt": last.get("vt"), "rt": last.get("rt"), "ticks": tk[-80:], "eq": eqo, "now": int(time.time())}
 
 
 def show_model(name):

@@ -5,7 +5,7 @@
 <title>Qwen4 Control Panel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--ui:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Code","Cascadia Mono",Consolas,monospace;--bg:#000000;--p:#060203;--p2:#0c0406;--b:#2e0f18;--t:#e6d5d7;--m:#a08589;--g:#25d07a;--r:#ff5d6c;--a:#f2b134;--bl:#a31f40;--pu:#a78bfa}
+:root{--ui:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Code","Cascadia Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--bg:#000000;--p:#060203;--p2:#0c0406;--b:#2e0f18;--t:#e6d5d7;--m:#a08589;--g:#25d07a;--r:#ff5d6c;--a:#f2b134;--bl:#a31f40;--pu:#a78bfa}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--t);font:13px/1.35 var(--ui)}
 a{color:var(--bl)}
 header{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:8px 14px;background:#020101ee;border-bottom:1px solid var(--b);backdrop-filter:blur(6px)}
@@ -428,6 +428,63 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 .mt{margin:8px 0 12px}.mh2{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
 .mbar{position:relative;height:12px;border-radius:7px;background:#14070c;border:1px solid #2a0c16;overflow:hidden}.mbar i{position:absolute;left:0;top:0;bottom:0;transition:width .6s}.mbar s{position:absolute;top:0;bottom:0;width:1px;background:#ffffff44}
 @media(max-width:760px){.gg{grid-template-columns:1fr;gap:10px}}
+
+/* ================= v12 crisp cyber glass (home) ================= */
+.k .v,.vsc b,.hv,.gtop b,.k .s{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card,.ag,.gc,.cap,.mx,.nt,.gauge{box-shadow:inset 0 1px 0 #ffffff12,0 6px 22px #0008}
+/* hero VS cards */
+.vs{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:none}
+.vsc{padding:11px 14px;border-radius:16px;background:linear-gradient(160deg,#150810e6,#060203e6);border:1px solid #3a1020;box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a;position:relative;overflow:hidden;min-width:0}
+.vsc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.vsc.q::before{background:#5aa9ff;box-shadow:0 0 14px #5aa9ff}.vsc.c::before{background:#ffb454;box-shadow:0 0 14px #ffb454}
+.vsc.q{box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a,0 0 26px #5aa9ff1c}.vsc.c{box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a,0 0 26px #ffb4541a}
+.vn{display:flex;align-items:center;gap:7px;font:600 13px var(--ui);color:var(--soft)}.vn small{margin-left:auto;font-weight:400;font-size:11.5px}
+.vsc.q .vn{color:#8fd3ff}.vsc.c .vn{color:#ffc87a}
+.pu{width:8px;height:8px;border-radius:50%;background:#4a2a33;flex:none}.pu.on{background:#2ee08a;box-shadow:0 0 0 0 #2ee08a;animation:puls 2s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 8px #2ee08a00}100%{box-shadow:0 0 0 0 #2ee08a00}}
+.vsc b{display:block;font-size:clamp(22px,6.4vw,34px);line-height:1.1;margin-top:4px;color:#fff;overflow-wrap:anywhere}.vsc em{font-style:normal;font:600 14px var(--mono)}
+.lead{grid-column:1/-1;height:7px;border-radius:4px;background:#ffb454;overflow:hidden;box-shadow:0 0 12px #ffb45455}
+.lead i{display:block;height:100%;width:100%;background:#5aa9ff;transform-origin:left;transition:transform .8s;box-shadow:0 0 14px #5aa9ff}
+.leadt{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--soft);margin-top:-2px}
+#hero .stage{height:clamp(440px,60vh,620px)}
+@media(max-width:760px){#hero .stage{height:430px}.vs{left:10px;right:10px;bottom:10px;gap:8px}.vsc{padding:9px 11px}}
+/* head to head rows */
+.hr{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d0a11;font-size:14px}
+.hr.hh{font-size:13px;border-bottom:1px solid var(--hair)}.hr.hh b{text-align:right;padding-right:10px}.hl{color:var(--soft)}
+.hv{text-align:right;padding:5px 10px;border-radius:10px;font-weight:600;overflow-wrap:anywhere}
+.hv.win{background:#ffffff0d}.hv.win.q{background:linear-gradient(90deg,transparent,#5aa9ff26);box-shadow:inset -2px 0 0 #5aa9ff}.hv.win.c{background:linear-gradient(90deg,transparent,#ffb45424);box-shadow:inset -2px 0 0 #ffb454}
+/* charts */
+.h5{font:600 13px var(--ui);color:var(--ink);margin:16px 0 6px}
+.dual{position:relative}.dual svg,.dds{width:100%;height:auto;display:block;touch-action:pan-y}
+.dual svg{aspect-ratio:340/176}.dds{aspect-ratio:340/54}
+.be{stroke:#5a3a44;stroke-width:1;stroke-dasharray:4 4}.ax{fill:#a08589;font:9px var(--mono)}.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cx{stroke:#ffffff88;stroke-width:1}.pt{filter:drop-shadow(0 0 4px currentColor)}
+.tip{position:absolute;top:6px;width:120px;padding:6px 8px;border-radius:10px;background:#0a0307f2;border:1px solid #3a1020;font:12px var(--mono);pointer-events:none;z-index:3}.tip small{display:block;color:var(--soft);font-family:var(--ui)}.tip b{display:block}
+.mx{padding:10px 12px;border:1px solid #2a0c16;border-radius:14px;background:linear-gradient(160deg,#12060b,#050203);margin-bottom:8px}.mxh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}
+.mxb{display:flex;height:12px;border-radius:7px;overflow:hidden;gap:2px}.mxb i,.mFiltered,.mPassed,.mTraded{background:#4a3f7a}.mxb i.mPassed,.mPassed{background:#f2b134}.mxb i.mTraded,.mTraded{background:#2ee08a}.mxb i.mFiltered,.mFiltered{background:#5a4a9a}
+.gk i.mFiltered,.gk i.mPassed,.gk i.mTraded{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+/* challenge gauge */
+.gauge{padding:12px 14px 14px;border:1px solid #2a0c16;border-radius:16px;background:linear-gradient(160deg,#14070c,#050203);margin:4px 0 12px}
+.gtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.gtop b{font-size:24px;color:#fff}.gtop span{font-size:13px;color:var(--soft)}.gtop span b{font-size:13px;color:var(--wine2)}
+.gtrack{position:relative;height:14px;border-radius:8px;background:#14070c;border:1px solid #2a0c16;margin:12px 4px 6px;overflow:visible}
+.gtrack>i{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,#6b0f27,#d9647d);transform-origin:left;box-shadow:0 0 14px #a31f4099}
+.gtrack>u{position:absolute;top:-4px;width:3px;height:20px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff;transform:translateX(-1px)}
+.gtrack>s{position:absolute;top:-3px;bottom:-3px;width:1px;background:#ffffff55}
+.gticks{position:relative;height:18px;margin:0 4px}.gticks span{position:absolute;top:0;font:11px var(--mono);color:var(--soft);white-space:nowrap}
+.gnext{font-size:12.5px;color:var(--soft);margin-top:4px}
+.cap{padding:12px 14px;border:1px solid #2a0c16;border-radius:16px;background:linear-gradient(160deg,#14070c,#050203);margin:0 0 12px}
+.seg3{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px;margin:8px 0 2px}.seg3 .m{background:linear-gradient(90deg,#6b0f27,#d9647d)}.seg3 .idl{background:#2a1219}
+.levb{position:relative;height:12px;border-radius:7px;background:#14070c;border:1px solid #2a0c16;margin:8px 0 2px;overflow:hidden}.levb i{position:absolute;inset:0;background:linear-gradient(90deg,#1d5a3a,#2ee08a);transform-origin:left}.levb i.hot{background:linear-gradient(90deg,#8a5a10,#f2b134)}.levb s{position:absolute;top:0;bottom:0;width:1px;background:#fff9}
+/* notes as cards */
+.nt{padding:10px 12px;border:1px solid #2a0c16;border-radius:12px;margin:0 0 8px;background:#0b0407}.nh{display:flex;align-items:center;gap:8px;font-size:13px}.nh .mu{margin-left:auto;font-size:12px}
+.nt p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#d9c5c8;overflow-wrap:anywhere;word-break:break-word}
+#cnotes{overflow-x:hidden}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:12px;font:600 11.5px var(--ui);border:1px solid #3a1020}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-EXECUTED{color:#2ee08a;background:#0b2318;border-color:#1d6a44}.b-SKIPPED{color:#f2b134;background:#241a08;border-color:#6a4a12}.b-FILTERED{color:#a99cff;background:#171233;border-color:#3b3380}.b-ERROR{color:#ff7d8a;background:#240a10;border-color:#6a1a28}.b-NOTE{color:#cdb3b7;background:#1a0c10}
+/* no clipping anywhere on phones */
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.k{padding:4px 12px 6px}.k:nth-child(odd){padding-left:0;border-left:0}.k .v{font-size:24px}.k .s{font-size:12px;overflow-wrap:anywhere;white-space:normal}.hr{font-size:13.5px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.pu.on{animation:none}.lead i{transition:none}}
 </style>
 </head>
 <body>
@@ -445,7 +502,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 <main>
   <section class="c12" data-tab="over" id="hero">
     <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
-      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v11</span></div><div class="hq"><div><small style="color:#8fd3ff">Qwen</small><b id="rd-q">–</b></div><div><small style="color:#ffb454">Claude</small><b id="rd-c">–</b></div></div>
+      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v12</span></div><div class="vs" id="vs"></div>
     </div>
   </section>
   <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what each one is doing right now</span></h2>
@@ -459,7 +516,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
   </section>
   <section class="c7" data-tab="over"><h2>Head to head <span class="r mu">both start at 100 paper</span></h2>
     <div class="scroll sm" id="h2h-wrap"><table id="h2h"></table></div><div id="h2h-m"></div>
-    <div class="pad"><svg id="h2h-eq" width="100%" height="150" viewBox="0 0 700 150" preserveAspectRatio="none"></svg></div>
+    <svg id="h2h-eq" style="display:none"></svg><div id="h2h-v"></div><div class="pad"><h5 class="h5">Equity: Qwen vs Claude</h5><div id="dualwrap"></div><h5 class="h5">Drawdown from peak</h5><div id="ddwrap"></div><h5 class="h5">How selective is each agent?</h5><div id="scanmix"></div></div>
     <div class="note"><b style="color:#5aa9ff">Qwen</b> = rules engine (2% risk, pullback/breakout, 1H + 4H trend aligned, max 3 open, 12h hold). <b style="color:#ffb454">Claude</b> = discretionary desk with its own rules (0.5-2% risk by conviction, 4H-trend rule, up to 5 open, 5x, 48h hold). Not a like-for-like test: compare results, not rules. Paper money only.</div>
   </section>
   <section class="c5" data-tab="over"><h2>Claude desk notes <span class="r mu">why I traded / why I passed</span></h2>
@@ -467,7 +524,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
   </section>
 
   <section class="c12" data-tab="over"><h2><span id="acc-name">Qwen</span> &middot; Account &amp; challenge <span class="r mu" id="tier"></span></h2>
-    <div class="prog"><i id="pg"></i><span id="pgt"></span></div>
+    <div id="chal"></div><div id="capx"></div><div class="prog" style="display:none"><i id="pg"></i><span id="pgt"></span></div>
     <div class="kpis" id="kpis"></div>
   </section>
 
@@ -581,7 +638,7 @@ function render(){
     K('Max drawdown',n(a.max_dd_pct)+'%','closed + live equity',a.max_dd_pct<-5?'rd':'')+
     K('Trades',`${a.n}`,`${t.positions.length} open${ACC==='qwen'?' · '+(t.metrics.total_ticks||0)+' ticks':''}`)+
     K('Capital in use',n(t.margin_pct,1)+'%',`margin ${cur()}${n(t.margin_used,0)} · ${n(Math.max(0,100-t.margin_pct),1)}% idle · notional ${cur()}${n(t.exposure_usd,0)} (${n(t.exposure_usd/t.equity,1)}x)`);
-  kpiFlash();renderGraphs();renderPositions(t);renderFeed();renderHealth();renderEquity(a);renderBreakdown(a);renderTrades(t);renderCfg();renderH2H();renderNotes();renderCards();renderLive();
+  kpiFlash();renderGraphs();renderPositions(t);renderFeed();renderHealth();renderEquity(a);renderBreakdown(a);renderTrades(t);renderCfg();renderH2H();renderHome();renderNotes();renderCards();renderLive();
   $('#mver').textContent=m.version?'ollama '+m.version:'';
 }
 
@@ -700,6 +757,70 @@ function renderGraphs(){
   </div>`;
 }
 document.addEventListener('click',e=>{const h=e.target.closest('[data-hr]');if(h){HR=+h.dataset.hr;HIST=null;GSIG='';histTick();renderGraphs();return}const m=e.target.closest('[data-lm]');if(m){LATMODE=m.dataset.lm;GSIG='';renderGraphs()}});
+
+// ================= home: VS cards, comparison rows, dual equity, drawdown, scan mix, challenge gauge, capital =================
+const setH=(el,h)=>{if(el&&el._h!==h){el.innerHTML=h;el._h=h}};
+const CQ='#5aa9ff',CC2='#ffb454';
+function renderVS(){
+  const q=S.trading,c=S.claude,rq=(q.equity/q.start-1)*100,rc=(c.equity/c.start-1)*100,d=rq-rc;
+  const card=(nm,cls,t,r)=>`<div class="vsc ${cls}"><div class="vn"><i class="pu ${t.positions.length?'on':''}"></i>${nm}<small>${t.positions.length} open</small></div><b>${cur()}${n(t.equity)}</b><em class="${cl(r)}">${sg(r)}%</em></div>`;
+  const sc=Math.max(.08,Math.min(.92,.5+d*.06));
+  setH($('#vs'),card('Qwen','q',q,rq)+card('Claude','c',c,rc)+`<div class="lead"><i style="transform:scaleX(${sc.toFixed(3)})"></i></div><div class="leadt">${Math.abs(d)<.005?'Dead level':(d>0?'<b style="color:'+CQ+'">Qwen</b>':'<b style="color:'+CC2+'">Claude</b>')+' leads by '+n(Math.abs(d),2)+' points'}</div>`);
+}
+function renderHome(){
+  const A=S.trading,B=S.claude;
+  // --- comparison rows with a winner highlight
+  const R=[['Equity',x=>x.equity,v=>cur()+n(v),1],['Return',x=>(x.equity/x.start-1)*100,v=>sg(v)+'%',1],['Unrealized',x=>x.unrealized,v=>cur()+sg(v),1],['Realized',x=>x.realized,v=>cur()+sg(v),1],
+    ['Win rate',x=>x.analytics.win_rate,v=>v==null?'–':n(v,0)+'%',1],['Avg R per trade',x=>x.analytics.expectancy_r,v=>v==null?'–':sg(v)+'R',1],['Open now',x=>x.positions.length,v=>v,0],['Max drawdown',x=>x.analytics.max_dd_pct,v=>n(v)+'%',1]];
+  setH($('#h2h-v'),`<div class="hr hh"><span></span><b style="color:${CQ}">Qwen</b><b style="color:${CC2}">Claude</b></div>`+R.map(([l,g,f,cmp])=>{
+    const a=g(A),b=g(B),w=cmp&&a!=null&&b!=null&&Math.abs(a-b)>1e-9?(a>b?'q':'c'):'';
+    return `<div class="hr"><span class="hl">${l}</span><span class="hv ${w==='q'?'win q':''}">${f(a)}</span><span class="hv ${w==='c'?'win c':''}">${f(b)}</span></div>`}).join(''));
+  // --- dual equity curve (history sampled by the panel once a minute + live point)
+  const now=Date.now()/1000,e=((HIST&&HIST.eq)||[]).filter(x=>x[0]<now-30);let pts=e.map(x=>x.slice());
+  const t0=Math.min(A.analytics.curve[0].t,B.analytics.curve[0].t,pts.length?pts[0][0]:now);
+  pts.unshift([t0,A.start,B.start]);pts.push([now,A.equity,B.equity]);
+  const W=340,H=176,pl=34,pr=8,pt=10,pb=18,hi0=Math.max(...pts.flatMap(p=>[p[1],p[2]]),100),lo0=Math.min(...pts.flatMap(p=>[p[1],p[2]]),100),pad=Math.max(.15,(hi0-lo0)*.12),hi=hi0+pad,lo=lo0-pad;
+  const x0=pts[0][0],x1=pts[pts.length-1][0],X=t=>pl+(t-x0)/Math.max(1,x1-x0)*(W-pl-pr),Y=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb),base=Y(100);
+  const path=i=>pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[i]).toFixed(1)).join(' '),area=i=>path(i)+` L${X(x1).toFixed(1)} ${base.toFixed(1)} L${X(x0).toFixed(1)} ${base.toFixed(1)}Z`;
+  DUAL={pts,X,Y,W,H,pl,pr,x0,x1};
+  setH($('#dualwrap'),`<div class="dual"><svg viewBox="0 0 ${W} ${H}" id="dsv" role="img" aria-label="equity of both agents over time"><defs><linearGradient id="gq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CQ}" stop-opacity=".35"/><stop offset="1" stop-color="${CQ}" stop-opacity="0"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CC2}" stop-opacity=".3"/><stop offset="1" stop-color="${CC2}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${pl}" x2="${W-pr}" y1="${base}" y2="${base}" class="be"/><text x="2" y="${base+3}" class="ax">€100</text><text x="2" y="${Y(hi0)+3}" class="ax">${n(hi0,1)}</text>${lo0<99.9?`<text x="2" y="${Y(lo0)+3}" class="ax">${n(lo0,1)}</text>`:''}
+    <path d="${area(1)}" fill="url(#gq)"/><path d="${area(2)}" fill="url(#gc)"/><path d="${path(1)}" class="ln" stroke="${CQ}"/><path d="${path(2)}" class="ln" stroke="${CC2}"/>
+    <circle cx="${X(x1)}" cy="${Y(A.equity)}" r="3.2" fill="${CQ}" class="pt"/><circle cx="${X(x1)}" cy="${Y(B.equity)}" r="3.2" fill="${CC2}" class="pt"/>
+    <text x="${pl}" y="${H-4}" class="ax">${dt(x0)}</text><text x="${W-pr}" y="${H-4}" text-anchor="end" class="ax">now</text><line id="dcx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" class="cx" style="display:none"/></svg><div class="tip" id="dtip" style="display:none"></div></div>
+    <div class="gk"><span><i style="background:${CQ}"></i>Qwen</span><span><i style="background:${CC2}"></i>Claude</span><span>dashed = your €100 start \u2022 tap the chart to inspect</span></div>`);
+  // --- drawdown strip
+  const dd=i=>{let pk=-1e9;return pts.map(p=>{pk=Math.max(pk,p[i]);return[p[0],(p[i]/pk-1)*100]})},da=dd(1),db=dd(2),mn=Math.min(-.2,...da.map(p=>p[1]),...db.map(p=>p[1])),DH=54,DY=v=>4+(v/mn)*(DH-10);
+  const dp=a=>a.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+DY(p[1]).toFixed(1)).join(' '),dar=a=>`M${X(x0)} 4 `+a.map(p=>'L'+X(p[0]).toFixed(1)+' '+DY(p[1]).toFixed(1)).join(' ')+` L${X(x1)} 4Z`;
+  setH($('#ddwrap'),`<svg viewBox="0 0 ${W} ${DH}" class="dds" role="img" aria-label="drawdown"><line x1="${pl}" x2="${W-pr}" y1="4" y2="4" class="be"/><path d="${dar(da)}" fill="${CQ}" fill-opacity=".22"/><path d="${dar(db)}" fill="${CC2}" fill-opacity=".2"/><path d="${dp(da)}" class="ln" stroke="${CQ}" style="stroke-width:1.2"/><path d="${dp(db)}" class="ln" stroke="${CC2}" style="stroke-width:1.2"/><text x="2" y="12" class="ax">0%</text><text x="2" y="${DH-4}" class="ax">${n(mn,1)}%</text></svg>
+    <div class="gk"><span>deepest now: <b style="color:${CQ}">Qwen ${n(Math.min(0,da[da.length-1][1]),2)}%</b></span><span><b style="color:${CC2}">Claude ${n(Math.min(0,db[db.length-1][1]),2)}%</b></span></div>`);
+  // --- scan selectivity
+  const f=S.feed||[],qm={Filtered:0,Passed:0,Traded:0};f.forEach(r=>{const k=r.status.split(' ')[0];if(k==='FILTERED')qm.Filtered++;else if(k==='SKIPPED')qm.Passed++;else if(k==='EXECUTED')qm.Traded++});
+  const cn=S.claude_notes||[],cm={Filtered:0,Passed:cn.filter(r=>r.kind==='PASS').length,Traded:cn.filter(r=>r.kind==='TRADE').length};
+  const mix=(nm,col,m,note)=>{const tot=m.Filtered+m.Passed+m.Traded;return `<div class="mx"><div class="mxh"><b style="color:${col}">${nm}</b><span class="mu">${note}</span></div>${tot?`<div class="mxb">${['Filtered','Passed','Traded'].filter(k=>m[k]).map(k=>`<i class="m${k}" style="flex:${m[k]}"></i>`).join('')}</div><div class="gk"><span><i class="mFiltered"></i>filtered out ${m.Filtered}</span><span><i class="mPassed"></i>passed over ${m.Passed}</span><span><i class="mTraded"></i>traded ${m.Traded}</span></div>`:'<div class="gempty">no decisions yet</div>'}</div>`};
+  setH($('#scanmix'),mix('Qwen',CQ,qm,'last '+f.length+' scan decisions')+mix('Claude',CC2,cm,'last '+cn.filter(r=>r.kind==='PASS'||r.kind==='TRADE').length+' desk decisions'));
+  // --- challenge gauge
+  const t=T,prog=Math.max(0,Math.min(100,(t.equity-t.start)/(t.target-t.start)*100)),ms=[t.start,250,500,t.target].filter((v,i,a)=>(i===0||i===a.length-1||(v>t.start&&v<t.target)));
+  const nextM=ms.find(v=>v>t.equity)||t.target,pos=v=>(v-t.start)/(t.target-t.start)*100;
+  setH($('#chal'),`<div class="gauge"><div class="gtop"><b>${cur()}${n(t.equity)}</b><span>of ${cur()}${n(t.target,0)} \u2022 <b>${n(prog,1)}%</b> of the way</span></div><div class="gtrack"><i style="transform:scaleX(${(prog/100).toFixed(4)})"></i><u style="left:${prog}%"></u>${ms.map(v=>`<s style="left:${pos(v)}%"></s>`).join('')}</div>
+   <div class="gticks">${ms.map((v,i)=>`<span style="left:${pos(v)}%;transform:translateX(${i===0?'0':i===ms.length-1?'-100%':'-50%'})">${cur()}${n(v,0)}</span>`).join('')}</div><div class="gnext">Next milestone ${cur()}${n(nextM,0)}: needs ${cur()}${sg(nextM-t.equity)} more</div></div>`);
+  // --- capital allocation
+  const mp=Math.max(0,Math.min(100,t.margin_pct||0)),lev=t.exposure_usd/Math.max(1,t.equity),maxL=(S.config&&S.config.max_total_leverage)||4;
+  setH($('#capx'),`<div class="cap"><div class="gh"><b>Where the money is</b><span class="mu">${n(mp,1)}% in use</span></div><div class="seg3"><i class="m" style="flex:${mp||.1}"></i><i class="idl" style="flex:${100-mp||.1}"></i></div>
+   <div class="gk"><span><i style="background:#c4425e"></i>margin in use ${cur()}${n(t.margin_used,0)}</span><span><i style="background:#2a1219"></i>idle cash ${cur()}${n(Math.max(0,t.equity-t.margin_used),0)}</span></div>
+   <div class="gh" style="margin-top:12px"><b>Size of all positions</b><span class="mu">${n(lev,1)}\u00d7 your equity</span></div><div class="levb"><i style="transform:scaleX(${Math.min(1,lev/maxL).toFixed(3)})" class="${lev/maxL>.8?'hot':''}"></i><s style="left:${100/maxL}%"></s></div><div class="gk"><span>${cur()}${n(t.exposure_usd,0)} notional \u2022 limit ${maxL}\u00d7 \u2022 line = 1\u00d7 (no leverage)</span></div></div>`);
+}
+let DUAL=null;
+function dualInspect(e){
+  const sv=$('#dsv');if(!sv||!DUAL)return;const r=sv.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*DUAL.W,t=DUAL.x0+(Math.max(DUAL.pl,Math.min(DUAL.W-DUAL.pr,vx))-DUAL.pl)/(DUAL.W-DUAL.pl-DUAL.pr)*(DUAL.x1-DUAL.x0);
+  let b=DUAL.pts[0];for(const p of DUAL.pts)if(Math.abs(p[0]-t)<Math.abs(b[0]-t))b=p;
+  const cx=$('#dcx'),tip=$('#dtip'),x=DUAL.X(b[0]);cx.setAttribute('x1',x);cx.setAttribute('x2',x);cx.style.display='';
+  tip.style.display='';tip.innerHTML=`<small>${dt(b[0])}</small><b style="color:${CQ}">Qwen ${cur()}${n(b[1])}</b><b style="color:${CC2}">Claude ${cur()}${n(b[2])}</b>`;
+  const px_=x/DUAL.W*r.width;tip.style.left=Math.max(4,Math.min(r.width-124,px_-60))+'px';
+}
+document.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.dual'))dualInspect(e)},{passive:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.dual'))dualInspect(e)},{passive:true});
+document.addEventListener('pointerleave',()=>{const c=$('#dcx'),t=$('#dtip');if(c){c.style.display='none'}if(t)t.style.display='none'});
 function renderCountdown(){renderHealth();renderLive()}
 // ---- ASCII centipede v4: roams the WHOLE screen on a fixed overlay (pointer-events:none, so it never blocks or shifts anything)
 const MONO='"Cascadia Code","Cascadia Mono",Consolas,monospace',GLY='01/\\|<>=+*#:%&';
@@ -722,7 +843,7 @@ function cpStep(dt){
   if(chase){tx=CP.ptr.x;ty=CP.ptr.y}else{tx=W*.5+W*.42*Math.sin(CP.t*.19)+W*.06*Math.sin(CP.t*.53);ty=H*.46+H*.34*Math.sin(CP.t*.29+1)}
   let da=Math.atan2(ty-hd.y,tx-hd.x)-hd.a;da=Math.atan2(Math.sin(da),Math.cos(da));const turn=(st.scan?2.8:1.8)*dt;hd.a+=Math.max(-turn,Math.min(turn,da));
   const sc=W<520?.8:1.25;let v=(st.paused?5:st.scan?240:chase?170:80)*sc;if(chase&&Math.hypot(tx-hd.x,ty-hd.y)<60)v*=.35;
-  hd.x=Math.max(24,Math.min(W-24,hd.x+Math.cos(hd.a)*v*dt));hd.y=Math.max(30,Math.min(H-30,hd.y+Math.sin(hd.a)*v*dt));CP.trav+=v*dt;
+  hd.x=Math.max(24,Math.min(W-24,hd.x+Math.cos(hd.a)*v*dt));hd.y=Math.max(30,Math.min(H-(H>300?(W<520?150:140):30),hd.y+Math.sin(hd.a)*v*dt));CP.trav+=v*dt;
   const ch=CP.ch;ch[0].x=hd.x;ch[0].y=hd.y;for(let i=1;i<ch.length;i++){const a=ch[i-1],b=ch[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;b.x=a.x+dx/L*CP.sp;b.y=a.y+dy/L*CP.sp}
   if(!st.paused&&CP.emb.length<80&&Math.random()<(st.scan?.9:.2)){const a=hd.a+Math.PI+(Math.random()-.5)*1.2;CP.emb.push({x:hd.x,y:hd.y,vx:Math.cos(a)*(30+Math.random()*70),vy:Math.sin(a)*(30+Math.random()*70)-10,l:1})}
   for(const e of CP.emb){e.x+=e.vx*dt;e.y+=e.vy*dt;e.vy+=40*dt;e.l-=dt*.9}CP.emb=CP.emb.filter(e=>e.l>0);
@@ -791,8 +912,7 @@ function cpData(){
   CP.st.paused=!!(j.name&&!j.enabled)||age==null||age>900;CP.st.scan=!CP.st.paused&&cd!=null&&cd<=2&&cd>-40;
   if(age!=null&&CP.lastAge!=null&&age<CP.lastAge-30)cpRing(CP.hd.x,CP.hd.y,false);CP.lastAge=age;
   CP.st.pos=q.positions.map(p=>({coin:p.coin,u:p.unreal,a:'Q'})).concat(cl.positions.map(p=>({coin:p.coin,u:p.unreal,a:'C'}))).slice(0,6);
-  const f=x=>cur()+n(x.equity)+'  '+sg((x.equity/x.start-1)*100)+'%';
-  $('#rd-q').textContent=f(q);$('#rd-c').textContent=f(cl);
+  renderVS();
   $('#cp-sub').textContent=(CP.st.paused?'Resting: engine paused or stale':CP.st.scan?'Scanning the market':'Hunting: next scan soon')+' · '+CP.st.pos.length+' open trade'+(CP.st.pos.length===1?'':'s')+(CP.rm?'':' · move your cursor');
   heroFit();if(CP.rm){cpDrawCreature();if(CP.hw>20)cpDrawHero()}
 }
@@ -887,7 +1007,7 @@ function renderH2H(){
 }
 function renderNotes(){
   const L=S.claude_notes||[];
-  $('#cnotes').innerHTML=L.length?'<table>'+L.map(r=>`<tr><td class="l mu" style="white-space:nowrap;vertical-align:top">${dt(r.ts)}</td><td class="l" style="vertical-align:top"><span class="badge b-${r.kind==='TRADE'?'EXECUTED':r.kind==='PASS'?'SKIPPED':'ERROR'}" style="${r.kind==='NOTE'||r.kind==='REVIEW'?'background:#2c0e17;color:#cdb3b7':''}">${r.kind}</span> ${r.coin?'<b>'+esc(r.coin)+'</b> ':''}</td><td class="l" style="white-space:normal;min-width:220px;font-size:11px">${esc(r.text)}</td></tr>`).join('')+'</table>':'<div class="note">No notes yet.</div>';
+  setH($('#cnotes'),L.length?L.map(r=>`<div class="nt"><div class="nh"><span class="badge b-${r.kind==='TRADE'?'EXECUTED':r.kind==='PASS'?'SKIPPED':'NOTE'}">${r.kind}</span>${r.coin?' <b>'+esc(r.coin)+'</b>':''}<span class="mu">${dt(r.ts)}</span></div><p>${esc(r.text)}</p></div>`).join(''):'<div class="note">No notes yet.</div>');
 }
 function renderCfg(){
   if(ACC==='claude'){const kv=(a,b)=>`<div><div class="kv"><span class="mu">${a}</span><b>${b}</b></div></div>`;
