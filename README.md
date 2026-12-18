@@ -1,4 +1,4 @@
-﻿# paper-trading-lab
+# paper-trading-lab
 
 > **Work in progress.** This is an early, basic experiment, not a finished product. Expect rough edges, missing features and breaking changes.
 >

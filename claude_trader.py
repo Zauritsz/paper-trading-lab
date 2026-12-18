@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Claude's discretionary paper desk (Hyperliquid perps, paper money only).
 
 My own rules (NOT Qwen's) - paper money only, started $100 -> $1,000 challenge, same fee/slippage/funding model as Qwen so P&L is comparable:
