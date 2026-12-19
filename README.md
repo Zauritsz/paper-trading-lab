@@ -4,7 +4,7 @@
 >
 > **Paper trading only.** Nothing here places real orders, holds keys or touches real money. It is **not financial advice** and the strategies are **not proven profitable**. Do not use it to trade real funds.
 
-A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "Ã¢â€šÂ¬100 Ã¢â€ â€™ Ã¢â€šÂ¬1,000" paper challenge, and grew into:
+A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬100 ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬1,000" paper challenge, and grew into:
 
 | Piece | File | What it does |
 |---|---|---|
@@ -106,3 +106,7 @@ MIT, see `LICENSE`.
 ## Design layer
 
 The panel follows a short set of craft rules: semantic colour tokens, 150 ms ease-out feedback, loading / empty / error / populated states, visible keyboard focus, 40 px touch targets on phones, gains and losses always shown with a sign and an arrow (never colour alone), and a **Pause motion** button for the animated background. Still a work in progress, paper money only.
+
+### v15 console layout
+
+The panel shows one view at a time (Home, Open, Scans, Trades, System) on every screen size. Home is a stage plus live agent on top, then performance (numbers, equity, drawdown) and the account gauges. Open trades are plain-English story cards in a grid, with the raw table tucked behind a toggle.
