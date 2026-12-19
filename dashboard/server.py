@@ -88,13 +88,42 @@ def jload(path, default):
         return default
 
 
+_jcache, _jlock = {}, threading.Lock()
+
+
+def _tail_lines(path, tail):
+    """Last `tail` lines of a file, reading blocks from the end instead of the whole file."""
+    with open(path, "rb") as f:
+        f.seek(0, 2)
+        pos, buf = f.tell(), b""
+        while pos > 0 and buf.count(b"\n") <= tail:
+            step = min(262144, pos)
+            pos -= step
+            f.seek(pos)
+            buf = f.read(step) + buf
+    lines = buf.decode("utf-8", errors="replace").splitlines()
+    if pos > 0:
+        lines = lines[1:]  # first line may be cut mid-record
+    return lines[-tail:]
+
+
 def jsonl(path, tail=None):
+    """Parsed JSONL rows. Tail reads are cached per (file, tail) and invalidated by mtime+size, so repeated
+    requests no longer re-read and re-parse the multi-MB decision log. Returned rows are shared: do not mutate."""
     try:
-        lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
+        if tail:
+            stt = Path(path).stat()
+            key = (str(path), tail)
+            sig = (stt.st_mtime_ns, stt.st_size)
+            with _jlock:
+                hit = _jcache.get(key)
+            if hit and hit[0] == sig:
+                return hit[1]
+            lines = _tail_lines(path, tail)
+        else:
+            lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
     except Exception:
         return []
-    if tail:
-        lines = lines[-tail:]
     out = []
     for ln in lines:
         if ln.startswith("{"):
@@ -102,6 +131,9 @@ def jsonl(path, tail=None):
                 out.append(json.loads(ln))
             except Exception:
                 pass
+    if tail:
+        with _jlock:
+            _jcache[key] = (sig, out)
     return out
 
 
@@ -849,7 +881,11 @@ class H(BaseHTTPRequestHandler):
                 self.send_header("Connection", "keep-alive")
                 self.end_headers()
                 while True:
-                    self.wfile.write(b"data: " + json.dumps(build_state(), allow_nan=False, default=str).encode() + b"\n\n")
+                    try:
+                        frame = b"data: " + json.dumps(build_state(), allow_nan=False, default=str).encode() + b"\n\n"
+                    except Exception:  # one bad frame (e.g. a NaN) must not kill the stream or send a 500 mid-stream
+                        frame = b": skipped\n\n"
+                    self.wfile.write(frame)
                     self.wfile.flush()
                     time.sleep(2)
             if u.path == "/api/decisions":

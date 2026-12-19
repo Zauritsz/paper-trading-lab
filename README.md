@@ -162,3 +162,12 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - **Sky.** The full-page sky has three parallax star layers, a milky-way band, drifting nebula, constellation lines near the pointer or finger, comets, shooting stars, occasional supernova flashes and a tap burst. Motion Off draws one still frame.
 - **Polish.** Refined type scale, layered glass cards, one control style, sticky table headers, KPI bars and an equity sparkline, side-tinted position cards, redesigned Scans tiles and System health tiles.
 - **Mobile fixes.** Safe-area insets, scroll lock behind menus and sheets, back-gesture closing, swipe-down to close the inspector, no stacked overlays, no page zoom on inputs, no sideways scrolling down to 320 px, bigger tap targets, and no blur on large always-on panels on phones. Next scan and the version now live in the menu panel on small screens.
+
+
+## v24 pitch-black void
+
+- **Open canvas.** The boxes, cards and frames are gone. Content sits directly on pure #000000: big type, whitespace and hairline dividers only. Home is a full-bleed scan map with a huge floating wallet balance.
+- **Star-warp wallet.** When the balance changes the digits compress into a white star, the star ignites with a ring and warp streaks, and the new balance flies out and locks in. It animates only transform and opacity plus one small canvas, with no layout shift. Streaks are green when it rose and red when it fell. Motion Off swaps instantly.
+- **Removed.** The replay walker and the lens magnifier are deleted from the markup, scripts and styles.
+- **Void theme.** Every surface is #000000 or transparent. No blur, no elevation shadows, no grey or blue tints. Glow hierarchy: white for active, green for positive, red for negative.
+- **Faster and safer.** The server reads only the tail of the big decisions log and caches it. The page rejects incomplete or older updates, guards each section's render, stops timers in hidden tabs and avoids NaN and invalid-date displays.
