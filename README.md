@@ -154,3 +154,11 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - **Living sky.** A full-page canvas behind every view draws twinkling stars with glints, soft bloom, drifting light, a slow light sweep, shooting stars and a glow that follows the pointer. Motion Off or reduced-motion shows one still frame.
 - **Smoother UI.** Views fade in, and cards get a soft highlight that follows the pointer.
 - **Phone.** The header was tightened at narrow widths (the version badge and next-scan time are hidden under 480 px).
+
+
+## v23 observatory upgrade
+
+- **Qwen scanner.** The scan-map core is now a plasma nucleus with a corona, lens streaks, three counter-rotating rings, orbiting satellites and a glass HUD plate showing the coin count and time since the last tick. A radar beam sweeps the decision fan and makes the rays and coins flare as it passes. The core pulses on every engine tick. Quality scales down automatically on weak devices.
+- **Sky.** The full-page sky has three parallax star layers, a milky-way band, drifting nebula, constellation lines near the pointer or finger, comets, shooting stars, occasional supernova flashes and a tap burst. Motion Off draws one still frame.
+- **Polish.** Refined type scale, layered glass cards, one control style, sticky table headers, KPI bars and an equity sparkline, side-tinted position cards, redesigned Scans tiles and System health tiles.
+- **Mobile fixes.** Safe-area insets, scroll lock behind menus and sheets, back-gesture closing, swipe-down to close the inspector, no stacked overlays, no page zoom on inputs, no sideways scrolling down to 320 px, bigger tap targets, and no blur on large always-on panels on phones. Next scan and the version now live in the menu panel on small screens.
