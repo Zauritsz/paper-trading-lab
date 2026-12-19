@@ -177,3 +177,10 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 
 - The Qwen scanner now sits in the exact centre of the scan map and the decision groups orbit around it, with a gap at the bottom for the scanner readout. The radar beam sweeps the full circle.
 - Coin and group labels are plain text with a soft halo. The pill frames and the scanner plate frame are gone.
+
+
+## v25 hyperspace
+
+- Scan map 2.0: pseudo-3D camera with slow orbit and pointer parallax, constellation lines, comets with ion tails, fly-to camera when a coin is clicked, glowing aura and PnL ring on open positions, accretion ring on the scanner core.
+- Sky: a warp-speed boot intro (first load per tab), a hyperspace pulse on every view change, green/red/white novas on trade events, four depth layers and a faint white aurora.
+- UI: heading scan-line reveal, number decode on change, list stagger, pointer light on rows, magnetic buttons, star cursor with trail on desktop. Everything is skipped under Motion Off or reduced motion.
