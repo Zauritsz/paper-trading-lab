@@ -114,3 +114,7 @@ The panel shows one view at a time (Home, Open, Scans, Trades, System) on every 
 ## v16 blackout terminal
 
 The dashboard was rewritten from scratch as one vanilla HTML/CSS/JS file: pure black void, hairline borders, one wine accent, and glow only on live alerts, armed kill switches and scan sweeps. Views: Home, Open (cards, sortable table, slide-over inspector), Scans (summary pills, click for the raw payload), Trades, and System (Health, Logs, Controls with a separate Danger Zone). Every network widget has an error state with a Retry button, and charts say so when data is sparse. Paper trading only.
+
+## v17 starfield scan map
+
+Home now opens on a scan map: the Qwen scanner sits on the left as a glowing node and fans out to every coin it checked, with coins grouped and colour-coded by what it decided (open, traded, or the reason it passed). A replay band at the bottom plays the last decisions back with pause, 1x/2x/4x and live modes. Hover a dot for details, click it for the full payload. Chrome is amber on a star field, with a version badge in the top bar.
