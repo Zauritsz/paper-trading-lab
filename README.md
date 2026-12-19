@@ -126,3 +126,10 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - The ASCII centipede is back, crawling the replay rail and rippling with every replay pulse. Open trades ride on it as $ segments.
 - Springs on equity, the €1,000 gauge, margin bars and the replay scrubber; a shimmer on the header during scans; flashes on cards and rows for new trades, TP1 hits, closed trades and engine errors.
 - Performance guard: fewer stars and packets on screens 768px and narrower, automatic quality drop if frames get slow, and frame time shown under System, Health.
+
+## v19 blackout tri-tone
+
+- Three colours only: black background with near-black panels and white strokes, green for longs, passes and profit, red for shorts, rejects, alerts and loss. The amber and blue accents are gone.
+- Radar lens on the scan map (Lens button or the L key): drag it over the map to magnify a cluster, ring the coins under it, and read their 24h change, volume, funding and decision.
+- Starred coins, kept in this browser: star from any table, the inspector, or by right-clicking a coin on the map. The starred bar shows each one with its live P&L or last decision, jumps to it on click, and can filter the tables and the map to starred coins only.
+- Keys 1 to 5 switch views.

@@ -5,19 +5,19 @@
 <title>Qwen4 Control Panel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-/* Hallmark stamp: v18 kinetic starfield mission control (custom direction from the user's references: star void, amber terminal frame, colour-coded cluster tags; glow only on live alerts)
-   critique: no stacked legacy layers, no inline colours in JS markup, one chrome accent (amber), cluster colours only on the scan map, gain/loss/warn/model carry data meaning only */
+/* Hallmark stamp: v19 blackout tri-tone (custom direction from the user brief: pure black void, near-black floating panels, white strokes, green for long/pass/profit, red for short/reject/alert/loss)
+   critique: three colours only; greys are white at lower strength; no amber or blue anywhere; glow only on live alerts; one memorable thing: the radar lens on the scan map */
 :root{
-  --void:#000000;--panel:#050507;--drawer:#0b0c10;--raise:#111319;
-  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
-  --tx:#f2f3f5;--tx2:#b4b8c0;--tx3:#868b96;
-  --gain:#3ddc97;--loss:#ff6b80;--warn:#f2b134;--model:#6fb6ff;
-  --acc:#ffb627;--acc2:#ff8a1f;--yel:#ffd23f;--coal:#1b1c22;
-  --c1:#4fd6e8;--c2:#ff9f43;--c3:#ffd23f;--c4:#ff5d73;--c5:#b48cff;--c6:#ff7ac6;--c7:#6fb6ff;--c8:#9be15d;
+  --void:#000000;--panel:#050607;--drawer:#0a0b0d;--raise:#111316;
+  --line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.26);
+  --tx:#ffffff;--tx2:#c3c6cb;--tx3:#8c9097;
+  --gain:#3ddc97;--loss:#ff6b80;--warn:#ff6b80;--model:#ffffff;
+  --acc:#ffffff;--acc2:#d4d6da;--yel:#ffffff;--coal:#141518;
+  --c1:#ffffff;--c2:#dcdee2;--c3:#bfc2c7;--c4:#a3a7ad;--c5:#ffffff;--c6:#dcdee2;--c7:#bfc2c7;--c8:#a3a7ad;
   --glow-loss:0 0 0 1px rgba(255,107,128,.55),0 0 26px -4px rgba(255,107,128,.5);
-  --glow-live:0 0 0 1px rgba(255,182,39,.6),0 0 24px -6px rgba(255,182,39,.6);
+  --glow-live:0 0 0 1px rgba(255,255,255,.5),0 0 22px -6px rgba(255,255,255,.45);
   --ui:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
-  --mono:"Cascadia Code","Cascadia Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --mono:"Cascadia Mono","Cascadia Code",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --ease:cubic-bezier(.23,1,.32,1);--fast:150ms;--rail:72px;--top:52px;
 }
 *{box-sizing:border-box;margin:0}
@@ -37,7 +37,7 @@ button,select,input[type=text],input[type=search]{background:var(--drawer);borde
 button:hover:not(:disabled){border-color:var(--acc);background:var(--raise)}
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:not-allowed}
-button.on,button[aria-pressed=true]{border-color:var(--acc);background:rgba(255,182,39,.14);color:var(--yel)}
+button.on,button[aria-pressed=true]{border-color:var(--acc);background:rgba(255,255,255,.14);color:var(--yel)}
 button.ghost{background:transparent}
 button.sm{padding:3px 10px;font-size:12.5px}
 input::placeholder{color:var(--tx3)}
@@ -100,7 +100,7 @@ main{padding:22px 24px 64px;max-width:1700px;margin:0 auto}
 .ringw .rg0{fill:none;stroke:var(--coal);stroke-width:4}.ringw .rg1{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-dasharray:150.8;transition:stroke-dashoffset 900ms linear}
 .ringw b{position:absolute;inset:0;display:grid;place-items:center;font:600 18px var(--mono)}
 .agent.scan .ringw{box-shadow:var(--glow-live)}
-.sweep{position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,182,39,.5) 100%);opacity:0;animation:spin 1.3s linear infinite}
+.sweep{position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.5) 100%);opacity:0;animation:spin 1.3s linear infinite}
 .agent.scan .sweep{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 .agent .st{font:600 13px var(--ui);margin-bottom:3px}.agent .st.bad{color:var(--loss)}.agent .ds{font-size:13px;color:var(--tx2);overflow-wrap:anywhere}
@@ -108,7 +108,7 @@ main{padding:22px 24px 64px;max-width:1700px;margin:0 auto}
 .mini li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;min-width:0}
 .mini li b{flex:none}.mini li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2);min-width:0}
 .badge{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11.5px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
-.b-EXECUTED{color:var(--gain);border-color:rgba(61,220,151,.5)}.b-SKIPPED{color:var(--warn);border-color:rgba(242,177,52,.5)}.b-FILTERED{color:var(--model);border-color:rgba(111,182,255,.5)}.b-ERROR{color:var(--loss);border-color:rgba(255,107,128,.5)}
+.b-EXECUTED{color:var(--gain);border-color:rgba(61,220,151,.5)}.b-SKIPPED{color:var(--tx2);border-color:var(--line2)}.b-FILTERED{color:var(--loss);border-color:rgba(255,107,128,.5)}.b-ERROR{color:var(--loss);border-color:rgba(255,107,128,.5)}
 .chart svg{display:block;width:100%;height:auto}.chart text{fill:var(--tx3);font:10.5px var(--mono)}
 .gl{stroke:var(--line);stroke-width:1}.gt{stroke:var(--loss);stroke-width:1;stroke-dasharray:3 3}.be{stroke:var(--tx3);stroke-width:1;stroke-dasharray:3 4}.cx{stroke:var(--tx3);stroke-width:1}
 .ln{fill:none;stroke-width:1.8;stroke-linejoin:round}
@@ -167,7 +167,7 @@ td.trunc{max-width:520px;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .st2{font:600 11px var(--ui);text-align:center;padding:3px 0;border:1px solid var(--line2);border-radius:3px;color:var(--tx3)}.st2.hit{color:var(--gain);border-color:rgba(61,220,151,.5)}.st2.stop{color:var(--loss);border-color:rgba(255,107,128,.5)}
 .dh{font:600 13px var(--ui);color:var(--tx2);margin:18px 0 8px}
 .ck{display:flex;gap:10px;padding:6px 0;font-size:13px;line-height:1.4}.ck i{flex:none;width:14px;height:14px;margin-top:2px;border-radius:50%;border:1px solid var(--tx3)}.ck.on i{background:var(--gain);border-color:var(--gain)}.ck.warn i{background:var(--warn);border-color:var(--warn)}.ck small{display:block;color:var(--tx3);font-size:12px}.ck em{color:var(--tx3);font-style:normal}
-.verdict{margin-top:12px;padding:10px 12px;border:1px solid rgba(61,220,151,.45);border-radius:4px;font-size:13px}.verdict.w{border-color:rgba(242,177,52,.5)}
+.verdict{margin-top:12px;padding:10px 12px;border:1px solid rgba(61,220,151,.45);border-radius:4px;font-size:13px}.verdict.w{border-color:rgba(255,107,128,.5)}
 .plnote{font-size:12px;color:var(--tx3);margin-top:10px}
 .chartbox svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--void)}.chartbox text{fill:var(--tx3);font:10.5px var(--mono)}
 .chartbox .cap2{display:flex;justify-content:space-between;font-size:12px;color:var(--tx3);margin-top:6px}
@@ -194,35 +194,35 @@ td.trunc{max-width:520px;overflow:hidden;text-overflow:ellipsis;text-align:left}
 button.kill{border-color:rgba(255,107,128,.5);color:var(--loss)}button.kill.armed{background:rgba(255,107,128,.14);box-shadow:var(--glow-loss);color:#fff}
 
 /* ---------- v17: starfield mission control ---------- */
-body{background-color:var(--void);background-image:radial-gradient(circle,rgba(255,255,255,.34) .7px,transparent 1.2px),radial-gradient(circle,rgba(255,255,255,.18) .6px,transparent 1px),radial-gradient(circle,rgba(255,210,63,.28) .7px,transparent 1.2px);background-size:113px 97px,61px 71px,211px 173px;background-position:0 0,29px 41px,71px 13px;background-attachment:fixed}
-#top{border-bottom-color:rgba(255,182,39,.55)}
-#nav{border-right-color:rgba(255,182,39,.3)}
+body{background-color:var(--void);background-image:radial-gradient(circle,rgba(255,255,255,.34) .7px,transparent 1.2px),radial-gradient(circle,rgba(255,255,255,.18) .6px,transparent 1px),radial-gradient(circle,rgba(255,255,255,.28) .7px,transparent 1.2px);background-size:113px 97px,61px 71px,211px 173px;background-position:0 0,29px 41px,71px 13px;background-attachment:fixed}
+#top{border-bottom-color:rgba(255,255,255,.55)}
+#nav{border-right-color:rgba(255,255,255,.3)}
 .ver{font:700 11px/1.6 var(--mono);color:var(--void);background:var(--acc);padding:0 6px;border-radius:2px}
 #clock{font:600 14px var(--mono);color:var(--acc)}
-.code{display:inline-block;font:700 10.5px/1.6 var(--mono);font-style:normal;color:var(--acc);border:1px solid currentColor;background:rgba(255,182,39,.12);padding:0 5px;border-radius:2px;margin-right:4px}
+.code{display:inline-block;font:700 10.5px/1.6 var(--mono);font-style:normal;color:var(--acc);border:1px solid currentColor;background:rgba(255,255,255,.12);padding:0 5px;border-radius:2px;margin-right:4px}
 .code.kill-c{color:var(--loss);background:rgba(255,107,128,.12)}
 .card{background:rgba(5,5,7,.94)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:16px}
 .side{display:grid;gap:16px;align-content:start}
 .side .card{display:flex;flex-direction:column}
-.mapcard{padding:0;display:flex;flex-direction:column;min-height:540px;overflow:hidden;background:var(--void);border-color:rgba(255,182,39,.4)}
-.maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid rgba(255,182,39,.5);font:12.5px var(--mono);color:var(--tx2)}
+.mapcard{padding:0;display:flex;flex-direction:column;min-height:540px;overflow:hidden;background:var(--void);border-color:rgba(255,255,255,.4)}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.5);font:12.5px var(--mono);color:var(--tx2)}
 .maphead b{color:var(--tx);font-weight:600}
 #map{flex:1 1 0;min-height:0;width:100%;display:block;cursor:crosshair}
 .maptip{position:absolute;z-index:3;max-width:260px;padding:6px 9px;background:var(--drawer);border:1px solid var(--acc);border-radius:3px;font:12px/1.4 var(--mono);pointer-events:none}
-.band{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 12px;border-top:2px solid var(--yel);background:rgba(255,210,63,.09);color:var(--yel);font:12px var(--mono)}
+.band{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 12px;border-top:2px solid var(--yel);background:rgba(255,255,255,.09);color:var(--yel);font:12px var(--mono)}
 #rep-t{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rep{display:flex;gap:4px}
-.band button{min-height:0;padding:2px 9px;font:600 11.5px var(--mono);background:transparent;border-color:rgba(255,210,63,.45);color:var(--yel)}
+.band button{min-height:0;padding:2px 9px;font:600 11.5px var(--mono);background:transparent;border-color:rgba(255,255,255,.45);color:var(--yel)}
 .band button.on{background:var(--yel);color:var(--void);border-color:var(--yel)}
 .sgrid b{display:inline-block;padding:1px 7px;border:1px solid var(--line2);border-radius:2px}
 .sgrid b.gain{border-color:currentColor;background:rgba(61,220,151,.1)}.sgrid b.loss{border-color:currentColor;background:rgba(255,107,128,.1)}
 .pch .pnl{padding:0 7px;border:1px solid currentColor;border-radius:2px}
-.reasons b{padding:0 6px;border:1px solid rgba(255,182,39,.5);border-radius:2px;color:var(--acc)}
+.reasons b{padding:0 6px;border:1px solid rgba(255,255,255,.5);border-radius:2px;color:var(--acc)}
 th{color:var(--acc);font-family:var(--mono);font-size:11.5px}
 
 /* ---------- v18: kinetic layer ---------- */
-.mseg{display:inline-flex;border:1px solid rgba(255,182,39,.5);border-radius:3px;overflow:hidden}
+.mseg{display:inline-flex;border:1px solid rgba(255,255,255,.5);border-radius:3px;overflow:hidden}
 .mseg button{border:0;border-radius:0;padding:4px 10px;font:600 11.5px var(--mono);background:transparent;color:var(--tx3)}
 .mseg button:hover:not(.on){color:var(--tx);background:var(--raise)}
 .mseg button.on{background:var(--acc);color:var(--void)}
@@ -231,16 +231,32 @@ body.scanning #top::after{opacity:1;animation:shim 1.3s linear infinite}
 @keyframes shim{from{transform:translateX(-110%)}to{transform:translateX(370%)}}
 @keyframes flashb{0%,100%{box-shadow:0 0 0 0 transparent}30%,65%{box-shadow:0 0 0 1px var(--fc),0 0 24px -3px var(--fc)}}
 @keyframes flashbg{0%,100%{background-color:transparent}40%{background-color:var(--fcb)}}
-.flash{--fc:var(--acc);--fcb:rgba(255,182,39,.16);animation:flashb 1s var(--ease) 2}
+.flash{--fc:var(--acc);--fcb:rgba(255,255,255,.16);animation:flashb 1s var(--ease) 2}
 .flash.f-gain{--fc:var(--gain);--fcb:rgba(61,220,151,.16)}.flash.f-loss{--fc:var(--loss);--fcb:rgba(255,107,128,.16)}
 tr.flash{animation:none}tr.flash td{animation:flashbg 1s var(--ease) 2}
 .err.flash{animation-iteration-count:1}
 .band{flex-direction:column;align-items:stretch;padding:0 12px 6px;gap:2px}
 #bus{display:block;width:100%;height:42px}
 .bandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.scrub{flex:0 0 110px;height:3px;background:rgba(255,210,63,.18);position:relative;overflow:hidden;border-radius:2px}
+.scrub{flex:0 0 110px;height:3px;background:rgba(255,255,255,.18);position:relative;overflow:hidden;border-radius:2px}
 .scrub i{position:absolute;inset:0;background:var(--yel);transform-origin:left;transform:scaleX(0)}
 .track i{transition:none}
+
+/* ---------- v19: starred bar, star buttons, radar lens ---------- */
+#starbar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:14px;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:12.5px;color:var(--tx2)}
+#starbar .sl{font-weight:600;color:var(--tx);white-space:nowrap}
+#starbar .chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0;flex:1}
+#starbar .chip{display:inline-flex;align-items:baseline;gap:7px;padding:3px 10px;border-radius:999px;font:12px var(--mono);background:var(--drawer)}
+#starbar .chip em{font-style:normal}
+#starbar .keys{color:var(--tx3);font-size:12px;white-space:nowrap}
+#starbar kbd{font:11px var(--mono);color:var(--tx2);border:1px solid var(--line2);border-radius:3px;padding:0 4px}
+.star{background:transparent;border:0;border-radius:3px;padding:0 5px 0 0;color:var(--tx3);font-size:14px;line-height:1;vertical-align:-1px}
+.star[aria-pressed=true]{color:var(--tx)}
+.star:hover:not(:disabled){background:transparent;color:var(--tx)}
+.mh-r{display:flex;align-items:center;gap:10px}
+#lensbtn{padding:2px 10px;font-size:12px}
+#map.lens{touch-action:none;cursor:crosshair}
+@media (max-width:768px){#starbar .keys{display:none}}
 
 /* ---------- phone ---------- */
 @media(max-width:1100px){.hero{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.cols2{grid-template-columns:1fr}}
@@ -265,26 +281,27 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
 <body class="loading" data-v="over">
 <nav id="nav" aria-label="Views">
   <div class="logo" aria-hidden="true">Q4</div>
-  <button data-nav="over" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Home</button>
-  <button data-nav="pos"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span id="nv-pos">Open</span></button>
-  <button data-nav="feed"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12L18 6"/><circle cx="12" cy="12" r="1.5"/></svg>Scans</button>
-  <button data-nav="trades"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Trades</button>
-  <button data-nav="sys"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>System</button>
+  <button data-nav="over" class="on" title="Home (key 1)" aria-keyshortcuts="1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Home</button>
+  <button data-nav="pos" title="Open (key 2)" aria-keyshortcuts="2"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span id="nv-pos">Open</span></button>
+  <button data-nav="feed" title="Scans (key 3)" aria-keyshortcuts="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12L18 6"/><circle cx="12" cy="12" r="1.5"/></svg>Scans</button>
+  <button data-nav="trades" title="Trades (key 4)" aria-keyshortcuts="4"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Trades</button>
+  <button data-nav="sys" title="System (key 5)" aria-keyshortcuts="5"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>System</button>
 </nav>
 
 <header id="top">
-  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v18</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
+  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v19</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
   <div class="tc"><span class="lbl">Next scan</span><b id="nextscan">–:––</b><span class="pill chip" id="enginechip"><i class="dot"></i><span>engine</span></span></div>
   <div class="tr"><b id="clock" class="hide-s"></b><div id="eqbar"></div><div class="mseg" id="motion" role="radiogroup" aria-label="Motion"><button type="button" role="radio" data-motion="auto" title="Follow the system reduce-motion setting">Auto</button><button type="button" role="radio" data-motion="force" title="Always animate">Force</button><button type="button" role="radio" data-motion="off" title="Freeze all motion">Off</button></div></div>
 </header>
 <div id="stale" role="alert" hidden>No update from the panel for 15 seconds. Check that the PC is on and online. This page reconnects by itself, and the panel restarts within 5 minutes if it stopped.</div>
 
 <main>
+<div id="starbar" aria-label="Starred coins"></div>
 <!-- ============ HOME ============ -->
 <section class="view" data-v="over">
   <div class="hero">
     <div class="card mapcard" id="mapcard">
-      <div class="maphead"><span><i class="code">SCAN</i><b>Scan map</b> <span id="map-sub"></span></span><span class="hide-s">hover a dot, click to inspect</span></div>
+      <div class="maphead"><span><i class="code">SCAN</i><b>Scan map</b> <span id="map-sub"></span></span><span class="mh-r"><span class="hide-s">click a dot to inspect, right-click or S to star</span><button id="lensbtn" type="button" class="sm" aria-pressed="false" aria-keyshortcuts="L" title="Radar lens: drag it over the map (key L)">Lens</button></span></div>
       <canvas id="map" aria-label="Scan map: the Qwen scanner fans out to every coin it checked, grouped by what it decided. The Scans view lists the same data as a table."></canvas>
       <div class="maptip" id="maptip" hidden></div>
       <div class="band"><canvas id="bus" aria-hidden="true"></canvas><div class="bandrow"><span id="rep-t">Replay of the last scan decisions</span><div class="scrub" aria-hidden="true"><i data-tw="scrub"></i></div><span class="rep"><button id="rep-play" type="button">Pause</button><button data-rs="1" type="button" class="on">1x</button><button data-rs="2" type="button">2x</button><button data-rs="4" type="button">4x</button><button id="rep-live" type="button">Live</button></span></div></div>
@@ -419,7 +436,7 @@ function tick(){
 }
 function render(){
   if(!S)return;document.body.classList.remove('loading');
-  detectEvents();renderTop();mapData();
+  detectEvents();renderTop();renderStarbar();mapData();
   ({over:renderHome,pos:renderPos,feed:renderFeed,trades:renderTrades,sys:renderSys})[V]();
   const np=S.trading.positions.length;$('#nv-pos').innerHTML='Open'+(np?`<em class="bdg">${np}</em>`:'');
   if(DR.open)renderDrawer();
@@ -536,13 +553,13 @@ function renderPos(){
   if(!ps.length){const bl=S.pipeline.blockers||[];
     setH($('#pcards'),`<div class="card br" style="grid-column:1/-1"><h3>Nothing open right now</h3><div class="empty">${bl.length?'Entries are blocked: '+esc(bl.join('; '))+'.':'The engine scans every 5 minutes and opens a paper trade when a setup passes every rule. Check the Scans view to see why recent coins were skipped.'}</div></div>`);
     setH($('#ptable'),'<tr><td class="l dim" style="padding:16px">No open positions.</td></tr>');return}
-  setH($('#pcards'),ps.map(p=>`<article class="pc" tabindex="0" role="button" data-open="${p.entry_ts}" aria-label="Inspect ${esc(p.coin)} ${p.side}"><div class="pch"><b>${esc(p.coin)}</b><span class="side ${p.side==='LONG'?'long':'short'}">${p.side==='LONG'?'\u25b2 LONG':'\u25bc SHORT'}</span><span class="dim" style="font-size:12.5px">${esc(p.setup||'')}</span><span class="pnl ${cls(p.unreal)}" data-tw="pp-${esc(p.coin)}">${tw('pp-'+p.coin,p.unreal,v=>fmtEur(v,{sign:true}))}</span></div>
+  setH($('#pcards'),ps.map(p=>`<article class="pc" tabindex="0" role="button" data-open="${p.entry_ts}" aria-label="Inspect ${esc(p.coin)} ${p.side}"><div class="pch">${starBtn(p.coin)}<b>${esc(p.coin)}</b><span class="side ${p.side==='LONG'?'long':'short'}">${p.side==='LONG'?'\u25b2 LONG':'\u25bc SHORT'}</span><span class="dim" style="font-size:12.5px">${esc(p.setup||'')}</span><span class="pnl ${cls(p.unreal)}" data-tw="pp-${esc(p.coin)}">${tw('pp-'+p.coin,p.unreal,v=>fmtEur(v,{sign:true}))}</span></div>
    <div class="pcm">${pr(p.entry)} \u2192 ${pr(p.mark)} \u00b7 ROI ${sg(p.roi_pct,1)}% \u00b7 size ${fmtEur(p.notional,{d:0})} at ${n(p.leverage,1)}\u00d7 \u00b7 open ${dur(p.age_s)}</div>${barHtml(p)}
    <div class="pcf"><span>Stop ${pr(p.sl)}${p.tp1_hit?' (breakeven)':''}</span><span>TP1 ${pr(p.tp1)}${p.tp1_hit?' \u2713':''}</span><span>TP2 ${pr(p.tp2)}</span></div></article>`).join(''));
   const C=[['coin','Token','l'],['side','Side','l'],['entry','Entry'],['mark','Mark'],['notional','Size'],['unreal','Unrealized'],['roi_pct','ROI'],['dist_sl_pct','To stop'],['age_s','Open for']];
-  const rows=[...ps].sort((a,b)=>{const x=a[PS.k],y=b[PS.k];return (x>y?1:x<y?-1:0)*PS.d});
+  const rows=[...ps].filter(p=>starPass(p.coin)).sort((a,b)=>{const x=a[PS.k],y=b[PS.k];return (x>y?1:x<y?-1:0)*PS.d});
   setH($('#ptable'),'<tr>'+C.map(([k,l,c])=>`<th data-psort="${k}" class="${c||''}" aria-sort="${PS.k===k?(PS.d>0?'ascending':'descending'):'none'}">${l}${PS.k===k?(PS.d>0?' \u25b2':' \u25bc'):''}</th>`).join('')+'</tr>'+
-   rows.map(p=>`<tr class="click" tabindex="0" data-open="${p.entry_ts}"><td class="l"><b>${esc(p.coin)}</b></td><td class="l ${p.side==='LONG'?'gain':'loss'}">${p.side==='LONG'?'\u25b2':'\u25bc'} ${p.side}</td><td>${pr(p.entry)}</td><td>${pr(p.mark)}</td><td>${fmtEur(p.notional,{d:0})}</td><td class="${cls(p.unreal)}">${fmtEur(p.unreal,{sign:true})}</td><td class="${cls(p.roi_pct)}">${sg(p.roi_pct,1)}%</td><td class="${p.dist_sl_pct<1?'warn':''}">${n(p.dist_sl_pct,2)}%</td><td>${dur(p.age_s)}</td></tr>`).join(''));
+   rows.map(p=>`<tr class="click" tabindex="0" data-open="${p.entry_ts}"><td class="l">${starBtn(p.coin)}<b>${esc(p.coin)}</b></td><td class="l ${p.side==='LONG'?'gain':'loss'}">${p.side==='LONG'?'\u25b2':'\u25bc'} ${p.side}</td><td>${pr(p.entry)}</td><td>${pr(p.mark)}</td><td>${fmtEur(p.notional,{d:0})}</td><td class="${cls(p.unreal)}">${fmtEur(p.unreal,{sign:true})}</td><td class="${cls(p.roi_pct)}">${sg(p.roi_pct,1)}%</td><td class="${p.dist_sl_pct<1?'warn':''}">${n(p.dist_sl_pct,2)}%</td><td>${dur(p.age_s)}</td></tr>`).join(''));
 }
 
 /* ============ scans ============ */
@@ -553,13 +570,13 @@ async function loadFeed(){
   if(S)renderFeed()}
 function renderFeed(){
   const all=S.feed||[],cnt={'FILTERED OUT':0,SKIPPED:0,EXECUTED:0};all.forEach(r=>{const k=r.status.split(' ')[0];if(k==='FILTERED')cnt['FILTERED OUT']++;else if(k==='SKIPPED')cnt.SKIPPED++;else if(k==='EXECUTED')cnt.EXECUTED++});
-  const P=[['FILTERED OUT','Filtered out','Blocked by a trend or liquidity rule','model'],['SKIPPED','Passed over','Cleared the filters but no entry trigger','warn'],['EXECUTED','Traded','Opened a paper position','gain']];
+  const P=[['FILTERED OUT','Filtered out','Blocked by a trend or liquidity rule','loss'],['SKIPPED','Passed over','Cleared the filters but no entry trigger',''],['EXECUTED','Traded','Opened a paper position','gain']];
   setH($('#sumbar'),P.map(([k,l,d,c])=>`<button type="button" data-fst="${k}" aria-pressed="${FEEDF.st===k}" title="${d}"><b class="${c}">${cnt[k]}</b><span>${l}</span></button>`).join(''));
-  const rows=FEEDO||all;$('#feedn').textContent=(FEEDO?'filtered: ':'last ')+rows.length+' decisions, newest first';
+  const rows=(FEEDO||all).filter(r=>starPass(r.coin));$('#feedn').textContent=(FEEDO?'filtered: ':'last ')+rows.length+' decisions, newest first';
   const note=$('#feed-note');
   if(FEEDERR){note.hidden=false;note.className='';note.innerHTML=errBox('the filtered decisions',FEEDERR,'feed')}else{note.hidden=true}
   setH($('#feedt'),'<tr><th class="l">Time</th><th class="l">Coin</th><th class="l">Status</th><th class="l hide-s">Code</th><th class="l">Why</th></tr>'+
-   (rows.length?rows.map(r=>{const k=r.status.split(' ')[0];return `<tr class="click" tabindex="0" data-dec="${r.ts}|${esc(r.coin)}"><td class="l dim">${tm(r.ts)}</td><td class="l"><b>${esc(r.coin)}</b></td><td class="l"><span class="badge b-${esc(k)}">${esc(r.status.toLowerCase())}</span></td><td class="l dim hide-s">${esc(r.code)}</td><td class="trunc" title="${esc(r.result)}">${esc(r.result)}</td></tr>`}).join(''):`<tr><td class="l dim" colspan="5" style="padding:16px">${FEEDF.st||FEEDF.q?'Nothing matches these filters.':'No decisions yet. The engine scans about every 5 minutes.'}</td></tr>`));
+   (rows.length?rows.map(r=>{const k=r.status.split(' ')[0];return `<tr class="click" tabindex="0" data-dec="${r.ts}|${esc(r.coin)}"><td class="l dim">${tm(r.ts)}</td><td class="l">${starBtn(r.coin)}<b>${esc(r.coin)}</b></td><td class="l"><span class="badge b-${esc(k)}">${esc(r.status.toLowerCase())}</span></td><td class="l dim hide-s">${esc(r.code)}</td><td class="trunc" title="${esc(r.result)}">${esc(r.result)}</td></tr>`}).join(''):`<tr><td class="l dim" colspan="5" style="padding:16px">${FEEDF.st||FEEDF.q?'Nothing matches these filters.':'No decisions yet. The engine scans about every 5 minutes.'}</td></tr>`));
 }
 
 /* ============ trades ============ */
@@ -578,10 +595,10 @@ function renderTrades(){
   const rows=a[BDT]||[];
   setH($('#bd'),'<tr><th class="l">'+BD[BDT]+'</th><th>Trades</th><th>Win %</th><th>Avg R</th><th>Net P&amp;L</th></tr>'+(rows.length?rows.map(r=>`<tr><td class="l">${esc(r.key)}</td><td>${r.n}</td><td>${n(r.win_rate,0)}%</td><td class="${cls(r.avg_r)}">${sg(r.avg_r)}</td><td class="${cls(r.pnl)}">${fmtEur(r.pnl,{sign:true})}</td></tr>`).join(''):'<tr><td class="l dim" colspan="5" style="padding:16px">No closed trades yet. This table fills in as the engine trades.</td></tr>'));
   const f=$('#t-out').value,q=$('#t-q').value.toLowerCase();
-  const list=t.recent_closed.filter(r=>(!f||r.outcome===f)&&(!q||(r.token+' '+r.closed_by).toLowerCase().includes(q))).sort((x,y)=>((x[TS.k]>y[TS.k])-(x[TS.k]<y[TS.k]))*TS.d);
+  const list=t.recent_closed.filter(r=>starPass(r.token)&&(!f||r.outcome===f)&&(!q||(r.token+' '+r.closed_by).toLowerCase().includes(q))).sort((x,y)=>((x[TS.k]>y[TS.k])-(x[TS.k]<y[TS.k]))*TS.d);
   const C=[['timestamp','Closed','l'],['token','Token','l'],['direction','Side','l'],['entry_price','Entry'],['exit_price','Exit'],['hold_mins','Held'],['gross_usd','Gross'],['fees_usd','Fees'],['funding_usd','Funding'],['pnl_usd','Net P&amp;L'],['r_multiple','R'],['closed_by','Exit'],['setup_type','Setup']];
   setH($('#trades'),'<tr>'+C.map(([k,l,c])=>`<th data-tsort="${k}" class="${c||''}">${l}${TS.k===k?(TS.d>0?' \u25b2':' \u25bc'):''}</th>`).join('')+'</tr>'+
-   (list.length?list.map(r=>`<tr class="click" tabindex="0" data-trade="${r.timestamp}"><td class="l">${dt(r.timestamp)}</td><td class="l"><b>${esc(r.token)}</b></td><td class="l ${r.direction==='LONG'?'gain':'loss'}">${r.direction}</td><td>${px(r.entry_price)}</td><td>${px(r.exit_price)}</td><td>${dur(r.hold_mins*60)}</td><td class="${cls(r.gross_usd)}">${fmtEur(r.gross_usd,{sign:true})}</td><td class="dim">${fmtEur(r.fees_usd)}</td><td class="dim">${fmtEur(r.funding_usd)}</td><td class="${cls(r.pnl_usd)}"><b>${fmtEur(r.pnl_usd,{sign:true})}</b></td><td class="${cls(r.r_multiple)}">${sg(r.r_multiple)}</td><td>${esc(r.closed_by)}</td><td>${esc(r.setup_type)}</td></tr>`).join(''):`<tr><td class="l dim" colspan="13" style="padding:16px">${t.recent_closed.length?'Nothing matches these filters.':'No completed paper trades yet.'}</td></tr>`));
+   (list.length?list.map(r=>`<tr class="click" tabindex="0" data-trade="${r.timestamp}"><td class="l">${dt(r.timestamp)}</td><td class="l">${starBtn(r.token)}<b>${esc(r.token)}</b></td><td class="l ${r.direction==='LONG'?'gain':'loss'}">${r.direction}</td><td>${px(r.entry_price)}</td><td>${px(r.exit_price)}</td><td>${dur(r.hold_mins*60)}</td><td class="${cls(r.gross_usd)}">${fmtEur(r.gross_usd,{sign:true})}</td><td class="dim">${fmtEur(r.fees_usd)}</td><td class="dim">${fmtEur(r.funding_usd)}</td><td class="${cls(r.pnl_usd)}"><b>${fmtEur(r.pnl_usd,{sign:true})}</b></td><td class="${cls(r.r_multiple)}">${sg(r.r_multiple)}</td><td>${esc(r.closed_by)}</td><td>${esc(r.setup_type)}</td></tr>`).join(''):`<tr><td class="l dim" colspan="13" style="padding:16px">${t.recent_closed.length?'Nothing matches these filters.':'No completed paper trades yet.'}</td></tr>`));
 }
 
 /* ============ system ============ */
@@ -753,7 +770,7 @@ function renderDrawer(){
   if(DR.mode==='pos'){
     const p=curPos();
     if(!p){$('#dr-t').textContent='Position closed';$('#dr-sub').textContent='';$('#dr-tabs').innerHTML='';setH($('#dr-body'),'<div class="empty">This position is no longer open. Check the Trades view for its closed record.</div>');return}
-    $('#dr-t').innerHTML=`${esc(p.coin)} <span class="side ${p.side==='LONG'?'long':'short'}">${p.side}</span> <span class="${cls(p.unreal)} mono">${eur(p.unreal)}</span>`;
+    $('#dr-t').innerHTML=`${starBtn(p.coin)}${esc(p.coin)} <span class="side ${p.side==='LONG'?'long':'short'}">${p.side}</span> <span class="${cls(p.unreal)} mono">${eur(p.unreal)}</span>`;
     $('#dr-sub').textContent=`Hyperliquid perpetual, paper money. Entered ${whenTxt(p.entry_ts)}, open ${dur(p.age_s)}.`;
     setH($('#dr-tabs'),Object.entries(DTABS).map(([k,v])=>`<button class="${DR.tab===k?'on':''}" data-dtab="${k}" type="button" role="tab" aria-selected="${DR.tab===k}">${v}</button>`).join(''));
     const rl=p.realized||0,fl=p.unreal-rl,half=p.qty?Math.round(p.qty_open/p.qty*100):100;
@@ -765,7 +782,7 @@ function renderDrawer(){
     if(DR.tload){$('#dr-t').textContent='Loading trade';$('#dr-sub').textContent='';setH($('#dr-body'),'<div class="skel"></div>');return}
     if(DR.terr){$('#dr-t').textContent='Trade record';$('#dr-sub').textContent='';setH($('#dr-body'),errBox('this trade',DR.terr,'trade'));return}
     const j=DR.trade||{},win=j.pnl_usd>=0,end={TP2:'hit target 2',TP1:'hit target 1',SL:'hit the stop-loss',STOP:'hit the stop-loss',TIME:'reached the time limit',TIME_STOP:'reached the time limit'}[String(j.closed_by||'').toUpperCase()]||('closed: '+esc(j.closed_by||'unknown'));
-    $('#dr-t').innerHTML=`${esc(j.token||'')} <span class="side ${j.direction==='LONG'?'long':'short'}">${esc(j.direction||'')}</span> <span class="${cls(j.pnl_usd)} mono">${eur(j.pnl_usd)}</span>`;$('#dr-sub').textContent='Closed '+(j.timestamp?whenTxt(j.timestamp):'');
+    $('#dr-t').innerHTML=`${j.token?starBtn(j.token):''}${esc(j.token||'')} <span class="side ${j.direction==='LONG'?'long':'short'}">${esc(j.direction||'')}</span> <span class="${cls(j.pnl_usd)} mono">${eur(j.pnl_usd)}</span>`;$('#dr-sub').textContent='Closed '+(j.timestamp?whenTxt(j.timestamp):'');
     setH($('#dr-body'),`<p>${win?'A winning':'A losing'} trade that ${end}.</p><div class="sgrid"><div><small>Entry to exit</small><b>${pr(j.entry_price)} \u2192 ${pr(j.exit_price)}</b></div><div><small>Held for</small><b>${dur((j.hold_mins||0)*60)}</b></div><div><small>Result</small><b class="${cls(j.r_multiple)}">${sg(j.r_multiple,1)}\u00d7 the amount risked</b></div><div><small>Fees and funding</small><b>${fmtEur((j.fees_usd||0)+(j.funding_usd||0))}</b></div></div><div class="plnote">Setup: ${esc(j.setup_type||'n/a')}. Paper money only.</div>`+(DR.raw?`<pre id="dr-raw-out">${esc(JSON.stringify(j,null,2))}</pre>`:''));
   }
   $('#dr-raw').textContent=DR.raw?'Hide raw JSON':'Show raw JSON (debug)';
@@ -795,6 +812,27 @@ async function runAction(a){
   catch(e){closeModal();$('#act-out').innerHTML='<span class="loss">Action failed: '+esc(e.message)+'</span>'}
   y.disabled=false;arm(false)}
 
+/* ============ starred coins (kept in this browser) ============ */
+let STAR=new Set(),STARONLY=false;
+try{STAR=new Set(JSON.parse(localStorage.getItem('stars')||'[]').map(c=>String(c).toUpperCase()))}catch(e){}
+try{STARONLY=localStorage.getItem('staronly')==='1'}catch(e){}
+const isStar=c=>STAR.has(String(c).toUpperCase());
+const starPass=c=>!STARONLY||!STAR.size||isStar(c);
+function starBtn(c){const on=isStar(c),w=(on?'Unstar ':'Star ')+esc(c);return `<button type="button" class="star" data-star="${esc(c)}" aria-pressed="${on}" aria-label="${w}" title="${w}">${on?'\u2605':'\u2606'}</button>`}
+function toggleStar(c){c=String(c).toUpperCase();if(STAR.has(c))STAR.delete(c);else STAR.add(c);
+  if(!STAR.size)STARONLY=false;try{localStorage.setItem('stars',JSON.stringify([...STAR]));localStorage.setItem('staronly',STARONLY?'1':'0')}catch(e){}
+  if(S)render();if(MAP.rm&&V==='over')mapDraw()}
+function renderStarbar(){
+  const el=$('#starbar');if(!el)return;const ps=S?S.trading.positions:[],f=S?S.feed||[]:[];
+  const chips=[...STAR].sort().map(c=>{const p=ps.find(x=>String(x.coin).toUpperCase()===c),r=f.find(x=>String(x.coin).toUpperCase()===c),k=r?r.status.split(' ')[0]:'';
+    const info=p?`<em class="${p.side==='LONG'?'gain':'loss'}">${p.side==='LONG'?'\u25b2':'\u25bc'}</em><em class="${cls(p.unreal)}">${fmtEur(p.unreal,{sign:true})}</em>`:r?`<em class="${k==='EXECUTED'?'gain':k==='FILTERED'?'loss':'dim'}">${esc(String(r.code||k).toLowerCase().replace(/_/g,' '))}</em>`:'<em class="dim">not scanned lately</em>';
+    return `<button type="button" class="chip" data-jump="${esc(c)}" title="${p?'Open the position':'Show its scans'}">${esc(c)} ${info}</button>`}).join('');
+  setH(el,`<span class="sl">\u2605 Starred</span><span class="chips">${chips||'<span class="dim">Star a coin with \u2606 in any table or the inspector, or right-click it on the map.</span>'}</span>`+
+    (STAR.size?`<button type="button" class="sm${STARONLY?' on':''}" id="staronly" aria-pressed="${STARONLY}">Only starred</button>`:'')+
+    '<span class="keys"><kbd>1</kbd> to <kbd>5</kbd> switch views, <kbd>L</kbd> lens</span>')}
+function jumpStar(c){const p=S&&S.trading.positions.find(x=>String(x.coin).toUpperCase()===c);if(p){openDrawer('pos',p.entry_ts);return}
+  FEEDF={st:'',q:c};$('#f-q').value=c;setView('feed');loadFeed()}
+
 /* ============ events ============ */
 function retry(w){
   if(w==='chart'){const p=curPos();if(p){CH[p.coin]={};loadChart(p,true)}}
@@ -802,6 +840,9 @@ function retry(w){
   else if(w.startsWith('dec|')){const [,ts,coin]=w.split('|');showDecision(ts,coin)}}
 document.addEventListener('click',async e=>{
   const T=e.target.closest.bind(e.target);
+  const sb=T('[data-star]');if(sb){toggleStar(sb.dataset.star);return}
+  const jp=T('[data-jump]');if(jp){jumpStar(jp.dataset.jump);return}
+  if(T('#staronly')){STARONLY=!STARONLY;try{localStorage.setItem('staronly',STARONLY?'1':'0')}catch(e){}render();if(MAP.rm&&V==='over')mapDraw();return}
   const rt=T('[data-retry]');if(rt){retry(rt.dataset.retry);return}
   const op=T('[data-open]');if(op){openDrawer('pos',op.dataset.open);return}
   const tr=T('[data-trade]');if(tr){openDrawer('trade',tr.dataset.trade);loadTrade(tr.dataset.trade);return}
@@ -821,6 +862,11 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else if(DR.open)closeDrawer();return}
+  const tg=e.target,typing=tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
+  if(!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('#modal').classList.contains('on')&&!DR.open){
+    const vi='12345'.indexOf(e.key);if(e.key.length===1&&vi>=0){setView(Object.keys(TITLES)[vi]);return}
+    if(e.key==='l'||e.key==='L'){if(V!=='over')setView('over');lensToggle();return}
+    if((e.key==='s'||e.key==='S')&&V==='over'&&MAP.hov){toggleStar(MAP.hov.coin);return}}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr.click,.pc')){e.preventDefault();e.target.click()}});
 $('#f-q').addEventListener('input',e=>{FEEDF.q=e.target.value.trim();clearTimeout(window._fq);window._fq=setTimeout(loadFeed,250)});
 $('#f-clear').addEventListener('click',()=>{FEEDF={st:'',q:''};$('#f-q').value='';loadFeed()});
@@ -878,7 +924,7 @@ function applyFlashes(){
     FLQ.splice(i,1)}}
 
 /* ============ scan map kinetic engine ============ */
-const MONO='"Cascadia Code","Cascadia Mono",Consolas,monospace';
+const MONO='"Cascadia Mono","Cascadia Code",Consolas,monospace';
 const hexRgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const rgba=(h,a)=>'rgba('+hexRgb(h).join(',')+','+a+')';
 const mixc=(a,b,t)=>{const x=hexRgb(a),y=hexRgb(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'};
@@ -909,12 +955,12 @@ function mapLayout(){
   const {gs,order}=mapBuild(),W=MAP.w,H=MAP.h,mob=W<560,cols=MCOLS(),n=gs.length,old={};
   MAP.nodes.forEach(it=>{old[it.g.key+'|'+it.coin]=it.flash||0});
   MAP.sun={x:W*(mob?.1:.13),y:H*.5};let ci=0;
-  gs.forEach((g,i)=>{g.c=g.kind==='open'?COL.acc:g.kind==='trade'?COL.gain:cols[ci++%cols.length];g.i=i;
+  gs.forEach((g,i)=>{g.c=g.kind==='open'?COL.tx:g.kind==='trade'?COL.gain:g.kind==='filter'?COL.loss:cols[ci++%cols.length];g.i=i;
     g.x=W*((mob?.64:.57)+(mob?.1:.17)*Math.sin(i*2.1+.6));g.y=H*(n===1?.5:.13+.74*i/(n-1));
     g.R=Math.min(mob?22:44,8+Math.sqrt(g.items.length)*(mob?6:10));
     g.ab=g.kind==='open'?'OPEN':g.kind==='trade'?'EXEC':g.key==='OTHER'?'MISC':abbr(g.key);
     g.items.forEach(it=>{const a=hash(it.coin+g.key)*6.283,d=Math.sqrt(hash(g.key+it.coin+'r'))*g.R;it.g=g;it.ox=Math.cos(a)*d;it.oy=Math.sin(a)*d*.7;it.x=g.x+it.ox;it.y=g.y+it.oy;
-      it.ph=hash(it.coin)*6.283;it.or=2+hash(it.coin+'o')*4;it.w=.5+hash(it.coin+'w')*.9;it.vol=itemVol(it);it.pk=hash(it.coin+'p');it.flash=old[g.key+'|'+it.coin]||0});
+      it.ph=hash(it.coin)*6.283;it.or=2+hash(it.coin+'o')*4;it.w=.5+hash(it.coin+'w')*.9;it.vol=itemVol(it);it.pk=hash(it.coin+'p');it.c=it.pos?(it.pos.side==='LONG'?COL.gain:COL.loss):g.c;it.flash=old[g.key+'|'+it.coin]||0});
     const seen={};g.links=[];
     g.items.forEach((a,ia)=>g.items.map((b,ib)=>[ib,(a.ox-b.ox)**2+(a.oy-b.oy)**2]).filter(q=>q[0]!==ia).sort((p,q)=>p[1]-q[1]).slice(0,2).forEach(([ib])=>{const k=Math.min(ia,ib)+'-'+Math.max(ia,ib);if(!seen[k]){seen[k]=1;g.links.push([a,g.items[ib]])}}))});
   MAP.groups=gs;MAP.nodes=gs.flatMap(g=>g.items);MAP.order=order;MAP.pulses=[];MAP.packets=[];if(MAP.i>order.length)MAP.i=0;
@@ -1002,12 +1048,12 @@ function mapDraw(){
     c.fillStyle=rgba(COL.tx,(L.a*(still?.85:.6+.4*Math.sin(t*st.tw+st.ph))).toFixed(3));c.fillRect(x,st.y,L.sz,L.sz)}
   c.lineWidth=1;for(const f of MAP.fan){c.strokeStyle=rgba(f.c,.28);c.beginPath();c.moveTo(-10,f.y);c.quadraticCurveTo(s.x*.55,f.y,s.x,s.y);c.stroke()}
   // rays
-  for(const it of MAP.nodes){const g=it.g,hot=it.flash>0||it===MAP.hov,op=g.kind==='open',q=curve(s,it);
-    c.strokeStyle=rgba(g.c,hot?.8:op?.55:.18);c.lineWidth=hot||op?1.4:.8;c.beginPath();c.moveTo(s.x,s.y);c.quadraticCurveTo(q.cx,q.cy,it.x,it.y);c.stroke()}
-  for(const g of MAP.groups){c.strokeStyle=rgba(g.c,.42);c.lineWidth=.7;c.beginPath();for(const [a,b] of g.links){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}c.stroke()}
+  for(const it of MAP.nodes){const g=it.g,hot=it.flash>0||it===MAP.hov,op=g.kind==='open',q=curve(s,it);c.globalAlpha=starPass(it.coin)?1:.18;
+    c.strokeStyle=rgba(it.c||g.c,hot?.8:op?.55:.18);c.lineWidth=hot||op?1.4:.8;c.beginPath();c.moveTo(s.x,s.y);c.quadraticCurveTo(q.cx,q.cy,it.x,it.y);c.stroke()}
+  c.globalAlpha=1;for(const g of MAP.groups){c.strokeStyle=rgba(g.c,.42);c.lineWidth=.7;c.beginPath();for(const [a,b] of g.links){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}c.stroke()}
   // travelling light packets with short trails
   for(const p of MAP.packets){const it=p.it,q=curve(s,it);for(let k=3;k>=0;k--){const u=p.u-k*.025;if(u<0)continue;const [x,y]=qpt(s,q,it,u);
-      c.fillStyle=k?rgba(it.g.c,(.45-k*.1).toFixed(2)):COL.tx;c.fillRect(x-(k?1:1.2),y-(k?1:1.2),k?2:2.4,k?2:2.4)}}
+      c.fillStyle=k?rgba(it.c||it.g.c,(.45-k*.1).toFixed(2)):COL.tx;c.fillRect(x-(k?1:1.2),y-(k?1:1.2),k?2:2.4,k?2:2.4)}}
   // scanner core: pulsing glow, rotating reticle, radar sweep
   const sr=mob?30:46,pulse=still?1:1+.09*Math.sin(t*2.4),gl=c.createRadialGradient(s.x,s.y,0,s.x,s.y,sr*1.25*pulse);
   gl.addColorStop(0,rgba(COL.yel,1));gl.addColorStop(.16,rgba(COL.yel,.9));gl.addColorStop(.42,rgba(COL.acc,.35));gl.addColorStop(1,rgba(COL.acc,0));
@@ -1022,11 +1068,13 @@ function mapDraw(){
   // shockwaves
   for(const r of MAP.rings){if(r.lag>0)continue;c.strokeStyle=rgba(r.c,Math.max(0,r.a).toFixed(2));c.lineWidth=r.big?2:1.2;c.beginPath();c.arc(r.x,r.y,r.r,0,6.283);c.stroke()}
   // nodes
-  for(const it of MAP.nodes){const g=it.g,big=g.kind==='open',rad=big?4:2.3,f=it.flash||0;
-    c.fillStyle=rgba(g.c,(.28+.45*f).toFixed(2));c.beginPath();c.arc(it.x,it.y,rad+3+f*6+(big&&!still?Math.sin(t*3+it.ph)*1.2:0),0,6.283);c.fill();
-    c.fillStyle=it===MAP.hov?COL.yel:COL.tx;c.beginPath();c.arc(it.x,it.y,rad,0,6.283);c.fill()}
-  c.font='700 '+(mob?10:11)+'px '+MONO;
-  for(const l of mapLabels(c,mob))drawTag(c,l)}
+  for(const it of MAP.nodes){const g=it.g,big=g.kind==='open',rad=big?4:2.3,f=it.flash||0;c.globalAlpha=starPass(it.coin)?1:.2;
+    c.fillStyle=rgba(it.c||g.c,(.28+.45*f).toFixed(2));c.beginPath();c.arc(it.x,it.y,rad+3+f*6+(big&&!still?Math.sin(t*3+it.ph)*1.2:0),0,6.283);c.fill();
+    c.fillStyle=COL.tx;c.beginPath();c.arc(it.x,it.y,it===MAP.hov?rad+1.5:rad,0,6.283);c.fill();
+    if(isStar(it.coin)){c.strokeStyle=COL.tx;c.lineWidth=1;c.beginPath();c.arc(it.x,it.y,rad+5.5,0,6.283);c.stroke();c.font='12px '+MONO;c.textAlign='center';c.textBaseline='middle';c.fillStyle=COL.tx;c.fillText('\u2605',it.x,it.y-rad-12)}}
+  c.globalAlpha=1;c.font='700 '+(mob?10:11)+'px '+MONO;
+  for(const l of mapLabels(c,mob))drawTag(c,l);
+  if(LENS.on)lensDraw(c)}
 
 /* ============ centipede bus: crawls the replay rail, ripples on every pulse ============ */
 const BUS={w:0,h:0,d:1,x:440,t:0,rip:[]};
@@ -1053,6 +1101,41 @@ function busDraw(){
     c.font='bold '+fs+'px '+MONO;c.fillStyle=col;c.fillText(i===0?'(@@>':tr?'[$]':i===N-1?'~<':'(#)',x,y);
     if(tr){c.font='600 '+(fs-3)+'px '+MONO;c.fillText(tr.coin,x,y-fs*.95)}}}
 
+/* ============ radar / magnifier lens ============ */
+const LENS={on:false,x:0,y:0,set:false,Z:2};try{LENS.on=localStorage.getItem('lens')==='1'}catch(e){}
+const lensR=()=>MAP.w<560?62:92;
+function lensToggle(on){LENS.on=on==null?!LENS.on:!!on;try{localStorage.setItem('lens',LENS.on?'1':'0')}catch(e){}
+  const b=$('#lensbtn');b.setAttribute('aria-pressed',LENS.on?'true':'false');b.classList.toggle('on',LENS.on);$('#map').classList.toggle('lens',LENS.on);
+  if(LENS.on){$('#maptip').hidden=true;if(!LENS.set){LENS.x=MAP.w*.62;LENS.y=MAP.h*.45}}
+  if(S&&V==='over')mapDraw()}
+function lensNear(x,y,r){return MAP.nodes.map(it=>({it,d:Math.hypot(it.x-x,it.y-y)})).filter(o=>o.d<=r).sort((a,b)=>a.d-b.d)}
+function lensRow(it){
+  if(it.pos){const p=it.pos;return {t:`${it.coin} ${p.side} ${fmtEur(p.unreal,{sign:true})} ROI ${sg(p.roi_pct,1)}%`,c:p.unreal>=0?COL.gain:COL.loss}}
+  const r=it.r||{},m=r.metrics||{},k=String(r.status||'').split(' ')[0];
+  const ch=m.chg_24h!=null?` ${+m.chg_24h>=0?'+':''}${(m.chg_24h*100).toFixed(1)}%`:'',vo=m.vol_24h?` vol ${usd(+m.vol_24h)}`:'',fu=m.funding_8h!=null?` fund ${(m.funding_8h*100).toFixed(3)}%`:'';
+  return {t:`${it.coin}${ch}${vo}${fu} ${String(r.code||k).toLowerCase().replace(/_/g,' ')}`,c:k==='EXECUTED'?COL.gain:k==='FILTERED'?COL.loss:COL.tx}}
+function lensDraw(c){
+  const cv=$('#map'),R=lensR(),Z=LENS.Z,d=MAP.d,W=MAP.w,H=MAP.h;if(W<2*R+8||H<2*R+8)return;
+  const x=LENS.x=Math.max(R+3,Math.min(W-R-3,LENS.x)),y=LENS.y=Math.max(R+3,Math.min(H-R-3,LENS.y)),r0=R/Z;
+  c.save();c.beginPath();c.arc(x,y,R,0,6.283);c.clip();
+  c.fillStyle=COL.void;c.fillRect(x-R,y-R,2*R,2*R);
+  c.drawImage(cv,(x-r0)*d,(y-r0)*d,2*r0*d,2*r0*d,x-R,y-R,2*R,2*R);
+  c.strokeStyle=rgba(COL.tx,.16);c.lineWidth=1;c.beginPath();c.arc(x,y,R*.5,0,6.283);c.moveTo(x-R,y);c.lineTo(x+R,y);c.moveTo(x,y-R);c.lineTo(x,y+R);c.stroke();
+  if(!MAP.rm){const a=MAP.t*2.2;for(let k=0;k<10;k++){c.fillStyle=rgba(COL.tx,(.1*(1-k/10)).toFixed(3));c.beginPath();c.moveTo(x,y);c.arc(x,y,R,a-(k+1)*.06,a-k*.06);c.closePath();c.fill()}}
+  const near=lensNear(x,y,r0);c.font='600 10px '+MONO;c.textAlign='left';c.textBaseline='middle';
+  for(const {it} of near){const mx=x+(it.x-x)*Z,my=y+(it.y-y)*Z;c.strokeStyle=it.c||it.g.c;c.lineWidth=1.4;c.beginPath();c.arc(mx,my,8,0,6.283);c.stroke();c.fillStyle=COL.tx;c.fillText(it.coin,mx+11,my)}
+  c.restore();
+  c.strokeStyle=COL.tx;c.lineWidth=1.5;c.beginPath();c.arc(x,y,R,0,6.283);c.stroke();
+  c.lineWidth=1;c.beginPath();for(let k=0;k<36;k++){const a=k*.17453,i2=R+(k%9?3:7);c.moveTo(x+Math.cos(a)*R,y+Math.sin(a)*R);c.lineTo(x+Math.cos(a)*i2,y+Math.sin(a)*i2)}c.stroke();
+  const rows=near.slice(0,4).map(o=>lensRow(o.it)),head=near.length?`${near.length} coin${near.length>1?'s':''} in the lens`:'No coins in the lens';
+  c.font='600 11px '+MONO;const lh=16,pw=Math.min(W-8,Math.max(tWidth(c,head),...rows.map(q=>tWidth(c,q.t)))+16),ph=lh*(rows.length+1)+8;
+  let px_=x+R+12,py_=y-ph/2;if(px_+pw>W-4)px_=x-R-12-pw;
+  if(px_<4){px_=Math.max(4,Math.min(W-pw-4,x-pw/2));py_=y+R+10;if(py_+ph>H-4)py_=y-R-10-ph}
+  py_=Math.max(4,Math.min(H-ph-4,py_));
+  c.fillStyle=rgba(COL.void,.92);c.fillRect(px_,py_,pw,ph);c.strokeStyle=rgba(COL.tx,.5);c.strokeRect(px_+.5,py_+.5,pw-1,ph-1);
+  c.save();c.beginPath();c.rect(px_,py_,pw,ph);c.clip();c.fillStyle=COL.tx;c.fillText(head,px_+8,py_+4+lh/2);
+  rows.forEach((q,i)=>{c.fillStyle=q.c;c.fillText(q.t,px_+8,py_+4+lh*(i+1.5))});c.restore()}
+
 /* ============ one animation loop for map + bus, with frame-time logging ============ */
 function mapFrame(now){requestAnimationFrame(mapFrame);
   if(document.hidden||V!=='over'||!MAP.vis||MAP.rm||!S)return;if(now-MAP.last<(SMALL()?33:16))return;
@@ -1060,12 +1143,15 @@ function mapFrame(now){requestAnimationFrame(mapFrame);
   if(mapSize())mapData(true);mapStep(dt);mapDraw();busDraw();perfLog(performance.now()-t0,now)}
 function mapHit(e){const r=$('#map').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=220;for(const it of MAP.nodes){const d=(it.x-x)**2+(it.y-y)**2;if(d<bd){bd=d;b=it}}return {b,x,y}}
 (function(){const cv=$('#map'),tip=$('#maptip');
-  cv.addEventListener('pointermove',e=>{const {b,x,y}=mapHit(e);MAP.ptr={x,y};MAP.hov=b;cv.style.cursor=b?'pointer':'crosshair';
-    if(b){const r=b.r,p=b.pos;tip.textContent=p?`${b.coin} ${p.side}, open, ${fmtEur(p.unreal,{sign:true})}. Click for the full story.`:`${b.coin}: ${r.status.split(' ')[0].toLowerCase()}, ${r.code||''}, ${tm(r.ts)}. Click for the scan payload.`;
+  cv.addEventListener('pointermove',e=>{const {b,x,y}=mapHit(e);MAP.ptr={x,y};MAP.hov=b;cv.style.cursor=b?'pointer':'crosshair';if(LENS.on&&(e.pointerType==='mouse'||e.buttons)){LENS.x=x;LENS.y=y;LENS.set=true}
+    if(b){const r=b.r,p=b.pos;tip.textContent=p?`${b.coin} ${p.side}, open, ${fmtEur(p.unreal,{sign:true})}. Click for the full story, right-click to star.`:`${b.coin}: ${r.status.split(' ')[0].toLowerCase()}, ${r.code||''}, ${tm(r.ts)}. Click for the scan payload, right-click to star.`;
       tip.hidden=false;const cw=cv.clientWidth;tip.style.left=Math.max(6,Math.min(cw-266,x+14))+'px';tip.style.top=(y+cv.offsetTop+14)+'px'}else tip.hidden=true;
-    if(MAP.rm)mapDraw()},{passive:true});
+    if(LENS.on)tip.hidden=true;if(MAP.rm)mapDraw()},{passive:true});
+  cv.addEventListener('pointerdown',e=>{MAP.pt=e.pointerType;if(LENS.on){const {x,y}=mapHit(e);LENS.x=x;LENS.y=y;LENS.set=true;if(MAP.rm)mapDraw()}});
+  cv.addEventListener('contextmenu',e=>{const {b}=mapHit(e);if(b){e.preventDefault();toggleStar(b.coin)}});
+  $('#lensbtn').addEventListener('click',()=>lensToggle());
   cv.addEventListener('pointerleave',()=>{MAP.hov=null;MAP.ptr=null;tip.hidden=true;if(MAP.rm)mapDraw()});
-  cv.addEventListener('click',e=>{const {b}=mapHit(e);if(!b)return;if(b.pos)openDrawer('pos',b.pos.entry_ts);else if(b.r)showDecision(b.r.ts,b.r.coin)});
+  cv.addEventListener('click',e=>{if(LENS.on&&MAP.pt&&MAP.pt!=='mouse')return;const {b}=mapHit(e);if(!b)return;if(e.shiftKey){toggleStar(b.coin);return}if(b.pos)openDrawer('pos',b.pos.entry_ts);else if(b.r)showDecision(b.r.ts,b.r.coin)});
   $('#rep-play').addEventListener('click',()=>{if(MAP.mode==='live'){MAP.mode='replay';MAP.on=true}else MAP.on=!MAP.on;repUI()});
   $('#rep-live').addEventListener('click',()=>{MAP.mode='live';const last=MAP.order.slice(-6);last.forEach(o=>{MAP.pulses.push({it:o.it,u:0});busRipple(o.it.g.c)});MAP.cur=last[last.length-1]||null;repUI()});
   $$('[data-rs]').forEach(b=>b.addEventListener('click',()=>{MAP.speed=+b.dataset.rs;if(MAP.mode==='live')MAP.mode='replay';MAP.on=true;repUI()}));
@@ -1087,6 +1173,7 @@ function setMotion(m,save){
 $$('#motion [data-motion]').forEach(b=>b.addEventListener('click',()=>setMotion(b.dataset.motion,true)));
 if(SYSRM.addEventListener)SYSRM.addEventListener('change',()=>setMotion(MOTION,false));
 setMotion(MOTION,false);
+lensToggle(LENS.on);
 </script>
 </body>
 </html>
