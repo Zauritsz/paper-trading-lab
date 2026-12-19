@@ -485,23 +485,47 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 /* no clipping anywhere on phones */
 @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.k{padding:4px 12px 6px}.k:nth-child(odd){padding-left:0;border-left:0}.k .v{font-size:24px}.k .s{font-size:12px;overflow-wrap:anywhere;white-space:normal}.hr{font-size:13.5px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.pu.on{animation:none}.lead i{transition:none}}
+/* v14 design layer. Rules taken from the open-design craft notes: semantic tokens, 150ms ease-out feedback, five states (loading/empty/error/populated/edge),
+   visible focus, 44px touch targets on phones, a pause control for ambient motion, sign + arrow so colour is never the only signal. */
+:root{--ease:cubic-bezier(.23,1,.32,1);--t-fast:150ms;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);--ring:#e0788f;--surface:#070305}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+button,tr.click,.hr,.card,.nt{transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+button:active{transform:translateY(1px)}
+.hr:hover,tr.click:hover{background:rgba(255,255,255,.035)}
+.k.flash{animation-duration:.4s}
+.vsc{background:var(--surface);border-color:var(--line-strong);box-shadow:none}
+.vsc::before{display:none}
+.vsc b{font-size:clamp(36px,11vw,54px);font-weight:600;letter-spacing:-.035em}
+.vsc em{font-size:16px}
+.vsc em.g::before{content:"\25B2\00A0"}.vsc em.rd::before{content:"\25BC\00A0"}
+.vn{font-weight:500}
+.leadt{margin-top:2px}
+#still{order:20;margin-left:8px;min-height:30px;padding:0 12px;font-size:12.5px}
+#still[aria-pressed="true"]{border-color:var(--ring);color:#fff}
+html[data-still] *,html[data-still] *::before,html[data-still] *::after{animation:none!important;transition:none!important}
+#stale{font-size:13.5px;line-height:1.45}
+@keyframes sk{to{background-position:-200% 0}}
+body.loading #vs:empty::after,body.loading #chal:empty::after,body.loading #capx:empty::after,body.loading #dualwrap:empty::after,body.loading #kpis:empty::after{content:"";display:block;height:84px;border-radius:12px;background:linear-gradient(90deg,#0b0406 25%,#1c0a11 50%,#0b0406 75%);background-size:200% 100%;animation:sk 1.4s linear 6}
+@media(max-width:760px){button{min-height:40px}.seg2 button{min-height:36px}#still{min-height:36px}}
+@media(prefers-reduced-motion:reduce){body.loading *::after{animation:none!important}}
 </style>
 </head>
-<body>
+<body class="loading">
 <header>
   <h1><b>Qwen</b><small>paper trading desk</small></h1>
   <span class="pill" id="p-conn"><i class="dot"></i><span>connecting</span></span>
   <span class="pill" id="p-model"><i class="dot"></i><span>model</span></span>
   <span class="pill" id="p-engine"><i class="dot"></i><span>engine</span></span>
   <span class="sp"></span>
+  <button id="still" type="button" aria-pressed="false">Pause motion</button>
   <span class="mu" id="synced">last sync: -</span>
 </header>
 <div id="strip"><div class="tk"><div class="tkin" id="strip-in"></div></div></div>
-<div id="stale">DATA STALE &mdash; no update from the panel backend. Is <b>server.py</b> still running?</div>
+<div id="stale">No update from the panel for 15 seconds. Check that the PC is on and online. This page reconnects by itself, and the panel restarts within 5 minutes if it stopped.</div>
 <main>
   <section class="c12" data-tab="over" id="hero">
     <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
-      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v13</span></div><div class="vs" id="vs"></div>
+      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v14</span></div><div class="vs" id="vs"></div>
     </div>
   </section>
   <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what Qwen is doing right now</span></h2>
@@ -606,7 +630,7 @@ function tick(){
 }
 
 function render(){
-  const t=T=S.trading,m=S.model,p=S.pipeline,a=t.analytics;
+  const t=T=S.trading,m=S.model,p=S.pipeline,a=t.analytics;document.body.classList.remove('loading');
   
   // header pills
   const st=m.status.replace(' ','');const pm=$('#p-model');pm.className='pill s-'+st;
@@ -777,7 +801,7 @@ function renderHome(){
     <path d="${area}" fill="url(#gq)"/><path d="${path}" class="ln" stroke="${CQ}"/>
     <circle cx="${X(x1)}" cy="${Y(A.equity)}" r="3.2" fill="${CQ}" class="pt"/>
     <text x="${pl}" y="${H-4}" class="ax">${dt(x0)}</text><text x="${W-pr}" y="${H-4}" text-anchor="end" class="ax">now</text><line id="dcx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" class="cx" style="display:none"/></svg><div class="tip" id="dtip" style="display:none"></div></div>
-    <div class="gk"><span>dashed = your \u20ac100 start \u2022 tap the chart to inspect</span></div>`);
+    <div class="gk"><span>dashed = your \u20ac100 start \u2022 tap the chart to inspect</span>${e.length<10?'<span>Still collecting history: one point per minute, so this line gets more detailed over the next hours.</span>':''}</div>`);
   // --- drawdown strip
   let pk=-1e9;const da=pts.map(p=>{pk=Math.max(pk,p[1]);return[p[0],(p[1]/pk-1)*100]}),mn=Math.min(-.2,...da.map(p=>p[1])),DH=54,DY=v=>4+(v/mn)*(DH-10);
   const dp=a=>a.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+DY(p[1]).toFixed(1)).join(' '),dar=a=>`M${X(x0)} 4 `+a.map(p=>'L'+X(p[0]).toFixed(1)+' '+DY(p[1]).toFixed(1)).join(' ')+` L${X(x1)} 4Z`;
@@ -1199,6 +1223,15 @@ async function logs(){
 ['#l-src','#l-err'].forEach(s=>$(s).addEventListener('change',logs));setInterval(logs,4000);logs();
 if(!['127.0.0.1','localhost'].includes(location.hostname)){document.querySelectorAll('[data-act]').forEach(b=>b.style.display='none');const a=document.querySelector('#act-out');if(a)a.textContent='Remote view: read-only. Controls only work on the PC.'}
 connect();poll();
+
+// ---- pause control for ambient motion (continuous animation needs a way to stop it)
+(function(){const b=$('#still'),sysRm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(v,save){document.documentElement.dataset.still=v?'1':'';if(!v)delete document.documentElement.dataset.still;b.setAttribute('aria-pressed',v?'true':'false');b.textContent=v?'Resume motion':'Pause motion';
+    CP.rm=v||sysRm;if(save)try{localStorage.setItem('still',v?'1':'0')}catch(e){}
+    cpSize();if(CP.rm){cpDrawCreature();if(CP.hw>20)cpDrawHero()}}
+  b.addEventListener('click',()=>set(b.getAttribute('aria-pressed')!=='true',true));
+  let st=false;try{st=localStorage.getItem('still')==='1'}catch(e){}if(st)set(true,false);
+})();
 </script>
 </body>
 </html>

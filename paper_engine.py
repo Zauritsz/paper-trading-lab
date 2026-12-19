@@ -744,10 +744,6 @@ def _run(dry, t0):
             DECISIONS.write_text("\n".join(lines[-3000:]) + "\n", encoding="utf-8")
     except Exception:
         pass
-    try:  # Claude's desk: mechanical SL/TP/time-stop management every tick (entries are discretionary, see claude_trader.py)
-        log += manage_account("claude")
-    except Exception as e:
-        log.append(f"[claude] manage failed: {str(e)[:80]}")
     if log:  # empty stdout = silent for `hermes cron --no-agent`
         print("\n".join(log))
 

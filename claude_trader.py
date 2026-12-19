@@ -252,6 +252,9 @@ def cmd_manage(_):
 
 
 if __name__ == "__main__":
+    # The discretionary desk is retired: it can no longer open trades. Account files are kept for the record.
+    print("Claude's desk is stopped. Nothing was opened.")
+    sys.exit(0)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("scan").set_defaults(fn=cmd_scan)
