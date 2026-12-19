@@ -110,3 +110,7 @@ The panel follows a short set of craft rules: semantic colour tokens, 150 ms eas
 ### v15 console layout
 
 The panel shows one view at a time (Home, Open, Scans, Trades, System) on every screen size. Home is a stage plus live agent on top, then performance (numbers, equity, drawdown) and the account gauges. Open trades are plain-English story cards in a grid, with the raw table tucked behind a toggle.
+
+## v16 blackout terminal
+
+The dashboard was rewritten from scratch as one vanilla HTML/CSS/JS file: pure black void, hairline borders, one wine accent, and glow only on live alerts, armed kill switches and scan sweeps. Views: Home, Open (cards, sortable table, slide-over inspector), Scans (summary pills, click for the raw payload), Trades, and System (Health, Logs, Controls with a separate Danger Zone). Every network widget has an error state with a Retry button, and charts say so when data is sparse. Paper trading only.
