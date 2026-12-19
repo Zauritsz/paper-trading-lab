@@ -171,3 +171,9 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - **Removed.** The replay walker and the lens magnifier are deleted from the markup, scripts and styles.
 - **Void theme.** Every surface is #000000 or transparent. No blur, no elevation shadows, no grey or blue tints. Glow hierarchy: white for active, green for positive, red for negative.
 - **Faster and safer.** The server reads only the tail of the big decisions log and caches it. The page rejects incomplete or older updates, guards each section's render, stops timers in hidden tabs and avoids NaN and invalid-date displays.
+
+
+## v24b centred map
+
+- The Qwen scanner now sits in the exact centre of the scan map and the decision groups orbit around it, with a gap at the bottom for the scanner readout. The radar beam sweeps the full circle.
+- Coin and group labels are plain text with a soft halo. The pill frames and the scanner plate frame are gone.

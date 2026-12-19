@@ -1513,10 +1513,11 @@ function itemVol(it){if(it.pos)return Math.min(1,Math.max((it.pos.score||0)/9,Ma
 function mapLayout(){
   const {gs,order}=mapBuild(),W=MAP.w-(MAP.padR||0),H=MAP.h-(MAP.padB||0)-(MAP.padT||0),T0=MAP.padT||0,mob=W<560,cols=MCOLS(),n=gs.length,old={};
   MAP.nodes.forEach(it=>{old[it.g.key+'|'+it.coin]=it.flash||0});
-  MAP.sun={x:W*(mob?.1:.13),y:T0+H*.5};let ci=0;
+  MAP.sun={x:W*.5,y:T0+H*.5};let ci=0; // the scanner sits dead centre; the decision groups orbit it
   gs.forEach((g,i)=>{g.c=g.kind==='open'?COL.tx:g.kind==='trade'?COL.gain:g.kind==='filter'?COL.loss:cols[ci++%cols.length];g.i=i;
-    g.x=W*((mob?.64:.6)+(mob?.1:.2)*Math.sin(i*2.1+.6));g.y=T0+H*(n===1?.5:.12+.76*i/(n-1));
     g.R=Math.min(mob?22:44,8+Math.sqrt(g.items.length)*(mob?6:10));
+    const ang=n===1?-Math.PI/2:Math.PI/2+.55+i*(2*Math.PI-1.1)/(n-1),jit=1+.07*Math.sin(i*2.1+.6),rx=Math.max(50,W*.5-g.R-(mob?44:120)),ry=Math.max(50,H*.5-g.R-(mob?36:46));
+    g.x=MAP.sun.x+Math.cos(ang)*rx*jit;g.y=MAP.sun.y+Math.sin(ang)*ry*jit;
     g.ab=g.kind==='open'?'OPEN':g.kind==='trade'?'EXEC':g.key==='OTHER'?'MISC':abbr(g.key);
     g.items.forEach(it=>{const a=hash(it.coin+g.key)*6.283,d=Math.sqrt(hash(g.key+it.coin+'r'))*g.R;it.g=g;it.ox=Math.cos(a)*d;it.oy=Math.sin(a)*d*.7;it.x=g.x+it.ox;it.y=g.y+it.oy;
       it.ph=hash(it.coin)*6.283;it.or=2+hash(it.coin+'o')*4;it.w=.5+hash(it.coin+'w')*.9;it.vol=itemVol(it);it.pk=hash(it.coin+'p');it.c=it.pos?(it.pos.side==='LONG'?COL.gain:COL.loss):g.c;it.flash=old[g.key+'|'+it.coin]||0});
@@ -1589,9 +1590,9 @@ function sphere(c,x,y,r,col){const g=c.createRadialGradient(x-r*.38,y-r*.42,r*.0
 function drawTag(c,l){
   const x=l.x,y=l.y,h=l.h,cx=Math.max(x,Math.min(x+l.w,l.ax)),cy=Math.max(y-h/2,Math.min(y+h/2,l.ay));
   if(Math.hypot(cx-l.ax,cy-l.ay)>10){c.strokeStyle=rgba(l.col,.45);c.lineWidth=1;c.beginPath();c.moveTo(l.ax,l.ay);c.lineTo(cx,cy);c.stroke()}
-  rrect(c,x,y-h/2,l.w,h,h/2);c.fillStyle=rgba(COL.void,.74);c.fill();c.strokeStyle=rgba(l.col,.6);c.lineWidth=1;c.stroke();
-  c.fillStyle=l.col;c.beginPath();c.arc(x+9,y,2.6,0,6.283);c.fill();
-  c.textAlign='left';c.textBaseline='middle';c.fillStyle=rgba(COL.tx,.6);c.fillText(l.ab,x+16,y+1);c.fillStyle=COL.tx;c.fillText(l.txt,x+l.aw+6,y+1)}
+  // plain text label: no pill, no frame; a soft black halo keeps it legible over rays and stars
+  c.save();c.shadowColor='#000';c.shadowBlur=6;c.fillStyle=l.col;c.beginPath();c.arc(x+5,y,2.6,0,6.283);c.fill();
+  c.textAlign='left';c.textBaseline='middle';c.fillStyle=rgba(COL.tx,.6);c.fillText(l.ab,x+12,y+1);c.fillStyle=COL.tx;c.fillText(l.txt,x+l.aw+2,y+1);c.restore()}
 /* ---- v23 scanner: cached sprites (white/grey only, tinted per use) ---- */
 const SPR={};
 function spr(key,w,h,fn){let s=SPR[key];if(!s){s=document.createElement('canvas');s.width=w;s.height=h;fn(s.getContext('2d'),w,h);SPR[key]=s}return s}
@@ -1609,16 +1610,16 @@ function mapBg(w,h){ // static nebula haze + vignette, rendered once per resize 
   /* v24 void: nebula haze and vignette removed; the map backdrop is pure transparent over #000 */
   return cv}
 function hudPlate(c,a,b,age,n,mob){
-  const x=a.x,y=a.y-a.h/2,w=a.w,h=b.y+b.h/2-y,TX=COL.tx;
-  rrect(c,x,y,w,h,10);const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,.9)');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;c.stroke();
-  c.save();rrect(c,x,y,w,h,10);c.clip();const sh=c.createLinearGradient(0,y,0,y+h*.55);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sh;c.fillRect(x,y,w,h*.55);
-  c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x+8,b.y-b.h/2+1,w-16,1);c.restore();
+  const cx=MAP.sun.x,TX=COL.tx; // frameless readout, centred under the scanner core
+  c.save();c.shadowColor='#000';c.shadowBlur=8;
   const st=age==null||age>900?COL.loss:age<180?COL.gain:TX;
-  c.fillStyle=rgba(st,.28);c.beginPath();c.arc(x+11,a.y,5.5,0,6.283);c.fill();c.fillStyle=st;c.beginPath();c.arc(x+11,a.y,2.6,0,6.283);c.fill();
   c.textBaseline='middle';c.textAlign='left';const ls='letterSpacing' in c;
-  if(ls)c.letterSpacing=mob?'1.5px':'2.5px';c.font='700 '+(mob?14:17)+'px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif';c.fillStyle=TX;c.fillText('QWEN',x+21,a.y+.5);
-  const qw=c.measureText('QWEN').width;c.font='600 '+(mob?7.5:8.5)+'px '+MONO;if(ls)c.letterSpacing='2px';c.fillStyle='rgba(255,255,255,.58)';c.fillText('SCANNER',x+21+qw+(ls?5:7),a.y+2);
-  if(ls)c.letterSpacing='0px';c.font='600 '+(mob?9:10)+'px '+MONO;c.fillStyle='rgba(255,255,255,.74)';c.fillText(n+' COINS \u00b7 '+(age==null?'NO TICK':dur(age).toUpperCase()),x+11,b.y+1)}
+  if(ls)c.letterSpacing=mob?'1.5px':'2.5px';c.font='700 '+(mob?14:17)+'px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif';
+  const qw=c.measureText('QWEN').width;c.font='600 '+(mob?7.5:8.5)+'px '+MONO;if(ls)c.letterSpacing='2px';const sw=c.measureText('SCANNER').width,gap=ls?5:7,tot=14+qw+gap+sw,x0=cx-tot/2;
+  c.fillStyle=rgba(st,.28);c.beginPath();c.arc(x0+5,a.y,5.5,0,6.283);c.fill();c.fillStyle=st;c.beginPath();c.arc(x0+5,a.y,2.6,0,6.283);c.fill();
+  if(ls)c.letterSpacing=mob?'1.5px':'2.5px';c.font='700 '+(mob?14:17)+'px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif';c.fillStyle=TX;c.fillText('QWEN',x0+16,a.y+.5);
+  c.font='600 '+(mob?7.5:8.5)+'px '+MONO;if(ls)c.letterSpacing='2px';c.fillStyle='rgba(255,255,255,.58)';c.fillText('SCANNER',x0+16+qw+gap,a.y+2);
+  if(ls)c.letterSpacing='0px';c.font='600 '+(mob?9:10)+'px '+MONO;c.textAlign='center';c.fillStyle='rgba(255,255,255,.74)';c.fillText(n+' COINS \u00b7 '+(age==null?'NO TICK':dur(age).toUpperCase()),cx,b.y+1);c.restore()}
 function mapDraw(){
   const cv=$('#map');if(!cv||MAP.w<20)return;const c=cv.getContext('2d'),W=MAP.w,H=MAP.h,t=MAP.t,s=MAP.sun,mob=W<560,still=MAP.rm,lo=PERF.q<.6,sr=mob?30:46,TX=COL.tx,PI=Math.PI;
   const age=S&&S.pipeline?S.pipeline.engine_age_s:null,vit=age==null?.55:age<180?1:age<900?.8:.5,kick=still?0:(MAP.kick||0),fresh=age!=null&&age<60;
@@ -1639,7 +1640,7 @@ function mapDraw(){
   if(!lo){c.setLineDash([5,17]);c.lineDashOffset=still?0:-t*34;c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();for(const f of MAP.fan){c.moveTo(-10,f.y);c.quadraticCurveTo(s.x*.55,f.y,s.x,s.y)}c.stroke();c.setLineDash([])}
   // radar sweep geometry: one beam crosses the whole decision fan, lighting rays and pinging nodes
   let amin=9,amax=-9,dmax=60;for(const it of MAP.nodes){const a=it.an=Math.atan2(it.y-s.y,it.x-s.x);if(a<amin)amin=a;if(a>amax)amax=a;const d=Math.hypot(it.x-s.x,it.y-s.y);if(d>dmax)dmax=d}
-  if(amin>amax){amin=-.7;amax=.7}amin-=.14;amax+=.14;
+  if(amin>amax){amin=-PI;amax=PI}else if(amax-amin>3.6){amin=-PI;amax=PI}else{amin-=.14;amax+=.14}
   const per=(fresh?5.5:9)/(.55+.45*vit),u=still?.5:(t/per)%1,th=amin+(amax-amin)*u,env=still?1:Math.pow(Math.sin(PI*u),.6)*(.45+.55*vit);
   if(!still&&MAP.thT!==t){MAP.thT=t;const pt=MAP.th;if(pt!=null&&th>pt)for(const it of MAP.nodes)if(it.an>pt&&it.an<=th&&MAP.rings.length<46){it.flash=Math.max(it.flash||0,.7);MAP.rings.push({x:it.x,y:it.y,r:2,a:.75,c:it.c||it.g.c,big:0})}MAP.th=th}
   const lit=an=>{const d=th-an;return d>=0&&d<.5?(1-d/.5)*env:0};
