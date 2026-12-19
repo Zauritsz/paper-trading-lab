@@ -169,6 +169,15 @@ td.trunc{max-width:520px;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .ck{display:flex;gap:10px;padding:6px 0;font-size:13px;line-height:1.4}.ck i{flex:none;width:14px;height:14px;margin-top:2px;border-radius:50%;border:1px solid var(--tx3)}.ck.on i{background:var(--gain);border-color:var(--gain)}.ck.warn i{background:var(--warn);border-color:var(--warn)}.ck small{display:block;color:var(--tx3);font-size:12px}.ck em{color:var(--tx3);font-style:normal}
 .verdict{margin-top:12px;padding:10px 12px;border:1px solid rgba(61,220,151,.45);border-radius:4px;font-size:13px}.verdict.w{border-color:rgba(255,107,128,.5)}
 .plnote{font-size:12px;color:var(--tx3);margin-top:10px}
+.whyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px}
+.whyl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.whyl li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.whyl .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.whyl .bar i{display:block;height:100%;background:var(--loss)}
+.whyl b{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+.whyx{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:13px;color:var(--tx2)}.whyx li::marker{color:var(--loss)}
+.whyh{font-size:12px;color:var(--tx3);margin:0 0 8px}
+.wtag{display:inline-block;font-size:12px;color:var(--loss);border:1px solid rgba(255,107,128,.35);border-radius:999px;padding:1px 8px;white-space:nowrap}
+@media (max-width:760px){.whyg{grid-template-columns:1fr}.whyl li{grid-template-columns:minmax(0,1fr) 70px auto}}
 .chartbox svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--void)}.chartbox text{fill:var(--tx3);font:10.5px var(--mono)}
 .chartbox .cap2{display:flex;justify-content:space-between;font-size:12px;color:var(--tx3);margin-top:6px}
 #modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}#modal.on{display:flex}
@@ -347,7 +356,7 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
 </nav>
 
 <header id="top">
-  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v20</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
+  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v21</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
   <div class="tc"><span class="lbl">Next scan</span><b id="nextscan">–:––</b><span class="pill chip" id="enginechip"><i class="dot"></i><span>engine</span></span></div>
   <div class="tr"><b id="clock" class="hide-s"></b><div id="eqbar"></div><div class="mseg" id="motion" role="radiogroup" aria-label="Motion"><button type="button" role="radio" data-motion="auto" title="Follow the system reduce-motion setting">Auto</button><button type="button" role="radio" data-motion="force" title="Always animate">Force</button><button type="button" role="radio" data-motion="off" title="Freeze all motion">Off</button></div></div>
 </header>
@@ -403,6 +412,7 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
     <div class="card"><h3><i class="code">CURV</i>Equity of closed trades <span class="r">closed trades plus live equity</span></h3><div id="ceq" class="chart"></div></div>
     <div class="card"><h3><i class="code">EDGE</i>Where is the edge? <span class="r seg2" id="bd-tabs"></span></h3><div class="scroll"><table id="bd" class="rt"></table></div></div>
   </div>
+  <div class="card" id="whycard" style="margin-top:16px"><h3><i class="code">LOSS</i>Why trades lose <span class="r dim" id="why-streak"></span></h3><div id="why"></div></div>
   <div class="card" style="margin-top:16px"><h3><i class="code">HIST</i>Closed trades
     <span class="r"><select id="t-out" aria-label="Outcome"><option value="">All outcomes</option><option>WIN</option><option>LOSS</option></select> <input type="search" id="t-q" placeholder="Token or exit" aria-label="Token or exit"></span></h3>
     <div class="scroll"><table id="trades" class="rt"></table></div></div>
@@ -654,9 +664,21 @@ function renderTrades(){
   setH($('#bd'),'<tr><th class="l">'+BD[BDT]+'</th><th>Trades</th><th>Win %</th><th>Avg R</th><th>Net P&amp;L</th></tr>'+(rows.length?rows.map(r=>`<tr><td class="l">${esc(r.key)}</td><td>${r.n}</td><td>${n(r.win_rate,0)}%</td><td class="${cls(r.avg_r)}">${sg(r.avg_r)}</td><td class="${cls(r.pnl)}">${fmtEur(r.pnl,{sign:true})}</td></tr>`).join(''):'<tr><td class="l dim" colspan="5" style="padding:16px">No closed trades yet. This table fills in as the engine trades.</td></tr>'));
   const f=$('#t-out').value,q=$('#t-q').value.toLowerCase();
   const list=t.recent_closed.filter(r=>starPass(r.token)&&(!f||r.outcome===f)&&(!q||(r.token+' '+r.closed_by).toLowerCase().includes(q))).sort((x,y)=>((x[TS.k]>y[TS.k])-(x[TS.k]<y[TS.k]))*TS.d);
-  const C=[['timestamp','Closed','l'],['token','Token','l'],['direction','Side','l'],['entry_price','Entry'],['exit_price','Exit'],['hold_mins','Held'],['gross_usd','Gross'],['fees_usd','Fees'],['funding_usd','Funding'],['pnl_usd','Net P&amp;L'],['r_multiple','R'],['closed_by','Exit'],['setup_type','Setup']];
+  const C=[['timestamp','Closed','l'],['token','Token','l'],['direction','Side','l'],['entry_price','Entry'],['exit_price','Exit'],['hold_mins','Held'],['gross_usd','Gross'],['fees_usd','Fees'],['funding_usd','Funding'],['pnl_usd','Net P&amp;L'],['r_multiple','R'],['closed_by','Exit'],['setup_type','Setup'],['why','Why it lost','l']];
+  renderWhy(t);
   setH($('#trades'),'<tr>'+C.map(([k,l,c])=>`<th data-tsort="${k}" class="${c||''}">${l}${TS.k===k?(TS.d>0?' \u25b2':' \u25bc'):''}</th>`).join('')+'</tr>'+
-   (list.length?list.map(r=>`<tr class="click" tabindex="0" data-trade="${r.timestamp}"><td class="l">${dt(r.timestamp)}</td><td class="l">${starBtn(r.token)}<b>${esc(r.token)}</b></td><td class="l ${r.direction==='LONG'?'gain':'loss'}">${r.direction}</td><td>${px(r.entry_price)}</td><td>${px(r.exit_price)}</td><td>${dur(r.hold_mins*60)}</td><td class="${cls(r.gross_usd)}">${fmtEur(r.gross_usd,{sign:true})}</td><td class="dim">${fmtEur(r.fees_usd)}</td><td class="dim">${fmtEur(r.funding_usd)}</td><td class="${cls(r.pnl_usd)}"><b>${fmtEur(r.pnl_usd,{sign:true})}</b></td><td class="${cls(r.r_multiple)}">${sg(r.r_multiple)}</td><td>${esc(r.closed_by)}</td><td>${esc(r.setup_type)}</td></tr>`).join(''):`<tr><td class="l dim" colspan="13" style="padding:16px">${t.recent_closed.length?'Nothing matches these filters.':'No completed paper trades yet.'}</td></tr>`));
+   (list.length?list.map(r=>`<tr class="click" tabindex="0" data-trade="${r.timestamp}|${esc(r.token)}"><td class="l">${dt(r.timestamp)}</td><td class="l">${starBtn(r.token)}<b>${esc(r.token)}</b></td><td class="l ${r.direction==='LONG'?'gain':'loss'}">${r.direction}</td><td>${px(r.entry_price)}</td><td>${px(r.exit_price)}</td><td>${dur(r.hold_mins*60)}</td><td class="${cls(r.gross_usd)}">${fmtEur(r.gross_usd,{sign:true})}</td><td class="dim">${fmtEur(r.fees_usd)}</td><td class="dim">${fmtEur(r.funding_usd)}</td><td class="${cls(r.pnl_usd)}"><b>${fmtEur(r.pnl_usd,{sign:true})}</b></td><td class="${cls(r.r_multiple)}">${sg(r.r_multiple)}</td><td>${esc(r.closed_by)}</td><td>${esc(r.setup_type)}</td><td class="l">${r.why&&r.why.length?`<span class="wtag" title="${esc(r.why.map(w=>w.t).join(' '))}">${WHYL[r.why[0].k]||'Loss'}</span>`:'<span class="dim">\u2013</span>'}</td></tr>`).join(''):`<tr><td class="l dim" colspan="14" style="padding:16px">${t.recent_closed.length?'Nothing matches these filters.':'No completed paper trades yet.'}</td></tr>`));
+}
+
+const WHYL={fast_stop:'Fast stop',near_miss:'Near miss',faded:'Faded',wrong_way:'Never worked',stop:'Stopped out',no_follow:'No follow-through',be_fees:'Fees at break-even',market:'Market against it',coin_weak:'Coin-specific weakness',cluster:'Correlated losses',stretched:'Stretched entry',thin:'Thin confirmation',fees:'Fees and funding',unknown:'Unexplained'};
+function renderWhy(t){
+  const L=t.recent_closed.filter(r=>r.outcome==='LOSS'),cd=t.cooldown||{},k=cd.consecutive_losses||0;
+  $('#why-streak').textContent=`Losing streak ${k}. Streaks no longer pause paper trading.`;
+  if(!L.length){setH($('#why'),'<div class="empty">No losing trades yet. Each loss will be explained here.</div>');return}
+  const cnt={};L.forEach(r=>(r.why||[]).forEach(w=>cnt[w.k]=(cnt[w.k]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),last=L.slice().sort((a,b)=>b.timestamp-a.timestamp)[0];
+  setH($('#why'),`<div class="whyg"><div><p class="whyh">Reasons across ${L.length} losing trade${L.length>1?'s':''}. One loss can have several.</p><ul class="whyl">${top.map(([key,c])=>`<li><span>${WHYL[key]||esc(key)}</span><span class="bar"><i style="width:${Math.round(100*c/L.length)}%"></i></span><b>${c} of ${L.length}</b></li>`).join('')}</ul></div>
+   <div><p class="whyh">Latest loss: ${esc(last.token)} ${esc(last.direction)}, ${fmtEur(last.pnl_usd,{sign:true})} (${sg(last.r_multiple)}R), closed ${dt(last.timestamp)}</p><ul class="whyx">${(last.why||[]).map(w=>`<li>${esc(w.t)}</li>`).join('')}</ul></div></div>${L.length<5?sparse('Only '+L.length+' losses so far, so treat these patterns as early hints, not proof.'):''}`);
 }
 
 /* ============ system ============ */
@@ -841,7 +863,7 @@ function renderDrawer(){
     if(DR.terr){$('#dr-t').textContent='Trade record';$('#dr-sub').textContent='';setH($('#dr-body'),errBox('this trade',DR.terr,'trade'));return}
     const j=DR.trade||{},win=j.pnl_usd>=0,end={TP2:'hit target 2',TP1:'hit target 1',SL:'hit the stop-loss',STOP:'hit the stop-loss',TIME:'reached the time limit',TIME_STOP:'reached the time limit'}[String(j.closed_by||'').toUpperCase()]||('closed: '+esc(j.closed_by||'unknown'));
     $('#dr-t').innerHTML=`${j.token?starBtn(j.token):''}${esc(j.token||'')} <span class="side ${j.direction==='LONG'?'long':'short'}">${esc(j.direction||'')}</span> <span class="${cls(j.pnl_usd)} mono">${eur(j.pnl_usd)}</span>`;$('#dr-sub').textContent='Closed '+(j.timestamp?whenTxt(j.timestamp):'');
-    setH($('#dr-body'),`<p>${win?'A winning':'A losing'} trade that ${end}.</p><div class="sgrid"><div><small>Entry to exit</small><b>${pr(j.entry_price)} \u2192 ${pr(j.exit_price)}</b></div><div><small>Held for</small><b>${dur((j.hold_mins||0)*60)}</b></div><div><small>Result</small><b class="${cls(j.r_multiple)}">${sg(j.r_multiple,1)}\u00d7 the amount risked</b></div><div><small>Fees and funding</small><b>${fmtEur((j.fees_usd||0)+(j.funding_usd||0))}</b></div></div><div class="plnote">Setup: ${esc(j.setup_type||'n/a')}. Paper money only.</div>`+(DR.raw?`<pre id="dr-raw-out">${esc(JSON.stringify(j,null,2))}</pre>`:''));
+    setH($('#dr-body'),`<p>${win?'A winning':'A losing'} trade that ${end}.</p><div class="sgrid"><div><small>Entry to exit</small><b>${pr(j.entry_price)} \u2192 ${pr(j.exit_price)}</b></div><div><small>Held for</small><b>${dur((j.hold_mins||0)*60)}</b></div><div><small>Result</small><b class="${cls(j.r_multiple)}">${sg(j.r_multiple,1)}\u00d7 the amount risked</b></div><div><small>Fees and funding</small><b>${fmtEur((j.fees_usd||0)+(j.funding_usd||0))}</b></div></div>${j.why&&j.why.length?`<h4 style="margin:16px 0 8px">Why it lost</h4><ul class="whyx">${j.why.map(w=>`<li>${esc(w.t)}</li>`).join('')}</ul>`:''}${j.mfe_r!=null?`<div class="sgrid"><div><small>Best point reached</small><b class="gain">+${n(j.mfe_r,2)}R</b></div><div><small>Worst point reached</small><b class="loss">-${n(j.mae_r||0,2)}R</b></div>${j.btc_move_pct!=null?`<div><small>BTC while open</small><b class="${cls(j.btc_move_pct)}">${sg(j.btc_move_pct,1)}%</b></div>`:''}</div>`:''}<div class="plnote">Setup: ${esc(j.setup_type||'n/a')}. Paper money only.</div>`+(DR.raw?`<pre id="dr-raw-out">${esc(JSON.stringify(j,null,2))}</pre>`:''));
   }
   $('#dr-raw').textContent=DR.raw?'Hide raw JSON':'Show raw JSON (debug)';
 }
@@ -849,7 +871,8 @@ let lastFocus=null;
 function openDrawer(mode,id){lastFocus=document.activeElement;Object.assign(DR,{open:true,mode,ts:id,tab:'plan',raw:false,trade:null,terr:null,tload:false});$('#drawer').inert=false;$('#drawer').classList.add('on');$('#scrim').classList.add('on');renderDrawer();$('#dr-x').focus({preventScroll:true})}
 function closeDrawer(){DR.open=false;$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').inert=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 async function loadTrade(ts){DR.tload=true;DR.terr=null;renderDrawer();
-  try{DR.trade=await getJ(`/api/trade?acct=qwen&ts=${encodeURIComponent(ts)}`)}catch(e){DR.terr=e.message}DR.tload=false;if(DR.open&&DR.mode==='trade')renderDrawer()}
+  const [tts,tc]=String(ts).split('|');
+  try{DR.trade=await getJ(`/api/trade?acct=qwen&ts=${encodeURIComponent(tts)}${tc?'&coin='+encodeURIComponent(tc):''}`)}catch(e){DR.terr=e.message}DR.tload=false;if(DR.open&&DR.mode==='trade')renderDrawer()}
 
 /* ============ modal + actions ============ */
 let MRET=null;
@@ -976,7 +999,7 @@ function detectEvents(){
   if(PREV){
     t.positions.forEach(x=>{const o=PREV.pos[x.coin],sel=`[data-open="${x.entry_ts}"]`;
       if(!o){flashQ(sel,'gain');flashQ('#nav [data-nav=pos]','acc');flashQ('#eqcard','acc')}else if(x.tp1_hit&&!o.tp1){flashQ(sel,'gain');flashQ('#eqcard','gain')}});
-    if(cur.closed&&cur.closed!==PREV.closed){const r=t.recent_closed[0];flashQ(`[data-trade="${cur.closed}"]`,r.pnl_usd>=0?'gain':'loss');flashQ('#eqcard',r.pnl_usd>=0?'gain':'loss');flashQ('#kpis','acc')}
+    if(cur.closed&&cur.closed!==PREV.closed){const r=t.recent_closed[0];flashQ(`[data-trade^="${cur.closed}|"]`,r.pnl_usd>=0?'gain':'loss');flashQ('#eqcard',r.pnl_usd>=0?'gain':'loss');flashQ('#kpis','acc')}
     if(cur.fail>PREV.fail||(cur.err&&!PREV.err)){flashQ('#enginechip','loss');flashQ('#agent','loss');flashQ('#health','loss')}}
   PREV=cur}
 function applyFlashes(){

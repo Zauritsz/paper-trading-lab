@@ -73,6 +73,7 @@ CFG = dict(
     min_score=5.5,  # pullback w/ BTC flat tops out at 5.5-6.5; 6.0 made pullbacks effectively unreachable
     # discipline
     time_stop_h=12.0, cooldown_losses=2, cooldown_h=12.0,
+    cooldown_enabled=False,   # paper account: a losing streak no longer pauses entries (streak is still counted and shown)
     # drawdown-circuit-breaker defaults are 2% / 5% / 8% for ~1% risk per trade; scaled x3 for 3% risk
     rolling_loss_pct=0.06, weekly_loss_pct=0.12, monthly_loss_pct=0.20,
     review_after=10,
@@ -343,6 +344,12 @@ def manage(pos, mids):
     for c in cs:
         if c["T"] <= pos["last_checked_ms"]:
             continue
+        r_unit = abs(pos["entry"] - pos.get("sl_orig", pos["sl"])) or None
+        if r_unit:  # best / worst excursion in R, for the "why it lost" explainer
+            fav = (c["h"] - pos["entry"]) if d == 1 else (pos["entry"] - c["l"])
+            adv = (pos["entry"] - c["l"]) if d == 1 else (c["h"] - pos["entry"])
+            pos["mfe_r"] = round(max(pos.get("mfe_r", 0.0), fav / r_unit), 3)
+            pos["mae_r"] = round(max(pos.get("mae_r", 0.0), adv / r_unit), 3)
         hit_sl = c["l"] <= pos["sl"] if d == 1 else c["h"] >= pos["sl"]
         if hit_sl:
             px = pos["sl"] * (1 - slip * d)  # adverse slippage on stop fills
@@ -381,6 +388,18 @@ def apply_funding(pos):
     pos["funding_paid"] = fund
 
 
+def btc_move(since_s):
+    """BTC % change from a timestamp to now (market backdrop for the loss explainer). None on any failure."""
+    try:
+        n = now_ms()
+        raw = api({"type": "candleSnapshot", "req": {"coin": "BTC", "interval": "5m", "startTime": int(since_s * 1000), "endTime": n}})
+        if not raw:
+            return None
+        return round((float(raw[-1]["c"]) / float(raw[0]["o"]) - 1) * 100, 2)
+    except Exception:
+        return None
+
+
 def finalize(pos, closed_by, st, cd, dry, log):
     """Book a fully closed position: balance, counters, cooldown, journal line."""
     pnl = pos["realized"]
@@ -395,7 +414,7 @@ def finalize(pos, closed_by, st, cd, dry, log):
     else:
         cd["consecutive_losses"] += 1
         cd["last_loss_timestamp"] = int(time.time())
-        if cd["consecutive_losses"] >= CFG["cooldown_losses"]:
+        if CFG.get("cooldown_enabled", True) and cd["consecutive_losses"] >= CFG["cooldown_losses"]:
             cd["cooldown_until"] = int(time.time() + CFG["cooldown_h"] * 3600)
     fees, fund = pos.get("fees", 0.0), pos.get("funding_paid", 0.0)
     est_slip = pos["notional"] * CFG["slip_side"] * 2
@@ -421,7 +440,8 @@ def finalize(pos, closed_by, st, cd, dry, log):
            "hold_mins": int((time.time() - pos["entry_ts"]) / 60), "setup_type": pos["setup"],
            "self_audit_score": pos["score"], "outcome": "WIN" if win else "LOSS", "closed_by": closed_by,
            "legs": pos.get("legs", []), "pts": pos.get("pts"), "postmortem": pm,
-           "why_it_worked_or_failed": pos["rationale"], "rule_adjustment": ""}
+           "why_it_worked_or_failed": pos["rationale"], "rule_adjustment": "",
+           "mfe_r": pos.get("mfe_r"), "mae_r": pos.get("mae_r"), "btc_move_pct": btc_move(pos["entry_ts"])}
     if not dry:
         with open(JOURNAL, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec) + "\n")
@@ -586,7 +606,7 @@ def _run(dry, t0):
     blockers = []
     if st["current_balance"] <= st["starting_balance"] * 0.6:
         blockers.append("drawdown stop: equity <= 60% of start; manual review required")
-    if cd.get("cooldown_until") and time.time() < cd["cooldown_until"]:
+    if CFG.get("cooldown_enabled", True) and cd.get("cooldown_until") and time.time() < cd["cooldown_until"]:
         blockers.append("cooldown after consecutive losses")
     if cd.get("halted_until") and time.time() < cd["halted_until"]:
         blockers.append("halted for review")

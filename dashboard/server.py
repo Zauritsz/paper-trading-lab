@@ -402,7 +402,67 @@ ACCT = {"qwen": ("paper_portfolio.json", "trade_journal.jsonl", "cooldown_tracke
 
 
 def closed_trades(acct="qwen"):
-    return [r for r in jsonl(LAB / ACCT[acct][1]) if r.get("outcome") in ("WIN", "LOSS") and "r_multiple" in r]
+    rows = [r for r in jsonl(LAB / ACCT[acct][1]) if r.get("outcome") in ("WIN", "LOSS") and "r_multiple" in r]
+    ctx = jload(LAB / "loss_context.json", {})
+    for r in rows:
+        extra = ctx.get(f"{r.get('timestamp')}|{r.get('token')}") or {}
+        for k in ("mfe_r", "mae_r", "btc_move_pct"):
+            if r.get(k) is None and extra.get(k) is not None:
+                r[k] = extra[k]
+    for r in rows:
+        if r["outcome"] == "LOSS":
+            try:
+                r["why"] = why_lost(r, rows)
+            except Exception as ex:  # the explainer must never break the trades feed
+                r["why"] = [{"k": "unknown", "t": "No explanation available (%s)." % str(ex)[:50]}]
+    return rows
+
+
+PT_NAMES = {"btc_aligned": "BTC trend", "volume": "volume", "funding": "funding", "whales": "whale flow", "oi": "open interest"}
+
+
+def why_lost(r, rows):
+    """Plain-English reasons a losing trade lost, built only from what was recorded. Each item: {k: category, t: text}."""
+    out, d = [], 1 if r.get("direction") == "LONG" else -1
+    by, mfe, hold = str(r.get("closed_by") or "").upper(), r.get("mfe_r"), r.get("hold_mins") or 0
+    tp1 = CFG.get("tp1_r", 1.5) if CFG else 1.5
+    if by == "SL":
+        if hold <= 20:
+            out.append({"k": "fast_stop", "t": f"Stopped out after {hold} min, so the entry was poorly timed or caught in noise."})
+        elif mfe is not None and mfe >= 0.8 * tp1:
+            out.append({"k": "near_miss", "t": f"Got to +{mfe:.2f}R, close to target 1 at {tp1:g}R, then reversed all the way to the stop."})
+        elif mfe is not None and mfe >= 0.5:
+            out.append({"k": "faded", "t": f"Moved +{mfe:.2f}R in our favour first, then faded back to the stop."})
+        elif mfe is not None:
+            out.append({"k": "wrong_way", "t": f"Never really worked: best point was only +{mfe:.2f}R before it hit the stop."})
+        else:
+            out.append({"k": "stop", "t": "Hit the stop-loss."})
+    elif by == "TIME_STOP":
+        out.append({"k": "no_follow", "t": f"No follow-through: neither target nor stop was hit within {CFG.get('time_stop_h', 12) if CFG else 12:g} h."})
+    elif by == "BE_STOP":
+        out.append({"k": "be_fees", "t": "Hit target 1 and moved the stop to entry, but fees left the break-even exit slightly negative."})
+    btc = r.get("btc_move_pct")
+    if btc is not None and btc * d <= -1.0:
+        out.append({"k": "market", "t": f"BTC moved {btc:+.1f}% while it was open, so the whole market went against this {r.get('direction', '').lower()}."})
+    elif btc is not None and btc * d >= 1.0 and by == "SL":
+        out.append({"k": "coin_weak", "t": f"BTC moved {btc:+.1f}% in our direction, but this coin still fell, so it was coin-specific weakness."})
+    mates = [x for x in rows if x is not r and x.get("outcome") == "LOSS" and x.get("direction") == r.get("direction")
+             and abs((x.get("timestamp") or 0) - (r.get("timestamp") or 0)) <= 600]
+    if mates:
+        out.append({"k": "cluster", "t": f"Stopped out in the same engine check as {', '.join(x['token'] for x in mates)} ({r.get('direction', '').lower()} too), so the positions moved together."})
+    m = re.search(r"RSI15 (\d+)", r.get("why_it_worked_or_failed") or "")
+    if m and r.get("setup_type") == "pullback":
+        rsi = int(m.group(1))
+        if (d == 1 and rsi >= 60) or (d == -1 and rsi <= 40):
+            out.append({"k": "stretched", "t": f"Entered a pullback with RSI15 at {rsi}, which is already stretched, so it bought into strength instead of a dip."})
+    pts = r.get("pts") or {}
+    missing = [PT_NAMES[k] for k in PT_NAMES if k in pts and not pts.get(k)]
+    if len(missing) >= 2:
+        out.append({"k": "thin", "t": f"Thin confirmation (score {r.get('self_audit_score')}): no support from {', '.join(missing)}."})
+    g, n = r.get("gross_usd"), r.get("pnl_usd")
+    if g is not None and n is not None and g > 0 > n:
+        out.append({"k": "fees", "t": "It was profitable before costs; fees and funding turned it into a loss."})
+    return out
 
 
 def analytics(closed, start, equity_now, first_ts=None):
@@ -652,7 +712,7 @@ def config_state():
             "min_oi_usd": c.get("min_oi_usd"), "min_score": c.get("min_score"), "min_net_rr": c.get("min_net_rr"),
             "stop_range_pct": [c.get("min_stop_pct"), c.get("max_stop_pct")], "tp1_r": c.get("tp1_r"), "tp2_r": c.get("tp2_r"),
             "funding8h_block": c.get("funding8h_block"), "time_stop_h": c.get("time_stop_h"),
-            "cooldown": f"{c.get('cooldown_losses')} losses -> {c.get('cooldown_h')}h", "rolling_loss_limit_pct": f"{(c.get('rolling_loss_pct') or 0) * 100:.0f} / {(c.get('weekly_loss_pct') or 0) * 100:.0f} / {(c.get('monthly_loss_pct') or 0) * 100:.0f}",
+            "cooldown": (f"{c.get('cooldown_losses')} losses -> {c.get('cooldown_h')}h" if c.get("cooldown_enabled", True) else "off (paper)"),"rolling_loss_limit_pct": f"{(c.get('rolling_loss_pct') or 0) * 100:.0f} / {(c.get('weekly_loss_pct') or 0) * 100:.0f} / {(c.get('monthly_loss_pct') or 0) * 100:.0f}",
             "fees_per_side_pct": (c.get("fee_side") or 0) * 100, "slippage_per_side_pct": (c.get("slip_side") or 0) * 100,
             "engine_http_timeout_s": 8, "engine_lock_s": 120, "hermes_stream_watchdog_s": ttfb}
 
@@ -801,8 +861,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(404, {"error": "not found (rotated out of history)"})
             if u.path == "/api/trade":
                 ac = q.get("acct", "qwen") if q.get("acct") in ACCT else "qwen"
-                for r in closed_trades(ac):
-                    if str(r.get("timestamp")) == q.get("ts"):
+                for r in closed_trades(ac):  # two trades can close in the same tick: match the coin too when given
+                    if str(r.get("timestamp")) == q.get("ts") and (not q.get("coin") or r.get("token") == q.get("coin")):
                         return self._send(200, r)
                 st = jload(LAB / ACCT[ac][0], {})
                 for p in st.get("open_positions", []):

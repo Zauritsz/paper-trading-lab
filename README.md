@@ -139,3 +139,10 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - Home is now a full-height star map. The account and agent panels float over its right side as glass panels, and the replay controls sit in a floating dock at the bottom.
 - Coins are glowing spheres, every decision group has a hub, the brightest stars have diffraction spikes, and map labels are rounded pills.
 - Phone: the map runs edge to edge, every table turns into stacked cards with the column names inline (no sideways scrolling), the inspector slides up from the bottom, and the starred bar hides until you star something.
+
+
+## v21 loss explainer + no streak pause
+
+- **Losing streaks no longer pause paper trading.** The engine used to stop opening trades for 12 h after 2 losses in a row. For the paper account that cooldown is now off (`cooldown_enabled=False`). The streak is still counted and shown. The 24 h / week / month loss limits and the -40% drawdown stop still apply.
+- **Why trades lose.** Each closed trade now records its best and worst point in R and what BTC did while it was open. The Trades view has a *Why trades lose* card that counts the reasons across all losses and explains the latest one. Each losing row gets a *Why it lost* tag, and the trade inspector lists the reasons with the best point, worst point and BTC move. Reasons include near miss, never worked, faded, fast stop, market against it, coin-specific weakness, correlated losses, stretched entry, thin confirmation, and fees.
+- Fixed: two trades closing in the same engine tick opened the same record in the inspector. Rows are now keyed by time plus coin.
