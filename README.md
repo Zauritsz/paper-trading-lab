@@ -118,3 +118,11 @@ The dashboard was rewritten from scratch as one vanilla HTML/CSS/JS file: pure b
 ## v17 starfield scan map
 
 Home now opens on a scan map: the Qwen scanner sits on the left as a glowing node and fans out to every coin it checked, with coins grouped and colour-coded by what it decided (open, traded, or the reason it passed). A replay band at the bottom plays the last decisions back with pause, 1x/2x/4x and live modes. Hover a dot for details, click it for the full payload. Chrome is amber on a star field, with a version badge in the top bar.
+
+## v18 kinetic motion
+
+- Motion switch in the top bar: Auto follows the system reduce-motion setting, Force always animates, Off freezes everything. The choice is remembered.
+- Scan map: three-layer parallax starfield, a pulsing scanner core with rotating reticle and radar sweep, light packets travelling to every coin (faster for more volatile coins or stronger open trades), drifting coin swarms, shockwaves when a coin gets a fresh decision, and a label solver that keeps tags from overlapping each other or the coins.
+- The ASCII centipede is back, crawling the replay rail and rippling with every replay pulse. Open trades ride on it as $ segments.
+- Springs on equity, the €1,000 gauge, margin bars and the replay scrubber; a shimmer on the header during scans; flashes on cards and rows for new trades, TP1 hits, closed trades and engine errors.
+- Performance guard: fewer stars and packets on screens 768px and narrower, automatic quality drop if frames get slow, and frame time shown under System, Health.
