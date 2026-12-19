@@ -141,7 +141,7 @@ section{border-color:#3a0f1c}section>h2{border-left:3px solid var(--bl);color:#c
 button:hover{border-color:var(--bl);box-shadow:0 0 8px #a31f4055}
 .prog i{background:linear-gradient(90deg,#6b0f27,#b8294d);box-shadow:0 0 10px #a31f4088}
 .tabs button.on{box-shadow:0 0 8px #a31f4066}
-.lv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b)}
+.lv{display:grid;grid-template-columns:1fr;gap:1px;background:var(--b)}
 .ag{position:relative;display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--p);overflow:hidden;min-width:0}
 .ag::after{content:"";position:absolute;left:0;top:0;height:2px;width:30%;background:linear-gradient(90deg,transparent,var(--bl),transparent);opacity:0;animation:hs 2.6s linear infinite}
 .ag.on::after{opacity:1}
@@ -393,7 +393,7 @@ button{border-radius:22px}
 /* ---------- plain-English trade story ---------- */
 .st1{margin:2px 0 8px;line-height:1.4}
 .own{display:inline-block;padding:1px 9px;border-radius:12px;font:600 12px var(--ui);border:1px solid #2a0c16;vertical-align:middle}
-.own.qwen{color:#8fd3ff;border-color:#2a4a66}.own.claude{color:#ffb454;border-color:#6a4a1c}
+.own.qwen{color:#8fd3ff;border-color:#2a4a66}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:8px 0}
 .sgrid>div{padding:8px 10px;border-radius:12px;background:#0d0508;border:1px solid #2a0c16;min-width:0}
 .sgrid small{display:block;color:var(--soft);font-size:12px}.sgrid b{display:block;font:600 15px/1.3 var(--ui);margin:1px 0;overflow-wrap:anywhere}.sgrid em{font-style:normal;font-size:12px;color:var(--soft)}
@@ -433,13 +433,13 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 .k .v,.vsc b,.hv,.gtop b,.k .s{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .card,.ag,.gc,.cap,.mx,.nt,.gauge{box-shadow:inset 0 1px 0 #ffffff12,0 6px 22px #0008}
 /* hero VS cards */
-.vs{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:none}
+.vs{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr;max-width:520px;gap:10px;pointer-events:none}
 .vsc{padding:11px 14px;border-radius:16px;background:linear-gradient(160deg,#150810e6,#060203e6);border:1px solid #3a1020;box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a;position:relative;overflow:hidden;min-width:0}
 .vsc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
-.vsc.q::before{background:#5aa9ff;box-shadow:0 0 14px #5aa9ff}.vsc.c::before{background:#ffb454;box-shadow:0 0 14px #ffb454}
-.vsc.q{box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a,0 0 26px #5aa9ff1c}.vsc.c{box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a,0 0 26px #ffb4541a}
+.vsc.q::before{background:#5aa9ff;box-shadow:0 0 14px #5aa9ff}
+.vsc.q{box-shadow:inset 0 1px 0 #ffffff14,0 8px 28px #000a,0 0 26px #5aa9ff1c}
 .vn{display:flex;align-items:center;gap:7px;font:600 13px var(--ui);color:var(--soft)}.vn small{margin-left:auto;font-weight:400;font-size:11.5px}
-.vsc.q .vn{color:#8fd3ff}.vsc.c .vn{color:#ffc87a}
+.vsc.q .vn{color:#8fd3ff}
 .pu{width:8px;height:8px;border-radius:50%;background:#4a2a33;flex:none}.pu.on{background:#2ee08a;box-shadow:0 0 0 0 #2ee08a;animation:puls 2s infinite}
 @keyframes puls{70%{box-shadow:0 0 0 8px #2ee08a00}100%{box-shadow:0 0 0 0 #2ee08a00}}
 .vsc b{display:block;font-size:clamp(22px,6.4vw,34px);line-height:1.1;margin-top:4px;color:#fff;overflow-wrap:anywhere}.vsc em{font-style:normal;font:600 14px var(--mono)}
@@ -449,10 +449,10 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 #hero .stage{height:clamp(440px,60vh,620px)}
 @media(max-width:760px){#hero .stage{height:430px}.vs{left:10px;right:10px;bottom:10px;gap:8px}.vsc{padding:9px 11px}}
 /* head to head rows */
-.hr{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d0a11;font-size:14px}
+.hr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d0a11;font-size:14px}
 .hr.hh{font-size:13px;border-bottom:1px solid var(--hair)}.hr.hh b{text-align:right;padding-right:10px}.hl{color:var(--soft)}
 .hv{text-align:right;padding:5px 10px;border-radius:10px;font-weight:600;overflow-wrap:anywhere}
-.hv.win{background:#ffffff0d}.hv.win.q{background:linear-gradient(90deg,transparent,#5aa9ff26);box-shadow:inset -2px 0 0 #5aa9ff}.hv.win.c{background:linear-gradient(90deg,transparent,#ffb45424);box-shadow:inset -2px 0 0 #ffb454}
+.hv.win{background:#ffffff0d}.hv.win.q{background:linear-gradient(90deg,transparent,#5aa9ff26);box-shadow:inset -2px 0 0 #5aa9ff}
 /* charts */
 .h5{font:600 13px var(--ui);color:var(--ink);margin:16px 0 6px}
 .dual{position:relative}.dual svg,.dds{width:100%;height:auto;display:block;touch-action:pan-y}
@@ -489,8 +489,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 </head>
 <body>
 <header>
-  <h1><b>Qwen</b> vs <b>Claude</b><small>paper trading desk</small></h1>
-  <span class="tabs" id="acc-tabs"><button data-acc="qwen" class="on">Qwen account</button> <button data-acc="claude">Claude account</button></span>
+  <h1><b>Qwen</b><small>paper trading desk</small></h1>
   <span class="pill" id="p-conn"><i class="dot"></i><span>connecting</span></span>
   <span class="pill" id="p-model"><i class="dot"></i><span>model</span></span>
   <span class="pill" id="p-engine"><i class="dot"></i><span>engine</span></span>
@@ -502,25 +501,20 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
 <main>
   <section class="c12" data-tab="over" id="hero">
     <div class="stage"><canvas id="cp" aria-label="Live ASCII centipede: each marked segment is an open trade"></canvas>
-      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v12</span></div><div class="vs" id="vs"></div>
+      <div class="hstat"><i class="live-dot"></i><span id="cp-sub">connecting…</span><span class="mu">· UI v13</span></div><div class="vs" id="vs"></div>
     </div>
   </section>
-  <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what each one is doing right now</span></h2>
+  <section class="c12" data-tab="over" id="live"><h2>Agents live <span class="r mu" id="live-sub">what Qwen is doing right now</span></h2>
     <div class="lv">
       <div class="ag" id="ag-q"><div class="orb"><svg viewBox="0 0 56 56"><circle class="rg0" cx="28" cy="28" r="24"/><circle class="rg1" id="q-ring" cx="28" cy="28" r="24" transform="rotate(-90 28 28)"/></svg><div class="sweep"></div><b id="q-cd">–</b></div>
         <div class="tx"><div class="nm"><b style="color:#8fd3ff">QWEN</b><span class="st" id="q-st">…</span></div><div class="ds" id="q-ds"></div><div class="tk"><div class="tkin" id="q-tk"></div></div></div></div>
-      <div class="ag" id="ag-c"><div class="orb"><div class="breath"></div><b id="c-n">–</b></div>
-        <div class="tx"><div class="nm"><b style="color:#ffb454">CLAUDE</b><span class="st hold" id="c-st">…</span></div><div class="ds" id="c-ds"></div><div class="tk"><div class="tkin" id="c-tk"></div></div></div></div>
     </div>
-    <div class="note">Qwen's engine runs by itself every 5 min (the ring counts down to the next scan). Claude's desk takes entries when a Claude session is open and its exits run automatically on the same 5-min tick. Paper money only.</div>
+    <div class="note">Qwen's engine runs by itself every 5 min (the ring counts down to the next scan). Paper money only.</div>
   </section>
-  <section class="c7" data-tab="over"><h2>Head to head <span class="r mu">both start at 100 paper</span></h2>
+  <section class="c12" data-tab="over"><h2>Performance <span class="r mu">starts at 100 paper</span></h2>
     <div class="scroll sm" id="h2h-wrap"><table id="h2h"></table></div><div id="h2h-m"></div>
-    <svg id="h2h-eq" style="display:none"></svg><div id="h2h-v"></div><div class="pad"><h5 class="h5">Equity: Qwen vs Claude</h5><div id="dualwrap"></div><h5 class="h5">Drawdown from peak</h5><div id="ddwrap"></div><h5 class="h5">How selective is each agent?</h5><div id="scanmix"></div></div>
-    <div class="note"><b style="color:#5aa9ff">Qwen</b> = rules engine (2% risk, pullback/breakout, 1H + 4H trend aligned, max 3 open, 12h hold). <b style="color:#ffb454">Claude</b> = discretionary desk with its own rules (0.5-2% risk by conviction, 4H-trend rule, up to 5 open, 5x, 48h hold). Not a like-for-like test: compare results, not rules. Paper money only.</div>
-  </section>
-  <section class="c5" data-tab="over"><h2>Claude desk notes <span class="r mu">why I traded / why I passed</span></h2>
-    <div class="scroll sm" id="cnotes" style="max-height:370px"></div>
+    <svg id="h2h-eq" style="display:none"></svg><div id="h2h-v"></div><div class="pad"><h5 class="h5">Equity over time</h5><div id="dualwrap"></div><h5 class="h5">Drawdown from peak</h5><div id="ddwrap"></div><h5 class="h5">How selective is Qwen?</h5><div id="scanmix"></div></div>
+    <div class="note"><b style="color:#5aa9ff">Qwen</b> = rules engine (2% risk, pullback/breakout, 1H + 4H trend aligned, max 3 open, 12h hold). Paper money only.</div>
   </section>
 
   <section class="c12" data-tab="over"><h2><span id="acc-name">Qwen</span> &middot; Account &amp; challenge <span class="r mu" id="tier"></span></h2>
@@ -569,7 +563,7 @@ h5{font:600 13px var(--ui);color:var(--ink);margin:12px 0 6px;letter-spacing:0;t
       <button data-act="pause" data-confirm="Pause the scanner cron job? No new scans or position management will run until you resume (open paper positions are NOT managed while paused).">Pause scanner</button>
       <button data-act="resume" data-confirm="Resume the scanner cron job?">Resume scanner</button>
       <button data-act="scan" data-confirm="Run one engine tick now? It may open a paper position if a setup qualifies.">Force manual scan</button>
-      <button class="danger" data-act="close_all" data-confirm="EMERGENCY: paper-close ALL open positions of the account selected at the top (Qwen or Claude) at the current mid price (with slippage)? This books the P&amp;L and cannot be undone.">Emergency close all</button>
+      <button class="danger" data-act="close_all" data-confirm="EMERGENCY: paper-close ALL open Qwen positions at the current mid price (with slippage)? This books the P&amp;L and cannot be undone.">Emergency close all</button>
     </div>
     <div class="note" id="act-out">Config is read-only: edit thresholds in <b>paper_engine.py</b> (CFG). Actions need confirmation.</div>
   </section>
@@ -612,8 +606,8 @@ function tick(){
 }
 
 function render(){
-  const t=T=(ACC==='claude'?S.claude:S.trading),m=S.model,p=S.pipeline,a=t.analytics;
-  $('#acc-name').textContent=ACC==='claude'?'Claude':'Qwen';document.querySelectorAll('#acc-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.acc===ACC));
+  const t=T=S.trading,m=S.model,p=S.pipeline,a=t.analytics;
+  
   // header pills
   const st=m.status.replace(' ','');const pm=$('#p-model');pm.className='pill s-'+st;
   pm.lastChild.textContent='Qwen4 '+m.status+(m.loaded?' · '+m.loaded.name.split(':')[0].split('/').pop():' · unloaded');
@@ -621,9 +615,7 @@ function render(){
   pe.className='pill '+(stale||(p.job&&!p.job.enabled)?'bad':p.job&&p.job.failure_streak?'warn':'ok');
   pe.lastChild.textContent='engine '+(p.job&&!p.job.enabled?'PAUSED':stale?'STALE':'OK')+' · tick '+(age==null?'-':dur(age))+' ago';
   // KPIs
-  const prog=Math.max(0,Math.min(100,(t.equity-t.start)/(t.target-t.start)*100));
-  $('#pg').style.width=prog+'%';$('#pgt').textContent=`${cur()}${n(t.start,0)}  →  ${cur()}${n(t.equity)}  →  ${cur()}${n(t.target,0)}   (${n(prog,1)}% of the way)`;
-  $('#tier').textContent='tier '+(t.tier||'-')+' · cooldown '+(t.cooldown&&t.cooldown.cooldown_until&&t.cooldown.cooldown_until*1000>Date.now()?'ACTIVE':'clear')+' · consecutive losses '+((t.cooldown||{}).consecutive_losses||0);
+    $('#tier').textContent='tier '+(t.tier||'-')+' · cooldown '+(t.cooldown&&t.cooldown.cooldown_until&&t.cooldown.cooldown_until*1000>Date.now()?'ACTIVE':'clear')+' · consecutive losses '+((t.cooldown||{}).consecutive_losses||0);
   const K=(l,v,s,c)=>`<div class="k"><div class="l">${l}</div><div class="v ${c||''}">${v}</div><div class="s">${s||'&nbsp;'}</div></div>`;
   const pf=a.pf_infinite?'∞':a.profit_factor==null?'–':n(a.profit_factor);
   $('#kpis').innerHTML=
@@ -636,16 +628,16 @@ function render(){
     K('Avg R:R',a.avg_rr==null?'–':n(a.avg_rr)+' : 1','realized avg win ÷ avg loss')+
     K('Expectancy',a.expectancy==null?'–':cur()+sg(a.expectancy,3),a.expectancy_r==null?'per trade':sg(a.expectancy_r)+'R per trade',cl(a.expectancy))+
     K('Max drawdown',n(a.max_dd_pct)+'%','closed + live equity',a.max_dd_pct<-5?'rd':'')+
-    K('Trades',`${a.n}`,`${t.positions.length} open${ACC==='qwen'?' · '+(t.metrics.total_ticks||0)+' ticks':''}`)+
+    K('Trades',`${a.n}`,`${t.positions.length} open${' · '+(t.metrics.total_ticks||0)+' ticks'}`)+
     K('Capital in use',n(t.margin_pct,1)+'%',`margin ${cur()}${n(t.margin_used,0)} · ${n(Math.max(0,100-t.margin_pct),1)}% idle · notional ${cur()}${n(t.exposure_usd,0)} (${n(t.exposure_usd/t.equity,1)}x)`);
-  kpiFlash();renderGraphs();renderPositions(t);renderFeed();renderHealth();renderEquity(a);renderBreakdown(a);renderTrades(t);renderCfg();renderH2H();renderHome();renderNotes();renderCards();renderLive();
+  kpiFlash();renderGraphs();renderPositions(t);renderFeed();renderHealth();renderEquity(a);renderBreakdown(a);renderTrades(t);renderCfg();renderH2H();renderHome();renderCards();renderLive();
   $('#mver').textContent=m.version?'ollama '+m.version:'';
 }
 
 const KPV={};function kpiFlash(){document.querySelectorAll('#kpis .k').forEach((k,i)=>{const v=k.querySelector('.v').textContent,key=ACC+i;if(KPV[key]!==undefined&&KPV[key]!==v){k.classList.add('flash');setTimeout(()=>k.classList.remove('flash'),950)}KPV[key]=v})}
 function renderPositions(t){
-  $('#posn').textContent=`${t.positions.length} / ${ACC==='claude'?5:(S.config.max_open||3)} open · other account: ${(ACC==='claude'?S.trading:S.claude).positions.length}`;
-  if(!t.positions.length){$('#pos').innerHTML='<tr><td class="l mu" style="padding:14px">No open positions. '+(ACC==='claude'?'Claude is flat: waiting for a setup worth taking (see desk notes).':S.pipeline.blockers.length?'<span class="am">Entries blocked: '+esc(S.pipeline.blockers.join('; '))+'</span>':'Engine is scanning every 5 min for a qualifying setup (see decision feed).')+'</td></tr>';return}
+  $('#posn').textContent=`${t.positions.length} / ${S.config.max_open||3} open`;
+  if(!t.positions.length){$('#pos').innerHTML='<tr><td class="l mu" style="padding:14px">No open positions. '+(S.pipeline.blockers.length?'<span class="am">Entries blocked: '+esc(S.pipeline.blockers.join('; '))+'</span>':'Engine is scanning every 5 min for a qualifying setup (see decision feed).')+'</td></tr>';return}
   let h='<tr><th class="l">Token</th><th>Dir</th><th>Entry</th><th>Mark</th><th>Size</th><th>Lev</th><th>uPnL</th><th>ROI</th><th>SL ◂ entry ▸ TP2</th><th>SL dist</th><th>TP dist</th><th>Liq est</th><th>Age</th><th>Score</th><th class="l">Entry reason</th></tr>';
   for(const p of t.positions){
     const d=p.side==='LONG'?1:-1,lo=Math.min(p.sl,p.tp2),hi=Math.max(p.sl,p.tp2),f=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
@@ -760,45 +752,41 @@ document.addEventListener('click',e=>{const h=e.target.closest('[data-hr]');if(h
 
 // ================= home: VS cards, comparison rows, dual equity, drawdown, scan mix, challenge gauge, capital =================
 const setH=(el,h)=>{if(el&&el._h!==h){el.innerHTML=h;el._h=h}};
-const CQ='#5aa9ff',CC2='#ffb454';
+const CQ='#5aa9ff';
 function renderVS(){
-  const q=S.trading,c=S.claude,rq=(q.equity/q.start-1)*100,rc=(c.equity/c.start-1)*100,d=rq-rc;
-  const card=(nm,cls,t,r)=>`<div class="vsc ${cls}"><div class="vn"><i class="pu ${t.positions.length?'on':''}"></i>${nm}<small>${t.positions.length} open</small></div><b>${cur()}${n(t.equity)}</b><em class="${cl(r)}">${sg(r)}%</em></div>`;
-  const sc=Math.max(.08,Math.min(.92,.5+d*.06));
-  setH($('#vs'),card('Qwen','q',q,rq)+card('Claude','c',c,rc)+`<div class="lead"><i style="transform:scaleX(${sc.toFixed(3)})"></i></div><div class="leadt">${Math.abs(d)<.005?'Dead level':(d>0?'<b style="color:'+CQ+'">Qwen</b>':'<b style="color:'+CC2+'">Claude</b>')+' leads by '+n(Math.abs(d),2)+' points'}</div>`);
+  const q=S.trading,rq=(q.equity/q.start-1)*100,prog=Math.max(0,Math.min(100,(q.equity-q.start)/(q.target-q.start)*100));
+  const card=`<div class="vsc q"><div class="vn"><i class="pu ${q.positions.length?'on':''}"></i>Qwen<small>${q.positions.length} open</small></div><b>${cur()}${n(q.equity)}</b><em class="${cl(rq)}">${sg(rq)}%</em></div>`;
+  setH($('#vs'),card+`<div class="lead"><i style="transform:scaleX(${Math.max(.01,prog/100).toFixed(3)})"></i></div><div class="leadt">${n(prog,1)}% of the way to ${cur()}${n(q.target,0)}</div>`);
 }
 function renderHome(){
-  const A=S.trading,B=S.claude;
-  // --- comparison rows with a winner highlight
-  const R=[['Equity',x=>x.equity,v=>cur()+n(v),1],['Return',x=>(x.equity/x.start-1)*100,v=>sg(v)+'%',1],['Unrealized',x=>x.unrealized,v=>cur()+sg(v),1],['Realized',x=>x.realized,v=>cur()+sg(v),1],
-    ['Win rate',x=>x.analytics.win_rate,v=>v==null?'–':n(v,0)+'%',1],['Avg R per trade',x=>x.analytics.expectancy_r,v=>v==null?'–':sg(v)+'R',1],['Open now',x=>x.positions.length,v=>v,0],['Max drawdown',x=>x.analytics.max_dd_pct,v=>n(v)+'%',1]];
-  setH($('#h2h-v'),`<div class="hr hh"><span></span><b style="color:${CQ}">Qwen</b><b style="color:${CC2}">Claude</b></div>`+R.map(([l,g,f,cmp])=>{
-    const a=g(A),b=g(B),w=cmp&&a!=null&&b!=null&&Math.abs(a-b)>1e-9?(a>b?'q':'c'):'';
-    return `<div class="hr"><span class="hl">${l}</span><span class="hv ${w==='q'?'win q':''}">${f(a)}</span><span class="hv ${w==='c'?'win c':''}">${f(b)}</span></div>`}).join(''));
-  // --- dual equity curve (history sampled by the panel once a minute + live point)
-  const now=Date.now()/1000,e=((HIST&&HIST.eq)||[]).filter(x=>x[0]<now-30);let pts=e.map(x=>x.slice());
-  const t0=Math.min(A.analytics.curve[0].t,B.analytics.curve[0].t,pts.length?pts[0][0]:now);
-  pts.unshift([t0,A.start,B.start]);pts.push([now,A.equity,B.equity]);
-  const W=340,H=176,pl=34,pr=8,pt=10,pb=18,hi0=Math.max(...pts.flatMap(p=>[p[1],p[2]]),100),lo0=Math.min(...pts.flatMap(p=>[p[1],p[2]]),100),pad=Math.max(.15,(hi0-lo0)*.12),hi=hi0+pad,lo=lo0-pad;
+  const A=S.trading;
+  // --- stat rows
+  const R=[['Equity',x=>x.equity,v=>cur()+n(v)],['Return',x=>(x.equity/x.start-1)*100,v=>sg(v)+'%'],['Unrealized',x=>x.unrealized,v=>cur()+sg(v)],['Realized',x=>x.realized,v=>cur()+sg(v)],
+    ['Win rate',x=>x.analytics.win_rate,v=>v==null?'\u2013':n(v,0)+'%'],['Avg R per trade',x=>x.analytics.expectancy_r,v=>v==null?'\u2013':sg(v)+'R'],['Open now',x=>x.positions.length,v=>v],['Max drawdown',x=>x.analytics.max_dd_pct,v=>n(v)+'%']];
+  setH($('#h2h-v'),R.map(([l,g,f])=>`<div class="hr"><span class="hl">${l}</span><span class="hv">${f(g(A))}</span></div>`).join(''));
+  // --- equity curve (history sampled by the panel once a minute + live point)
+  const now=Date.now()/1000,e=((HIST&&HIST.eq)||[]).filter(x=>x[0]<now-30);let pts=e.map(x=>[x[0],x[1]]);
+  const t0=Math.min(A.analytics.curve[0].t,pts.length?pts[0][0]:now);
+  pts.unshift([t0,A.start]);pts.push([now,A.equity]);
+  const W=340,H=176,pl=34,pr=8,pt=10,pb=18,hi0=Math.max(...pts.map(p=>p[1]),100),lo0=Math.min(...pts.map(p=>p[1]),100),pad=Math.max(.15,(hi0-lo0)*.12),hi=hi0+pad,lo=lo0-pad;
   const x0=pts[0][0],x1=pts[pts.length-1][0],X=t=>pl+(t-x0)/Math.max(1,x1-x0)*(W-pl-pr),Y=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb),base=Y(100);
-  const path=i=>pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[i]).toFixed(1)).join(' '),area=i=>path(i)+` L${X(x1).toFixed(1)} ${base.toFixed(1)} L${X(x0).toFixed(1)} ${base.toFixed(1)}Z`;
+  const path=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' '),area=path+` L${X(x1).toFixed(1)} ${base.toFixed(1)} L${X(x0).toFixed(1)} ${base.toFixed(1)}Z`;
   DUAL={pts,X,Y,W,H,pl,pr,x0,x1};
-  setH($('#dualwrap'),`<div class="dual"><svg viewBox="0 0 ${W} ${H}" id="dsv" role="img" aria-label="equity of both agents over time"><defs><linearGradient id="gq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CQ}" stop-opacity=".35"/><stop offset="1" stop-color="${CQ}" stop-opacity="0"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CC2}" stop-opacity=".3"/><stop offset="1" stop-color="${CC2}" stop-opacity="0"/></linearGradient></defs>
-    <line x1="${pl}" x2="${W-pr}" y1="${base}" y2="${base}" class="be"/><text x="2" y="${base+3}" class="ax">€100</text><text x="2" y="${Y(hi0)+3}" class="ax">${n(hi0,1)}</text>${lo0<99.9?`<text x="2" y="${Y(lo0)+3}" class="ax">${n(lo0,1)}</text>`:''}
-    <path d="${area(1)}" fill="url(#gq)"/><path d="${area(2)}" fill="url(#gc)"/><path d="${path(1)}" class="ln" stroke="${CQ}"/><path d="${path(2)}" class="ln" stroke="${CC2}"/>
-    <circle cx="${X(x1)}" cy="${Y(A.equity)}" r="3.2" fill="${CQ}" class="pt"/><circle cx="${X(x1)}" cy="${Y(B.equity)}" r="3.2" fill="${CC2}" class="pt"/>
+  setH($('#dualwrap'),`<div class="dual"><svg viewBox="0 0 ${W} ${H}" id="dsv" role="img" aria-label="Qwen equity over time"><defs><linearGradient id="gq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CQ}" stop-opacity=".35"/><stop offset="1" stop-color="${CQ}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${pl}" x2="${W-pr}" y1="${base}" y2="${base}" class="be"/><text x="2" y="${base+3}" class="ax">\u20ac100</text><text x="2" y="${Y(hi0)+3}" class="ax">${n(hi0,1)}</text>${lo0<99.9?`<text x="2" y="${Y(lo0)+3}" class="ax">${n(lo0,1)}</text>`:''}
+    <path d="${area}" fill="url(#gq)"/><path d="${path}" class="ln" stroke="${CQ}"/>
+    <circle cx="${X(x1)}" cy="${Y(A.equity)}" r="3.2" fill="${CQ}" class="pt"/>
     <text x="${pl}" y="${H-4}" class="ax">${dt(x0)}</text><text x="${W-pr}" y="${H-4}" text-anchor="end" class="ax">now</text><line id="dcx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" class="cx" style="display:none"/></svg><div class="tip" id="dtip" style="display:none"></div></div>
-    <div class="gk"><span><i style="background:${CQ}"></i>Qwen</span><span><i style="background:${CC2}"></i>Claude</span><span>dashed = your €100 start \u2022 tap the chart to inspect</span></div>`);
+    <div class="gk"><span>dashed = your \u20ac100 start \u2022 tap the chart to inspect</span></div>`);
   // --- drawdown strip
-  const dd=i=>{let pk=-1e9;return pts.map(p=>{pk=Math.max(pk,p[i]);return[p[0],(p[i]/pk-1)*100]})},da=dd(1),db=dd(2),mn=Math.min(-.2,...da.map(p=>p[1]),...db.map(p=>p[1])),DH=54,DY=v=>4+(v/mn)*(DH-10);
+  let pk=-1e9;const da=pts.map(p=>{pk=Math.max(pk,p[1]);return[p[0],(p[1]/pk-1)*100]}),mn=Math.min(-.2,...da.map(p=>p[1])),DH=54,DY=v=>4+(v/mn)*(DH-10);
   const dp=a=>a.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+DY(p[1]).toFixed(1)).join(' '),dar=a=>`M${X(x0)} 4 `+a.map(p=>'L'+X(p[0]).toFixed(1)+' '+DY(p[1]).toFixed(1)).join(' ')+` L${X(x1)} 4Z`;
-  setH($('#ddwrap'),`<svg viewBox="0 0 ${W} ${DH}" class="dds" role="img" aria-label="drawdown"><line x1="${pl}" x2="${W-pr}" y1="4" y2="4" class="be"/><path d="${dar(da)}" fill="${CQ}" fill-opacity=".22"/><path d="${dar(db)}" fill="${CC2}" fill-opacity=".2"/><path d="${dp(da)}" class="ln" stroke="${CQ}" style="stroke-width:1.2"/><path d="${dp(db)}" class="ln" stroke="${CC2}" style="stroke-width:1.2"/><text x="2" y="12" class="ax">0%</text><text x="2" y="${DH-4}" class="ax">${n(mn,1)}%</text></svg>
-    <div class="gk"><span>deepest now: <b style="color:${CQ}">Qwen ${n(Math.min(0,da[da.length-1][1]),2)}%</b></span><span><b style="color:${CC2}">Claude ${n(Math.min(0,db[db.length-1][1]),2)}%</b></span></div>`);
+  setH($('#ddwrap'),`<svg viewBox="0 0 ${W} ${DH}" class="dds" role="img" aria-label="drawdown"><line x1="${pl}" x2="${W-pr}" y1="4" y2="4" class="be"/><path d="${dar(da)}" fill="${CQ}" fill-opacity=".22"/><path d="${dp(da)}" class="ln" stroke="${CQ}" style="stroke-width:1.2"/><text x="2" y="12" class="ax">0%</text><text x="2" y="${DH-4}" class="ax">${n(mn,1)}%</text></svg>
+    <div class="gk"><span>deepest now: <b style="color:${CQ}">${n(Math.min(0,da[da.length-1][1]),2)}%</b></span></div>`);
   // --- scan selectivity
   const f=S.feed||[],qm={Filtered:0,Passed:0,Traded:0};f.forEach(r=>{const k=r.status.split(' ')[0];if(k==='FILTERED')qm.Filtered++;else if(k==='SKIPPED')qm.Passed++;else if(k==='EXECUTED')qm.Traded++});
-  const cn=S.claude_notes||[],cm={Filtered:0,Passed:cn.filter(r=>r.kind==='PASS').length,Traded:cn.filter(r=>r.kind==='TRADE').length};
   const mix=(nm,col,m,note)=>{const tot=m.Filtered+m.Passed+m.Traded;return `<div class="mx"><div class="mxh"><b style="color:${col}">${nm}</b><span class="mu">${note}</span></div>${tot?`<div class="mxb">${['Filtered','Passed','Traded'].filter(k=>m[k]).map(k=>`<i class="m${k}" style="flex:${m[k]}"></i>`).join('')}</div><div class="gk"><span><i class="mFiltered"></i>filtered out ${m.Filtered}</span><span><i class="mPassed"></i>passed over ${m.Passed}</span><span><i class="mTraded"></i>traded ${m.Traded}</span></div>`:'<div class="gempty">no decisions yet</div>'}</div>`};
-  setH($('#scanmix'),mix('Qwen',CQ,qm,'last '+f.length+' scan decisions')+mix('Claude',CC2,cm,'last '+cn.filter(r=>r.kind==='PASS'||r.kind==='TRADE').length+' desk decisions'));
+  setH($('#scanmix'),mix('Qwen',CQ,qm,'last '+f.length+' scan decisions'));
   // --- challenge gauge
   const t=T,prog=Math.max(0,Math.min(100,(t.equity-t.start)/(t.target-t.start)*100)),ms=[t.start,250,500,t.target].filter((v,i,a)=>(i===0||i===a.length-1||(v>t.start&&v<t.target)));
   const nextM=ms.find(v=>v>t.equity)||t.target,pos=v=>(v-t.start)/(t.target-t.start)*100;
@@ -815,7 +803,7 @@ function dualInspect(e){
   const sv=$('#dsv');if(!sv||!DUAL)return;const r=sv.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*DUAL.W,t=DUAL.x0+(Math.max(DUAL.pl,Math.min(DUAL.W-DUAL.pr,vx))-DUAL.pl)/(DUAL.W-DUAL.pl-DUAL.pr)*(DUAL.x1-DUAL.x0);
   let b=DUAL.pts[0];for(const p of DUAL.pts)if(Math.abs(p[0]-t)<Math.abs(b[0]-t))b=p;
   const cx=$('#dcx'),tip=$('#dtip'),x=DUAL.X(b[0]);cx.setAttribute('x1',x);cx.setAttribute('x2',x);cx.style.display='';
-  tip.style.display='';tip.innerHTML=`<small>${dt(b[0])}</small><b style="color:${CQ}">Qwen ${cur()}${n(b[1])}</b><b style="color:${CC2}">Claude ${cur()}${n(b[2])}</b>`;
+  tip.style.display='';tip.innerHTML=`<small>${dt(b[0])}</small><b style="color:${CQ}">${cur()}${n(b[1])}</b>`;
   const px_=x/DUAL.W*r.width;tip.style.left=Math.max(4,Math.min(r.width-124,px_-60))+'px';
 }
 document.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.dual'))dualInspect(e)},{passive:true});
@@ -904,14 +892,14 @@ function cpDrawCreature(){
   c.shadowBlur=0;c.globalAlpha=1;c.font='600 '+(mob?11:13)+'px '+MONO;
   labels.forEach((L,k)=>{const o=(mob?30:44)*(k%2?1:-1),x=Math.max(50,Math.min(W-50,L.x)),y=Math.max(14,Math.min(H-14,L.y+o));
     c.strokeStyle=L.col;c.globalAlpha=.5;c.beginPath();c.moveTo(L.x,L.y);c.lineTo(x,y+(k%2?-8:8));c.stroke();c.globalAlpha=1;
-    c.fillStyle=L.col;c.fillText((mob?'':(L.tr.a==='C'?'C ':'Q '))+L.tr.coin+' '+(L.tr.u>=0?'+':'')+L.tr.u.toFixed(2),x,y)});
+    c.fillStyle=L.col;c.fillText((mob?'':'')+L.tr.coin+' '+(L.tr.u>=0?'+':'')+L.tr.u.toFixed(2),x,y)});
 }
 function cpData(){
-  const q=S.trading,cl=S.claude,j=(S.pipeline.job||{}),age=S.pipeline.engine_age_s;
+  const q=S.trading,j=(S.pipeline.job||{}),age=S.pipeline.engine_age_s;
   const cd=j.next_run_at?(new Date(j.next_run_at)-Date.now())/1000:null;
   CP.st.paused=!!(j.name&&!j.enabled)||age==null||age>900;CP.st.scan=!CP.st.paused&&cd!=null&&cd<=2&&cd>-40;
   if(age!=null&&CP.lastAge!=null&&age<CP.lastAge-30)cpRing(CP.hd.x,CP.hd.y,false);CP.lastAge=age;
-  CP.st.pos=q.positions.map(p=>({coin:p.coin,u:p.unreal,a:'Q'})).concat(cl.positions.map(p=>({coin:p.coin,u:p.unreal,a:'C'}))).slice(0,6);
+  CP.st.pos=q.positions.map(p=>({coin:p.coin,u:p.unreal,a:'Q'})).slice(0,6);
   renderVS();
   $('#cp-sub').textContent=(CP.st.paused?'Resting: engine paused or stale':CP.st.scan?'Scanning the market':'Hunting: next scan soon')+' · '+CP.st.pos.length+' open trade'+(CP.st.pos.length===1?'':'s')+(CP.rm?'':' · move your cursor');
   heroFit();if(CP.rm){cpDrawCreature();if(CP.hw>20)cpDrawHero()}
@@ -930,14 +918,14 @@ function setTicker(id,items){const el=$(id);const key=items.join('|');if(TKS[id]
   const one=items.join('');el.style.setProperty('--d',Math.max(24,items.length*5)+'s');el.innerHTML=one+one;}
 function stripUpdate(){
   const it=[];const pc=(a,p)=>`<span class="tc"><i class="${p.unreal>=0?'E':'X'}">${a}</i> <b>${esc(p.coin)}</b> ${p.side} ${sg(p.unreal)}</span>`;
-  S.trading.positions.forEach(p=>it.push(pc('Q',p)));S.claude.positions.forEach(p=>it.push(pc('C',p)));
+  S.trading.positions.forEach(p=>it.push(pc('Q',p)));
   (S.feed||[]).slice(0,10).forEach(r=>{const k=r.status.split(' ')[0];it.push(`<span class="tc"><b>${esc(r.coin)}</b> <i class="${k==='EXECUTED'?'E':k==='SKIPPED'?'S':k==='FILTERED'?'F':'X'}">${esc(k)}</i> ${esc((r.code||'').toString().slice(0,16))}</span>`)});
   setTicker('#strip-in',it.length?it:['<span class="tc">waiting for data…</span>']);
 }
 function renderLive(){
-  if(!S)return;const p=S.pipeline,j=p.job||{},qa=S.trading,ca=S.claude,age=p.engine_age_s;
+  if(!S)return;const p=S.pipeline,j=p.job||{},qa=S.trading,age=p.engine_age_s;
   const cd=j.next_run_at?(new Date(j.next_run_at)-Date.now())/1000:null;
-  const q=$('#ag-q'),c=$('#ag-c');let st,cls='',ds;
+  const q=$('#ag-q');let st,cls='',ds;
   const paused=j.name&&!j.enabled,stale=age==null||age>900;
   const scanning=!paused&&!stale&&cd!=null&&cd<=2&&cd>-40;
   if(paused){st='PAUSED';cls='bad'}else if(stale){st='ENGINE STALE';cls='bad'}
@@ -950,15 +938,7 @@ function renderLive(){
   $('#q-cd').textContent=paused?'||':scanning?'SCAN':cd==null?'–':(cd<=0?'0:00':Math.floor(cd/60)+':'+String(Math.floor(cd%60)).padStart(2,'0'));
   const code=r=>{const k=r.status.split(' ')[0];return k==='EXECUTED'?'E':k==='SKIPPED'?'S':k==='FILTERED'?'F':'X'};
   setTicker('#q-tk',(S.feed||[]).slice(0,14).map(r=>`<span class="tc"><b>${esc(r.coin)}</b> <i class="${code(r)}">${esc(r.status.split(' ')[0])}</i> ${esc((r.code||'').toString().slice(0,18))}</span>`));
-  // Claude
-  const np=ca.positions.length,notes=S.claude_notes||[],ln=notes[0];
-  c.classList.toggle('on',np>0);c.classList.toggle('idle',np===0);
-  const s2=$('#c-st');s2.textContent=np?'HOLDING '+np+' TRADE'+(np>1?'S':''):'FLAT · WAITING FOR A SETUP';
-  $('#c-n').textContent=np?np:'0';
-  const wr=ca.positions.length?ca.positions.map(x=>x.coin+' '+(x.unreal>=0?'+':'')+n(x.unreal,2)).join(' · '):'no open trades';
-  $('#c-ds').textContent=(ln?`last note ${dur(Date.now()/1000-ln.ts)} ago (${ln.kind}${ln.coin?' '+ln.coin:''})`:'no notes yet')+' · '+wr;
-  setTicker('#c-tk',notes.slice(0,8).map(r=>`<span class="tc"><i class="${r.kind==='TRADE'?'E':r.kind==='PASS'?'S':'N'}">${esc(r.kind)}</i> ${r.coin?'<b>'+esc(r.coin)+'</b> ':''}${esc((r.text||'').slice(0,90))}</span>`));
-  stripUpdate();cpData();$('#live-sub').textContent=`${qa.positions.length+ca.positions.length} open trades across both agents`;
+  stripUpdate();cpData();$('#live-sub').textContent=`${qa.positions.length} open trade${qa.positions.length===1?'':'s'} right now`;
 }
 
 
@@ -997,21 +977,9 @@ function renderTrades(t){
 function renderH2H(){
   const row=(name,col,t)=>{const a=t.analytics,r=(t.equity/t.start-1)*100;
     return `<tr><td class="l"><b style="color:${col}">${name}</b></td><td>${cur()}${n(t.equity)}</td><td class="${cl(r)}">${sg(r)}%</td><td class="${cl(t.realized)}">${sg(t.realized)}</td><td class="${cl(t.unrealized)}">${sg(t.unrealized)}</td><td>${a.n}</td><td>${a.win_rate==null?'–':n(a.win_rate,0)+'%'}</td><td>${a.expectancy_r==null?'–':sg(a.expectancy_r)+'R'}</td><td>${a.profit_factor==null?(a.pf_infinite?'∞':'–'):n(a.profit_factor)}</td><td class="${a.max_dd_pct<-5?'rd':''}">${n(a.max_dd_pct)}%</td><td>${t.positions.length}</td></tr>`};
-  $('#h2h').innerHTML='<tr><th class="l">Account</th><th>Equity</th><th>Return</th><th>Realized</th><th>Unreal.</th><th>Trades</th><th>Win %</th><th>Exp. R</th><th>PF</th><th>Max DD</th><th>Open</th></tr>'+row('Qwen (rules)','#5aa9ff',S.trading)+row('Claude (discretionary)','#ffb454',S.claude);
-  const W=700,H=150,pad=34,A=S.trading.analytics.curve,B=S.claude.analytics.curve;
-  const all=A.concat(B),x0=Math.min(...all.map(q=>q.t)),x1=Math.max(...all.map(q=>q.t))||x0+1;
-  const lo=Math.min(...all.map(q=>q.eq),100),hi=Math.max(...all.map(q=>q.eq),100),rg=(hi-lo)||1;
-  const X=t=>pad+(x1===x0?.5:(t-x0)/(x1-x0))*(W-pad-8),Y=v=>8+(1-(v-lo)/rg)*(H-24);
-  const path=c=>c.map((q,i)=>(i?'L':'M')+X(q.t).toFixed(1)+' '+Y(q.eq).toFixed(1)).join(' ');
-  $('#h2h-eq').innerHTML=`<line x1="${pad}" x2="${W-8}" y1="${Y(100)}" y2="${Y(100)}" stroke="#3a1220" stroke-dasharray="3 3"/><text x="2" y="${Y(100)+3}">100</text><text x="2" y="${Y(hi)+3}">${n(hi,1)}</text><text x="2" y="${Y(lo)+3}">${n(lo,1)}</text><path d="${path(A)}" fill="none" stroke="#5aa9ff" stroke-width="2"/><path d="${path(B)}" fill="none" stroke="#ffb454" stroke-width="2"/><text x="${pad}" y="${H-2}">${dt(x0)}</text><text x="${W-60}" y="${H-2}">${dt(x1)}</text>`;
-}
-function renderNotes(){
-  const L=S.claude_notes||[];
-  setH($('#cnotes'),L.length?L.map(r=>`<div class="nt"><div class="nh"><span class="badge b-${r.kind==='TRADE'?'EXECUTED':r.kind==='PASS'?'SKIPPED':'NOTE'}">${r.kind}</span>${r.coin?' <b>'+esc(r.coin)+'</b>':''}<span class="mu">${dt(r.ts)}</span></div><p>${esc(r.text)}</p></div>`).join(''):'<div class="note">No notes yet.</div>');
+  $('#h2h').innerHTML='<tr><th class="l">Account</th><th>Equity</th><th>Return</th><th>Realized</th><th>Unreal.</th><th>Trades</th><th>Win %</th><th>Exp. R</th><th>PF</th><th>Max DD</th><th>Open</th></tr>'+row('Qwen (rules)','#5aa9ff',S.trading);
 }
 function renderCfg(){
-  if(ACC==='claude'){const kv=(a,b)=>`<div><div class="kv"><span class="mu">${a}</span><b>${b}</b></div></div>`;
-    $('#cfg').innerHTML=kv('Style','discretionary, thesis required')+kv('Risk / trade','0.5% – 2% by conviction (2% cap until 20 trades)')+kv('Trend rule','with the 4H trend; counter-trend needs written evidence, max 1% risk')+kv('Max concurrent / same dir','5 / 4')+kv('Max leverage (trade / total)','5x / 6x')+kv('Stop range','0.4–10%')+kv('Min net R:R (blended)','1.3')+kv('TP1 / TP2','chosen per trade (50% off at TP1, stop to BE)')+kv('Time stop','48 h')+kv('Cooldown','3 losses -> 6 h')+kv('Loss limits 24h / week / month','12 / 22 / 35%')+kv('Fees · slippage /side','0.045% · 0.030%')+kv('Exits managed by','engine cron tick (5 min), no LLM');return}
   const c=S.config,pc=v=>v==null?'–':(v*100).toFixed(2)+'%';
   const kv=(a,b)=>`<div><div class="kv"><span class="mu">${a}</span><b>${b}</b></div></div>`;
   const rp=c.risk_pct_by_tier||{};
@@ -1058,14 +1026,14 @@ function chartSvg(ch,compact){
 let RAWJ='';
 const pr=v=>v==null?'–':(+v>=1000?n(+v,1):(+v).toPrecision(4));
 const eur=v=>(v>=0?'+':'\u2212')+cur()+n(Math.abs(v),2);
-const own=()=>ACC==='claude'?'Claude':'Qwen';
+const own=()=>'Qwen';
 function whenTxt(ts){const d=new Date(ts*1000),t0=new Date(),sod=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((sod(t0)-sod(d))/864e5);
   const hm=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
   return (diff===0?'today':diff===1?'yesterday':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' at '+hm}
 const FACT={'1h_trend':['Hourly trend agrees','The 1-hour chart is moving the same way as the trade.'],trigger:['Good entry timing','A short-term pullback or breakout gave the signal to enter.'],
   btc_aligned:['Bitcoin agrees','Bitcoin is trending the same way, which usually helps other coins.'],volume:['Healthy trading volume','Enough activity for the order to fill cleanly.'],
   funding:['Funding is not against us','Holding this side is not costing extra fees.'],net_rr:['Reward is worth the risk','The profit target is bigger than the possible loss, even after fees.'],
-  whales:['Big wallets on our side','Large profitable traders hold the same direction.'],oi:['Open interest rising','New money is entering this market.'],conviction:['Claude conviction','How sure Claude was, out of 10.']};
+  whales:['Big wallets on our side','Large profitable traders hold the same direction.'],oi:['Open interest rising','New money is entering this market.'],};
 const SETUP={pullback:'a pullback: the price dipped back toward its recent average inside a trend, then turned',breakout:'a breakout: the price pushed through a recent high or low'};
 function marketPlain(c){
   if(!c)return [];const o=[],up=p=>p==='up'?'up':p==='down'?'down':'sideways';
@@ -1082,7 +1050,7 @@ function storySummary(p){
   const long=p.side==='LONG',eq=(T&&T.equity)||1,sd=Math.abs(p.entry-(p.sl_orig||p.sl))/p.entry*100,x=p.explain||{};
   const pts=p.pts||{},ks=Object.keys(pts),ok=ks.filter(k=>pts[k]>0).length;
   const s1=`${own()} ${long?'bought '+p.coin+', betting the price rises':'sold '+p.coin+' short, betting the price falls'}, after ${SETUP[p.setup]||('a '+esc(p.setup||'rule-based')+' setup')}.`;
-  const s2=ACC==='claude'&&p.rationale?cleanReason(p.rationale).slice(0,240):(ks.length?`${ok} of ${ks.length} safety checks passed.`:'')+' '+marketPlain(x.ctx).slice(0,1).join(' ');
+  const s2=(ks.length?`${ok} of ${ks.length} safety checks passed.`:'')+' '+marketPlain(x.ctx).slice(0,1).join(' ');
   const s3=`It risked ${cur()}${n(p.risk_usd,2)} (${n(p.risk_usd/eq*100,1)}% of the account), with the stop ${n(sd,1)}% away from entry.`;
   return [s1,s2.trim(),s3].filter(Boolean)}
 function barHtml(p){
@@ -1106,7 +1074,7 @@ function targetsBlock(p){
   ].sort((a,b)=>b.v-a.v);
   return `<div class="tgts">${rows.map(r=>r.h).join('')}</div><div class="plnote">Amounts are before the exit fee. Price now ${pr(p.mark)}.</div>`}
 function rulesBlock(p){
-  const tsh=ACC==='claude'?48:((S.config&&S.config.time_stop_h)||12),left=tsh*3600-p.age_s,hit=!!p.tp1_hit;
+  const tsh=((S.config&&S.config.time_stop_h)||12),left=tsh*3600-p.age_s,hit=!!p.tp1_hit;
   const it=(d,t)=>`<div class="ck ${d?'on':''}"><i></i><span>${t}</span></div>`;
   return `<div class="rules"><h5>This trade closes when:</h5>${it(hit,'Target 1 is reached: sell half and move the stop to breakeven.')}${it(false,'Target 2 is reached: sell the rest.')}${it(false,hit?'The price falls back to breakeven: close the rest with no loss.':'The stop-loss is hit: close everything right away.')}${it(false,`The time limit passes (${tsh}h): close at market${left>0?', in '+dur(left):', due now'}.`)}</div>`}
 function takenBlock(p){
@@ -1152,7 +1120,7 @@ function planNums(p){
 }
 function planBlock(p){
   const N=planNums(p),eur=v=>(v>=0?'+':'-')+cur()+n(Math.abs(v),2),away=v=>{const a=N.away(v);return (a>=0?'+':'')+n(a,2)+'% from now'};
-  const tsh=ACC==='claude'?48:((S.config&&S.config.time_stop_h)||12),eq=T.equity||1;
+  const tsh=((S.config&&S.config.time_stop_h)||12),eq=T.equity||1;
   const rows=[
    {k:'tp',v:p.tp2,h:`<div class="pl tp"><span class="tg">TP2</span><span><span class="px">${px(p.tp2)}</span><small>${p.tp1_hit?'close the remaining half':'close the other half'}</small></span><span class="rt g">${eur(N.tp2Pnl)}<small>${sg(N.tp2R,1)}R · ${away(p.tp2)}</small></span></div>`},
    {k:'tp',v:p.tp1,h:`<div class="pl tp ${p.tp1_hit?'done':''}"><span class="tg">TP1${p.tp1_hit?' ✓':''}</span><span><span class="px">${px(p.tp1)}</span><small>${p.tp1_hit?'done: half sold, stop moved to entry':'sell half, then move stop to entry (trade becomes risk-free)'}</small></span><span class="rt g">${p.tp1_hit?'banked':eur(N.tp1Pnl)}<small>${sg(N.tp1R,1)}R · ${away(p.tp1)}</small></span></div>`},
@@ -1160,7 +1128,7 @@ function planBlock(p){
    {k:'en',v:p.entry,h:`<div class="pl en"><span class="tg">ENTRY</span><span><span class="px">${px(p.entry)}</span><small>risked ${cur()}${n(p.risk_usd,2)} (${n(p.risk_usd/eq*100,1)}% of equity) · ${n(p.leverage,1)}x</small></span><span class="rt mu">${cur()}${n(p.notional,0)}<small>position size</small></span></div>`},
    {k:'sl',v:p.sl,h:`<div class="pl sl"><span class="tg">STOP</span><span><span class="px">${px(p.sl)}</span><small>${p.tp1_hit?'breakeven stop: worst case about zero':'exit everything if hit'}</small></span><span class="rt ${p.tp1_hit?'mu':'rd'}">${eur(N.slPnl)}<small>${sg(N.slR,1)}R · ${away(p.sl)}</small></span></div>`}
   ].sort((a,b)=>b.v-a.v);
-  const how=ACC==='claude'?`Levels set by Claude for this trade: ${esc((p.rationale||'').slice(0,170))}`:'Levels set by the rules engine: stop from ATR / swing structure, TP1 at 1.5R (sells half), TP2 at 3R.';
+  const how='Levels set by the rules engine: stop from ATR / swing structure, TP1 at 1.5R (sells half), TP2 at 3R.';
   return `<div class="plan">${rows.map(r=>r.h).join('')}<div class="plnote"><span class="live-dot"></span>checked every 5 min by the engine, no LLM needed. Time stop: closes at market after ${tsh}h (held ${dur(p.age_s)}). € amounts are before fees.</div><div class="plnote">${how}</div></div>`;
 }
 async function chartTick(){
@@ -1180,14 +1148,14 @@ document.body.dataset.tab='over';
 document.querySelectorAll('#bnav button').forEach(b=>b.addEventListener('click',()=>setNav(b.dataset.nav)));
 function renderCards(){
   const t=T,pos=t.positions;
-  const nQ=S.trading.positions.length,nC=S.claude.positions.length,tot=nQ+nC;
+  const nQ=S.trading.positions.length,tot=nQ;
   $('#nv-pos').innerHTML='Open'+(tot?`<em class="bdg">${tot}</em>`:'');
-  document.querySelector('[data-acc=qwen]').textContent=`Qwen · ${nQ} open`;document.querySelector('[data-acc=claude]').textContent=`Claude · ${nC} open`;
+  
   const pitems=pos.map(p=>{
     return {key:keyOf(p),html:`<div class="card story" data-open="${p.entry_ts}">${storyTop(p)}<div class="row"><button class="xbtn" data-exp="${esc(keyOf(p))}">${isOpen(p)?'&#9662; Hide details':'&#9656; Why bought, exits &amp; chart'}</button></div>
     ${whyBlock(p)}</div>`}});
   const pc=$('#pos-cards');
-  if(pos.length)syncList(pc,pitems);else{pc._h=null;pc.innerHTML='<div class="card mu">No open positions.'+(ACC==='claude'?' Claude is flat: waiting for a setup worth taking.':' The engine scans every 5 min.')+'</div>'}
+  if(pos.length)syncList(pc,pitems);else{pc._h=null;pc.innerHTML='<div class="card mu">No open positions. The engine scans every 5 min.</div>'}
   const rows=feedOverride||S.feed;
   $('#feed-cards').innerHTML=rows.slice(0,40).map(r=>{const sk=r.status.split(' ')[0];
     return `<div class="card" data-dec="${r.ts}|${esc(r.coin)}"><div class="row"><span><b class="big">${esc(r.coin)}</b> <span class="badge b-${sk}">${r.status}</span></span><span class="mu">${tm(r.ts)}</span></div><div class="sub">${esc(r.code)}</div><div class="why">${esc(r.result)}</div></div>`}).join('')||'<div class="card mu">No decisions yet.</div>';
@@ -1195,14 +1163,7 @@ function renderCards(){
   const tr=t.recent_closed.filter(r=>(!fo||r.outcome===fo)&&(!q||(r.token+' '+r.closed_by).toLowerCase().includes(q))).slice(0,60);
   $('#trades-cards').innerHTML=tr.length?tr.map(r=>`<div class="card" data-trade="${r.timestamp}"><div class="row"><span class="big"><b>${esc(r.token)}</b> <span class="${r.direction==='LONG'?'long':'short'}">${r.direction}</span></span><span class="big ${cl(r.pnl_usd)}">${cur()}${sg(r.pnl_usd)}</span></div>
     <div class="row sub"><span>${px(r.entry_price)} &rarr; ${px(r.exit_price)}</span><span class="${cl(r.r_multiple)}">${sg(r.r_multiple)}R</span></div><div class="row sub"><span>${esc(r.closed_by)} &middot; ${esc(r.setup_type)}</span><span>${dur(r.hold_mins*60)} &middot; ${dt(r.timestamp)}</span></div></div>`).join(''):'<div class="card mu">No completed paper trades yet.</div>';
-  const A=S.trading,B=S.claude,m=(t,k)=>t.analytics[k];
-  const line=(l,a,b)=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
-  const eq=x=>cur()+n(x.equity),rt=x=>`<span class="${cl(x.equity-x.start)}">${sg((x.equity/x.start-1)*100)}%</span>`;
-  const wr=x=>m(x,'win_rate')==null?'–':n(m(x,'win_rate'),0)+'%',er=x=>m(x,'expectancy_r')==null?'–':sg(m(x,'expectancy_r'))+'R';
-  $('#h2h-m').innerHTML=`<table class="cmp"><tr><th class="l"></th><th style="color:#5aa9ff">Qwen</th><th style="color:#ffb454">Claude</th></tr>`+
-    line('Equity',eq(A),eq(B))+line('Return',rt(A),rt(B))+line('Unrealized',`<span class="${cl(A.unrealized)}">${sg(A.unrealized)}</span>`,`<span class="${cl(B.unrealized)}">${sg(B.unrealized)}</span>`)+
-    line('Realized',`<span class="${cl(A.realized)}">${sg(A.realized)}</span>`,`<span class="${cl(B.realized)}">${sg(B.realized)}</span>`)+
-    line('Closed trades',m(A,'n'),m(B,'n'))+line('Win rate',wr(A),wr(B))+line('Avg R / trade',er(A),er(B))+line('Open now',A.positions.length,B.positions.length)+line('Max drawdown',n(m(A,'max_dd_pct'))+'%',n(m(B,'max_dd_pct'))+'%')+'</table>';
+  $('#h2h-m').innerHTML='';
 }
 
 // ---- inspector + actions
@@ -1216,7 +1177,7 @@ document.addEventListener('click',async e=>{
   const rj=e.target.closest('[data-rawtoggle]');if(rj){const b=$('#m-raw');b.style.display=b.style.display==='none'?'':'none';rj.textContent=b.style.display==='none'?'Show raw JSON (debug)':'Hide raw JSON';return}
   const sg_=e.target.closest('[data-seg]');if(sg_){e.stopPropagation();const [k,t]=sg_.dataset.seg.split('|');EXPT[k]=t;delete WM[k];if(S)render();return}
   const ex=e.target.closest('[data-exp]');if(ex){e.stopPropagation();const k=ex.dataset.exp;EXP[k]=!isOpenK(k);if(S)render();chartTick();return}
-  const ac=e.target.closest('[data-acc]');if(ac){ACC=ac.dataset.acc;if(S)render();return}
+  
   const dec=e.target.closest('[data-dec]'),tr=e.target.closest('[data-trade]'),act=e.target.closest('[data-act]'),bd=e.target.closest('[data-bd]'),so=e.target.closest('[data-sort]');
   if(dec){const [ts,coin]=dec.dataset.dec.split('|');const r=await fetch(`/api/decision?ts=${ts}&coin=${encodeURIComponent(coin)}`);const j=await r.json();
     modal(`Decision · ${coin} · ${tm(+ts)}`,'NOTE: the scan engine is deterministic (no LLM prompt). Below are the exact inputs it evaluated and the output it produced.\n\n'+JSON.stringify(j,null,2))}

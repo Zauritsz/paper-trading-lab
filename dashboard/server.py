@@ -266,9 +266,9 @@ def sampler():
                     _ticks.append(lt)
                     del _ticks[:-400]
                 _hist_append({"tick": lt})
-            if n % 2 == 0:  # equity of both accounts once a minute (same cached state the page already uses)
+            if n % 2 == 0:  # equity once a minute (same cached state the page already uses)
                 st = build_state()
-                er = {"e": now, "q": round(st["trading"]["equity"], 3), "c": round(st["claude"]["equity"], 3)}
+                er = {"e": now, "q": round(st["trading"]["equity"], 3)}
                 with _hlock:
                     _eq.append(er)
                     del _eq[:-1440]
@@ -299,9 +299,9 @@ def history(hours):
         tk = [t for t in _ticks if t >= time.time() - 6 * 3600]
         eqs = list(_eq)
     stp = max(1, len(eqs) // 240)
-    eqo = [[x["e"], x["q"], x["c"]] for x in eqs[::stp]]
+    eqo = [[x["e"], x["q"]] for x in eqs[::stp]]
     if eqs and eqo[-1][0] != eqs[-1]["e"]:
-        eqo.append([eqs[-1]["e"], eqs[-1]["q"], eqs[-1]["c"]])
+        eqo.append([eqs[-1]["e"], eqs[-1]["q"]])
     step = max(1, len(s) // 160)
     pts = []
     for i in range(0, len(s), step):
@@ -398,7 +398,7 @@ def mids():
 
 
 ACCT = {"qwen": ("paper_portfolio.json", "trade_journal.jsonl", "cooldown_tracker.json"),
-        "claude": ("claude_portfolio.json", "claude_journal.jsonl", "claude_cooldown.json")}
+        }
 
 
 def closed_trades(acct="qwen"):
@@ -660,8 +660,7 @@ def config_state():
 def build_state():
     return cached("state", 1.5, lambda: {
         "ts": time.time(), "ui_v": int((HERE / "index.html").stat().st_mtime), "model": model_state(), "trading": trading_state(), "pipeline": pipeline_state(),
-        "config": config_state(), "feed": decisions(50),
-        "claude": trading_state("claude"), "claude_notes": jsonl(LAB / "claude_notes.jsonl", tail=60)[::-1]})
+        "config": config_state(), "feed": decisions(50)})
 
 
 # ----------------------------------------------------------------------------- logs

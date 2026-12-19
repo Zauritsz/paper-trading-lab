@@ -4,12 +4,12 @@
 >
 > **Paper trading only.** Nothing here places real orders, holds keys or touches real money. It is **not financial advice** and the strategies are **not proven profitable**. Do not use it to trade real funds.
 
-A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "€100 → €1,000" paper challenge, and grew into:
+A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "â‚¬100 â†’ â‚¬1,000" paper challenge, and grew into:
 
 | Piece | File | What it does |
 |---|---|---|
 | Rules engine | `paper_engine.py` | Deterministic scan / entry / exit loop for one paper account. Run it every 5 minutes. No LLM needed. |
-| Discretionary desk | `claude_trader.py` | CLI for a *second* paper account where a human (or an AI assistant) enters trades with a written thesis. Exits are still managed by the engine tick. |
+| Discretionary desk | `claude_trader.py` | CLI for a *second* paper account where a human (or an AI assistant) enters trades with a written thesis. Exits are still managed by the engine tick. The dashboard no longer shows this account: it is built for the Qwen engine only. |
 | Scanner | `fast_scanner.py` | Optional: pulls public Hyperliquid leaderboard / fills to flag "elite wallet" confluence (a small score bonus). |
 | Backtest | `backtest.py` | Replays the engine's exact rules on historical candles and compares variants. |
 | Dashboard | `dashboard/` | Local, dark-mode web control panel: both accounts side by side, open positions with a live chart and a plain-language "why taken / why held", decision feed, equity curve, logs. Phone-friendly. |
