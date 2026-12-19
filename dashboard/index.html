@@ -5,7 +5,7 @@
 <title>Qwen4 Control Panel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-/* Hallmark stamp: v19 blackout tri-tone (custom direction from the user brief: pure black void, near-black floating panels, white strokes, green for long/pass/profit, red for short/reject/alert/loss)
+/* Hallmark stamp: v20 constellation glass on the v19 blackout tri-tone (custom direction from the user brief: pure black void, near-black floating panels, white strokes, green for long/pass/profit, red for short/reject/alert/loss)
    critique: three colours only; greys are white at lower strength; no amber or blue anywhere; glow only on live alerts; one memorable thing: the radar lens on the scan map */
 :root{
   --void:#000000;--panel:#050607;--drawer:#0a0b0d;--raise:#111316;
@@ -274,6 +274,64 @@ tr.flash{animation:none}tr.flash td{animation:flashbg 1s var(--ease) 2}
   button,select,input[type=text],input[type=search]{min-height:40px}
   #drawer{width:100%}.sgrid{grid-template-columns:1fr 1fr}
 }
+/* ---------- v20: constellation glass ---------- */
+:root{--glass:rgba(8,9,11,.76);--glass2:rgba(10,11,13,.86)}
+body{background-image:radial-gradient(1100px 650px at 72% -12%,rgba(255,255,255,.07),transparent 62%),radial-gradient(900px 600px at -8% 108%,rgba(255,255,255,.05),transparent 60%),radial-gradient(circle,rgba(255,255,255,.34) .7px,transparent 1.2px),radial-gradient(circle,rgba(255,255,255,.18) .6px,transparent 1px),radial-gradient(circle,rgba(255,255,255,.28) .7px,transparent 1.2px);
+  background-size:100% 100%,100% 100%,113px 97px,61px 71px,211px 173px;background-position:0 0,0 0,0 0,29px 41px,71px 13px;background-repeat:no-repeat,no-repeat,repeat,repeat,repeat}
+#top{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+#nav{border-right-color:var(--line)}
+#nav button.on{border-radius:12px;box-shadow:none;background:rgba(255,255,255,.08)}
+.card{background:var(--glass);border-color:var(--line);border-radius:18px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px -30px #000}
+.br::before,.br::after{display:none}
+.code{border-radius:999px;padding:0 8px;background:transparent;border-color:var(--line2);color:var(--tx2)}
+th{color:var(--tx3);font:500 12px var(--ui);background:transparent}
+.reasons b{color:var(--tx);border-radius:999px}
+.ver{border-radius:999px;padding:0 8px}
+.mseg{border-radius:999px;border-color:var(--line2)}.mseg button.on{background:var(--tx);color:var(--void)}
+button,select,input[type=text],input[type=search]{border-radius:10px}
+button.sm,.band button,.badge,.chip{border-radius:999px}
+.pc{border-radius:18px;background:var(--glass)}.pch .pnl{border-radius:999px;padding:0 9px}
+.sumbar button{border-radius:18px;background:var(--glass)}
+.kpis{border-radius:18px}.k{background:var(--glass2)}
+#starbar{border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:6px 8px 6px 16px}
+.sgrid b{border-radius:999px}
+#drawer{background:var(--glass2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#modal .mb{border-radius:18px}
+
+/* home: the map is the stage, panels float over it */
+.hero{position:relative;display:block}
+.mapcard{display:block;height:clamp(560px,calc(100dvh - var(--top) - 104px),920px);min-height:0;border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 95% at 22% 50%,#08090b 0%,#000 72%);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 30px 80px -40px #000}
+#map{position:absolute;inset:0;width:100%;height:100%}
+.maphead{position:absolute;top:14px;left:14px;z-index:2;max-width:calc(100% - 28px);padding:6px 8px 6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.band{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;border:1px solid var(--line);border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--tx2)}
+.band button{border-color:var(--line2);color:var(--tx)}
+.hero .side{margin-top:16px}
+@media(min-width:1101px){
+  .hero .side{position:absolute;top:14px;right:14px;bottom:14px;width:330px;margin:0;overflow:auto;z-index:2;scrollbar-width:none}
+  .hero .side::-webkit-scrollbar{display:none}
+  .hero .band{right:358px}}
+
+/* phone */
+@media(max-width:760px){
+  .mapcard{height:min(76dvh,660px);min-height:470px;margin:0 -12px;border-radius:0;border-left:0;border-right:0}
+  .maphead{top:10px;left:10px;right:10px;max-width:none;justify-content:space-between;padding:4px 6px 4px 12px;white-space:nowrap}.maphead .code{display:none}.maphead>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .band{left:8px;right:8px;bottom:8px;border-radius:16px}
+  #starbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:16px}#starbar.empty{display:none}
+  #starbar .chips{flex-wrap:nowrap}#starbar .chip,#starbar button{flex:none}
+  .scroll{overflow:visible}
+  .rt th{display:none}
+  .rt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 16px;padding:11px 2px;border-bottom:1px solid var(--line)}
+  .rt td{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0;padding:2px 0;border:0;white-space:normal;text-align:right;font-size:13px}
+  .rt td::before{content:attr(data-l);flex:none;color:var(--tx3);font:12px var(--ui);text-align:left}
+  .rt td:first-child{grid-column:1/-1}#feedt td:first-child{grid-column:auto}.rt td.hide-s{display:none}
+  .rt td.trunc{grid-column:1/-1;display:block;max-width:none;text-align:left;color:var(--tx2)}.rt td.trunc::before{display:block}
+  .rt td[colspan]{grid-column:1/-1;display:block}.rt td[colspan]::before{display:none}
+  .rt tr.click:hover td{background:none}.rt tr.click:active{background:var(--raise)}
+  .star{min-height:32px;padding:0 8px 0 0;font-size:17px}
+  #drawer{top:7dvh;width:100%;border-left:0;border-top:1px solid var(--line2);border-radius:22px 22px 0 0;transform:translateY(103%)}#drawer.on{transform:none}
+  #modal{padding:0;align-items:flex-end}#modal .mb{border-radius:22px 22px 0 0;max-height:92dvh}
+  .card{border-radius:16px;padding:14px 14px}.pc{border-radius:16px}
+}
 html[data-still] *,html[data-still] *::before,html[data-still] *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=force]) *,html:not([data-motion=force]) *::before,html:not([data-motion=force]) *::after{animation:none!important;transition:none!important}}
 </style>
@@ -289,7 +347,7 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
 </nav>
 
 <header id="top">
-  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v19</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
+  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v20</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
   <div class="tc"><span class="lbl">Next scan</span><b id="nextscan">–:––</b><span class="pill chip" id="enginechip"><i class="dot"></i><span>engine</span></span></div>
   <div class="tr"><b id="clock" class="hide-s"></b><div id="eqbar"></div><div class="mseg" id="motion" role="radiogroup" aria-label="Motion"><button type="button" role="radio" data-motion="auto" title="Follow the system reduce-motion setting">Auto</button><button type="button" role="radio" data-motion="force" title="Always animate">Force</button><button type="button" role="radio" data-motion="off" title="Freeze all motion">Off</button></div></div>
 </header>
@@ -327,7 +385,7 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
 <section class="view" data-v="pos">
   <div class="vhead"><h2>Open positions</h2><span class="dim" id="posn"></span><span class="r"><span class="dim" style="font-size:12.5px">Click a card or row for the full story</span></span></div>
   <div class="pcards" id="pcards"></div>
-  <div class="card"><h3><i class="code">POSN</i>All open positions <span class="r">click a column to sort</span></h3><div class="scroll"><table id="ptable"></table></div></div>
+  <div class="card"><h3><i class="code">POSN</i>All open positions <span class="r">click a column to sort</span></h3><div class="scroll"><table id="ptable" class="rt"></table></div></div>
 </section>
 
 <!-- ============ SCANS ============ -->
@@ -335,7 +393,7 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
   <div class="vhead"><h2>Scanner decisions</h2><span class="dim" id="feedn"></span></div>
   <div class="sumbar" id="sumbar"></div>
   <div class="tools"><input type="search" id="f-q" placeholder="Filter by coin or code" aria-label="Filter by coin or code"><button class="ghost sm" id="f-clear" type="button">Clear filters</button></div>
-  <div class="card"><div class="scroll"><table id="feedt"></table></div><div class="sparse" id="feed-note" hidden></div></div>
+  <div class="card"><div class="scroll"><table id="feedt" class="rt"></table></div><div class="sparse" id="feed-note" hidden></div></div>
 </section>
 
 <!-- ============ TRADES ============ -->
@@ -343,11 +401,11 @@ html[data-still] *,html[data-still] *::before,html[data-still] *::after{animatio
   <div class="vhead"><h2>Trades</h2></div>
   <div class="row2" style="margin-top:0">
     <div class="card"><h3><i class="code">CURV</i>Equity of closed trades <span class="r">closed trades plus live equity</span></h3><div id="ceq" class="chart"></div></div>
-    <div class="card"><h3><i class="code">EDGE</i>Where is the edge? <span class="r seg2" id="bd-tabs"></span></h3><div class="scroll"><table id="bd"></table></div></div>
+    <div class="card"><h3><i class="code">EDGE</i>Where is the edge? <span class="r seg2" id="bd-tabs"></span></h3><div class="scroll"><table id="bd" class="rt"></table></div></div>
   </div>
   <div class="card" style="margin-top:16px"><h3><i class="code">HIST</i>Closed trades
     <span class="r"><select id="t-out" aria-label="Outcome"><option value="">All outcomes</option><option>WIN</option><option>LOSS</option></select> <input type="search" id="t-q" placeholder="Token or exit" aria-label="Token or exit"></span></h3>
-    <div class="scroll"><table id="trades"></table></div></div>
+    <div class="scroll"><table id="trades" class="rt"></table></div></div>
 </section>
 
 <!-- ============ SYSTEM ============ -->
@@ -812,6 +870,11 @@ async function runAction(a){
   catch(e){closeModal();$('#act-out').innerHTML='<span class="loss">Action failed: '+esc(e.message)+'</span>'}
   y.disabled=false;arm(false)}
 
+/* ============ phone table cards: each cell carries its column name ============ */
+function labelTable(t){const hs=[...t.querySelectorAll('th')].map(h=>h.textContent.replace(/[\u25b2\u25bc]/g,'').trim());if(!hs.length)return;
+  t.querySelectorAll('tr').forEach(tr=>{let i=0;for(const td of tr.children){if(td.tagName==='TD'&&hs[i]!=null&&td.dataset.l!==hs[i])td.dataset.l=hs[i];i+=td.colSpan||1}})}
+['#ptable','#feedt','#trades','#bd'].forEach(sel=>{const t=$(sel);if(!t)return;labelTable(t);new MutationObserver(()=>labelTable(t)).observe(t,{childList:true,subtree:true})});
+
 /* ============ starred coins (kept in this browser) ============ */
 let STAR=new Set(),STARONLY=false;
 try{STAR=new Set(JSON.parse(localStorage.getItem('stars')||'[]').map(c=>String(c).toUpperCase()))}catch(e){}
@@ -823,7 +886,7 @@ function toggleStar(c){c=String(c).toUpperCase();if(STAR.has(c))STAR.delete(c);e
   if(!STAR.size)STARONLY=false;try{localStorage.setItem('stars',JSON.stringify([...STAR]));localStorage.setItem('staronly',STARONLY?'1':'0')}catch(e){}
   if(S)render();if(MAP.rm&&V==='over')mapDraw()}
 function renderStarbar(){
-  const el=$('#starbar');if(!el)return;const ps=S?S.trading.positions:[],f=S?S.feed||[]:[];
+  const el=$('#starbar');if(!el)return;el.classList.toggle('empty',!STAR.size);const ps=S?S.trading.positions:[],f=S?S.feed||[]:[];
   const chips=[...STAR].sort().map(c=>{const p=ps.find(x=>String(x.coin).toUpperCase()===c),r=f.find(x=>String(x.coin).toUpperCase()===c),k=r?r.status.split(' ')[0]:'';
     const info=p?`<em class="${p.side==='LONG'?'gain':'loss'}">${p.side==='LONG'?'\u25b2':'\u25bc'}</em><em class="${cls(p.unreal)}">${fmtEur(p.unreal,{sign:true})}</em>`:r?`<em class="${k==='EXECUTED'?'gain':k==='FILTERED'?'loss':'dim'}">${esc(String(r.code||k).toLowerCase().replace(/_/g,' '))}</em>`:'<em class="dim">not scanned lately</em>';
     return `<button type="button" class="chip" data-jump="${esc(c)}" title="${p?'Open the position':'Show its scans'}">${esc(c)} ${info}</button>`}).join('');
@@ -934,12 +997,16 @@ const LAYERS=[{sp:3,sz:.8,a:.32,n:190,par:.008},{sp:9,sz:1.2,a:.5,n:90,par:.02},
 const MCOLS=()=>[COL.c1,COL.c2,COL.c3,COL.c5,COL.c6,COL.c7,COL.c4,COL.c8];
 function abbr(s){const p=String(s).toUpperCase().replace(/[^A-Z0-9_]/g,'').split('_').filter(Boolean);if(!p.length)return 'MISC';if(p.length>1)return (p[0].slice(0,2)+p[1].slice(0,2)).slice(0,4);const w=p[0];return (w[0]+w.slice(1).replace(/[AEIOU]/g,'')+w.slice(1)).slice(0,4)}
 const packetCap=()=>Math.round((SMALL()?34:150)*PERF.q);
+function mapPads(){const card=$('#mapcard'),side=document.querySelector('.hero .side'),band=document.querySelector('.hero .band'),head=document.querySelector('.maphead'),cr=card.getBoundingClientRect();
+  const ov=side&&getComputedStyle(side).position==='absolute';
+  return {r:ov?Math.max(0,cr.right-side.getBoundingClientRect().left+10):0,b:band?Math.max(0,cr.bottom-band.getBoundingClientRect().top+8):0,t:head?Math.max(0,head.getBoundingClientRect().bottom-cr.top+6):0}}
 function mapSize(){
   const cv=$('#map'),r=cv.getBoundingClientRect();if(r.width<20||r.height<20)return false;
-  if(Math.abs(r.width-MAP.w)<1&&Math.abs(r.height-MAP.h)<1)return false;
+  const pd=mapPads(),pch=Math.abs(pd.r-(MAP.padR||0))>2||Math.abs(pd.b-(MAP.padB||0))>2||Math.abs(pd.t-(MAP.padT||0))>2;MAP.padR=pd.r;MAP.padB=pd.b;MAP.padT=pd.t;
+  if(!pch&&Math.abs(r.width-MAP.w)<1&&Math.abs(r.height-MAP.h)<1)return false;
   const d=Math.min(1.5,devicePixelRatio||1);MAP.d=d;MAP.w=r.width;MAP.h=r.height;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
   const area=Math.min(1.3,r.width*r.height/(800*480)),k=(SMALL()?.5:1)*PERF.q*Math.max(.45,area);
-  MAP.stars=[];LAYERS.forEach((L,li)=>{for(let i=0;i<Math.round(L.n*k);i++)MAP.stars.push({x:Math.random()*r.width,y:Math.random()*r.height,l:li,ph:Math.random()*6.3,tw:.6+Math.random()*1.8})});
+  MAP.stars=[];LAYERS.forEach((L,li)=>{for(let i=0;i<Math.round(L.n*k);i++)MAP.stars.push({x:Math.random()*r.width,y:Math.random()*r.height,l:li,ph:Math.random()*6.3,tw:.6+Math.random()*1.8,sp:li===2&&Math.random()<.4})});
   const cols=MCOLS(),nf=SMALL()?10:24;MAP.fan=Array.from({length:nf},(_,i)=>({y:-r.height*.15+r.height*1.3*i/(nf-1),c:cols[i%cols.length]}));
   MAP.sig='';return true}
 function mapBuild(){
@@ -952,11 +1019,11 @@ function mapBuild(){
   return {gs,order}}
 function itemVol(it){if(it.pos)return Math.min(1,Math.max((it.pos.score||0)/9,Math.abs(it.pos.roi_pct||0)/10));const c=it.r&&it.r.metrics?Math.abs(+it.r.metrics.chg_24h||0):0;return Math.min(1,c/.15)}
 function mapLayout(){
-  const {gs,order}=mapBuild(),W=MAP.w,H=MAP.h,mob=W<560,cols=MCOLS(),n=gs.length,old={};
+  const {gs,order}=mapBuild(),W=MAP.w-(MAP.padR||0),H=MAP.h-(MAP.padB||0)-(MAP.padT||0),T0=MAP.padT||0,mob=W<560,cols=MCOLS(),n=gs.length,old={};
   MAP.nodes.forEach(it=>{old[it.g.key+'|'+it.coin]=it.flash||0});
-  MAP.sun={x:W*(mob?.1:.13),y:H*.5};let ci=0;
+  MAP.sun={x:W*(mob?.1:.13),y:T0+H*.5};let ci=0;
   gs.forEach((g,i)=>{g.c=g.kind==='open'?COL.tx:g.kind==='trade'?COL.gain:g.kind==='filter'?COL.loss:cols[ci++%cols.length];g.i=i;
-    g.x=W*((mob?.64:.57)+(mob?.1:.17)*Math.sin(i*2.1+.6));g.y=H*(n===1?.5:.13+.74*i/(n-1));
+    g.x=W*((mob?.64:.6)+(mob?.1:.2)*Math.sin(i*2.1+.6));g.y=T0+H*(n===1?.5:.12+.76*i/(n-1));
     g.R=Math.min(mob?22:44,8+Math.sqrt(g.items.length)*(mob?6:10));
     g.ab=g.kind==='open'?'OPEN':g.kind==='trade'?'EXEC':g.key==='OTHER'?'MISC':abbr(g.key);
     g.items.forEach(it=>{const a=hash(it.coin+g.key)*6.283,d=Math.sqrt(hash(g.key+it.coin+'r'))*g.R;it.g=g;it.ox=Math.cos(a)*d;it.oy=Math.sin(a)*d*.7;it.x=g.x+it.ox;it.y=g.y+it.oy;
@@ -1008,19 +1075,19 @@ function mapStep(dt){
 const TWC=new Map();
 function tWidth(c,s){let w=TWC.get(s);if(w==null){w=c.measureText(s).width;if(TWC.size>500)TWC.clear();TWC.set(s,w)}return w}
 function mapLabels(c,mob){ // force-directed collision solver: labels repel each other, nodes and the core
-  const L=[],P=5,H=17,W=MAP.w,HH=MAP.h,s=MAP.sun,sr=mob?30:46;
+  const L=[],P=5,H=18,W=MAP.w-(MAP.padR||0),HH=MAP.h-(MAP.padB||0),T0=MAP.padT||0,s=MAP.sun,sr=mob?30:46;
   for(const g of MAP.groups){let lab=g.label.toUpperCase();if(mob&&lab.length>12)lab=lab.slice(0,11)+'\u2026';L.push({k:'g:'+g.key,ab:g.ab,txt:lab+' '+g.items.length,col:g.c,dx:g.x-g.R*.4,dy:g.y-g.R*.75-14,ax:g.x,ay:g.y-g.R*.55,own:g})}
   for(const it of MAP.nodes)if(it.pos){const u=it.pos.unreal;L.push({k:'o:'+it.coin,ab:it.coin,txt:fmtEur(u,{sign:true}),col:u>=0?COL.gain:COL.loss,dx:it.x+12,dy:it.y+16,ax:it.x,ay:it.y,own:it})}
   L.push({k:'sun',ab:'QWEN',txt:'SCANNER',col:COL.acc,dx:s.x-34,dy:s.y+sr+10,ax:s.x,ay:s.y,fixed:true});
   const warm=MAP.rm?1:.14;
-  for(const l of L){l.aw=tWidth(c,l.ab)+P*2;l.w=l.aw+tWidth(c,l.txt)+P*2;l.h=H;const p=MAP.lab[l.k];l.x=p?p.x+(l.dx-p.x)*warm:l.dx;l.y=p?p.y+(l.dy-p.y)*warm:l.dy}
+  for(const l of L){l.aw=tWidth(c,l.ab)+P*2+10;l.w=l.aw+tWidth(c,l.txt)+P*2;l.h=H;const p=MAP.lab[l.k];l.x=p?p.x+(l.dx-p.x)*warm:l.dx;l.y=p?p.y+(l.dy-p.y)*warm:l.dy}
   const its=MAP.rm?70:10,pad=4;
-  const clamp=l=>{l.x=Math.max(4,Math.min(W-l.w-4,l.x));l.y=Math.max(H/2+3,Math.min(HH-H/2-3,l.y))};
+  const clamp=l=>{l.x=Math.max(4,Math.min(W-l.w-4,l.x));l.y=Math.max(T0+H/2+3,Math.min(HH-H/2-3,l.y))};
   const pairs=()=>{
     for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];
       const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)+pad,oy=Math.min(a.y+H/2,b.y+H/2)-Math.max(a.y-H/2,b.y-H/2)+pad;
       if(ox>0&&oy>0){let fa=a.fixed?0:b.fixed?1:.5,fb=1-fa;
-        if(oy<ox*1.6){const d=a.y<b.y?-1:1,top=y=>y-H/2<=4,bot=y=>y+H/2>=HH-4;
+        if(oy<ox*1.6){const d=a.y<b.y?-1:1,top=y=>y-H/2<=T0+4,bot=y=>y+H/2>=HH-4;
           if((d<0&&top(a.y))||(d>0&&bot(a.y)))fa=0;if((d>0&&top(b.y))||(d<0&&bot(b.y)))fb=0;
           if(fa+fb>0){const s=fa+fb;fa/=s;fb/=s;a.y+=d*oy*fa;b.y-=d*oy*fb}else{const e=a.x<b.x?-1:1;if(!a.fixed)a.x+=e*ox*.5;if(!b.fixed)b.x-=e*ox*.5}}
         else{const d=a.x<b.x?-1:1;a.x+=d*ox*fa;b.x-=d*ox*fb}}}
@@ -1034,23 +1101,31 @@ function mapLabels(c,mob){ // force-directed collision solver: labels repel each
   for(let k=0;k<12;k++)pairs();
   for(const l of L)MAP.lab[l.k]={x:l.x,y:l.y};
   return L}
+function rrect(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function sphere(c,x,y,r,col){const g=c.createRadialGradient(x-r*.38,y-r*.42,r*.08,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.32,col);g.addColorStop(.82,mixc(col,'#000000',.6));g.addColorStop(1,rgba(col,.25));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
 function drawTag(c,l){
   const x=l.x,y=l.y,h=l.h,cx=Math.max(x,Math.min(x+l.w,l.ax)),cy=Math.max(y-h/2,Math.min(y+h/2,l.ay));
-  if(Math.hypot(cx-l.ax,cy-l.ay)>10){c.strokeStyle=rgba(l.col,.55);c.lineWidth=1;c.beginPath();c.moveTo(l.ax,l.ay);c.lineTo(cx,cy);c.stroke()}
-  c.fillStyle=rgba(COL.void,.84);c.fillRect(x,y-h/2,l.w,h);c.fillStyle=rgba(l.col,.2);c.fillRect(x,y-h/2,l.aw,h);
-  c.strokeStyle=l.col;c.lineWidth=1;c.strokeRect(x+.5,y-h/2+.5,l.w-1,h-1);c.beginPath();c.moveTo(x+l.aw+.5,y-h/2);c.lineTo(x+l.aw+.5,y+h/2);c.stroke();
-  c.textAlign='left';c.textBaseline='middle';c.fillStyle=l.col;c.fillText(l.ab,x+5,y+1);c.fillStyle=COL.tx;c.fillText(l.txt,x+l.aw+5,y+1)}
+  if(Math.hypot(cx-l.ax,cy-l.ay)>10){c.strokeStyle=rgba(l.col,.45);c.lineWidth=1;c.beginPath();c.moveTo(l.ax,l.ay);c.lineTo(cx,cy);c.stroke()}
+  rrect(c,x,y-h/2,l.w,h,h/2);c.fillStyle=rgba(COL.void,.74);c.fill();c.strokeStyle=rgba(l.col,.6);c.lineWidth=1;c.stroke();
+  c.fillStyle=l.col;c.beginPath();c.arc(x+9,y,2.6,0,6.283);c.fill();
+  c.textAlign='left';c.textBaseline='middle';c.fillStyle=rgba(COL.tx,.6);c.fillText(l.ab,x+16,y+1);c.fillStyle=COL.tx;c.fillText(l.txt,x+l.aw+6,y+1)}
 function mapDraw(){
   const cv=$('#map');if(!cv||MAP.w<20)return;const c=cv.getContext('2d'),W=MAP.w,H=MAP.h,t=MAP.t,s=MAP.sun,mob=W<560,still=MAP.rm;
   c.setTransform(MAP.d,0,0,MAP.d,0,0);c.clearRect(0,0,W,H);
+  // faint nebula haze around the core and the clusters
+  {const hz=c.createRadialGradient(s.x,s.y,0,s.x,s.y,Math.max(W,H)*.55);hz.addColorStop(0,rgba(COL.tx,.07));hz.addColorStop(1,rgba(COL.tx,0));c.fillStyle=hz;c.fillRect(0,0,W,H)}
   // multi-layer parallax starfield, drifting left, shifted by the pointer
   for(const st of MAP.stars){const L=LAYERS[st.l],x=(((st.x-t*L.sp-MAP.par*L.par*W*4)%W)+W)%W;
-    c.fillStyle=rgba(COL.tx,(L.a*(still?.85:.6+.4*Math.sin(t*st.tw+st.ph))).toFixed(3));c.fillRect(x,st.y,L.sz,L.sz)}
+    c.fillStyle=rgba(COL.tx,(L.a*(still?.85:.6+.4*Math.sin(t*st.tw+st.ph))).toFixed(3));c.fillRect(x,st.y,L.sz,L.sz);
+    if(st.sp){const k=(still?.5:.35+.25*Math.sin(t*st.tw+st.ph)),ln=4+st.tw*2.2;c.strokeStyle=rgba(COL.tx,k.toFixed(3));c.lineWidth=.6;c.beginPath();c.moveTo(x-ln,st.y+1);c.lineTo(x+ln+2,st.y+1);c.moveTo(x+1,st.y-ln);c.lineTo(x+1,st.y+ln+2);c.stroke()}}
   c.lineWidth=1;for(const f of MAP.fan){c.strokeStyle=rgba(f.c,.28);c.beginPath();c.moveTo(-10,f.y);c.quadraticCurveTo(s.x*.55,f.y,s.x,s.y);c.stroke()}
   // rays
   for(const it of MAP.nodes){const g=it.g,hot=it.flash>0||it===MAP.hov,op=g.kind==='open',q=curve(s,it);c.globalAlpha=starPass(it.coin)?1:.18;
     c.strokeStyle=rgba(it.c||g.c,hot?.8:op?.55:.18);c.lineWidth=hot||op?1.4:.8;c.beginPath();c.moveTo(s.x,s.y);c.quadraticCurveTo(q.cx,q.cy,it.x,it.y);c.stroke()}
-  c.globalAlpha=1;for(const g of MAP.groups){c.strokeStyle=rgba(g.c,.42);c.lineWidth=.7;c.beginPath();for(const [a,b] of g.links){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}c.stroke()}
+  c.globalAlpha=1;for(const g of MAP.groups){c.strokeStyle=rgba(g.c,.42);c.lineWidth=.7;c.beginPath();for(const [a,b] of g.links){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}c.stroke();
+    c.strokeStyle=rgba(g.c,.16);c.beginPath();for(const it of g.items){c.moveTo(g.x,g.y);c.lineTo(it.x,it.y)}c.stroke()}
+  for(const g of MAP.groups){const hr=mob?5:8;c.fillStyle=rgba(g.c,.12);c.beginPath();c.arc(g.x,g.y,hr*2.4,0,6.283);c.fill();sphere(c,g.x,g.y,hr,g.c);
+    c.strokeStyle=rgba(g.c,.5);c.lineWidth=1;c.setLineDash([2,4]);c.lineDashOffset=still?0:-t*8;c.beginPath();c.arc(g.x,g.y,hr+6,0,6.283);c.stroke();c.setLineDash([])}
   // travelling light packets with short trails
   for(const p of MAP.packets){const it=p.it,q=curve(s,it);for(let k=3;k>=0;k--){const u=p.u-k*.025;if(u<0)continue;const [x,y]=qpt(s,q,it,u);
       c.fillStyle=k?rgba(it.c||it.g.c,(.45-k*.1).toFixed(2)):COL.tx;c.fillRect(x-(k?1:1.2),y-(k?1:1.2),k?2:2.4,k?2:2.4)}}
@@ -1058,6 +1133,9 @@ function mapDraw(){
   const sr=mob?30:46,pulse=still?1:1+.09*Math.sin(t*2.4),gl=c.createRadialGradient(s.x,s.y,0,s.x,s.y,sr*1.25*pulse);
   gl.addColorStop(0,rgba(COL.yel,1));gl.addColorStop(.16,rgba(COL.yel,.9));gl.addColorStop(.42,rgba(COL.acc,.35));gl.addColorStop(1,rgba(COL.acc,0));
   c.fillStyle=gl;c.beginPath();c.arc(s.x,s.y,sr*1.3,0,6.283);c.fill();
+  for(const [a,len,al] of [[0,3.4,.5],[1.5708,3.4,.5],[.7854,1.7,.22],[2.3562,1.7,.22]]){const dx=Math.cos(a)*sr*len*pulse,dy=Math.sin(a)*sr*len*pulse,lg=c.createLinearGradient(s.x-dx,s.y-dy,s.x+dx,s.y+dy);
+    lg.addColorStop(0,rgba(COL.tx,0));lg.addColorStop(.5,rgba(COL.tx,al));lg.addColorStop(1,rgba(COL.tx,0));c.strokeStyle=lg;c.lineWidth=1.2;c.beginPath();c.moveTo(s.x-dx,s.y-dy);c.lineTo(s.x+dx,s.y+dy);c.stroke()}
+  sphere(c,s.x,s.y,sr*.42,COL.tx);
   const a0=still?0:t*1.7;for(let k=0;k<8;k++){c.fillStyle=rgba(COL.acc,(.16*(1-k/8)).toFixed(3));c.beginPath();c.moveTo(s.x,s.y);c.arc(s.x,s.y,sr*1.9,a0-k*.09-.09,a0-k*.09);c.closePath();c.fill()}
   c.strokeStyle=rgba(COL.acc,.75);c.lineWidth=1.4;const r1=still?0:t*.9;for(let k=0;k<4;k++){c.beginPath();c.arc(s.x,s.y,sr*.95,r1+k*1.571,r1+k*1.571+.85);c.stroke()}
   c.strokeStyle=rgba(COL.yel,.45);c.lineWidth=1;c.beginPath();c.arc(s.x,s.y,sr*1.45,0,6.283);c.stroke();
@@ -1068,9 +1146,9 @@ function mapDraw(){
   // shockwaves
   for(const r of MAP.rings){if(r.lag>0)continue;c.strokeStyle=rgba(r.c,Math.max(0,r.a).toFixed(2));c.lineWidth=r.big?2:1.2;c.beginPath();c.arc(r.x,r.y,r.r,0,6.283);c.stroke()}
   // nodes
-  for(const it of MAP.nodes){const g=it.g,big=g.kind==='open',rad=big?4:2.3,f=it.flash||0;c.globalAlpha=starPass(it.coin)?1:.2;
+  for(const it of MAP.nodes){const g=it.g,big=g.kind==='open',rad=big?(mob?5.5:7):(mob?2.8:3.4),f=it.flash||0;c.globalAlpha=starPass(it.coin)?1:.2;
     c.fillStyle=rgba(it.c||g.c,(.28+.45*f).toFixed(2));c.beginPath();c.arc(it.x,it.y,rad+3+f*6+(big&&!still?Math.sin(t*3+it.ph)*1.2:0),0,6.283);c.fill();
-    c.fillStyle=COL.tx;c.beginPath();c.arc(it.x,it.y,it===MAP.hov?rad+1.5:rad,0,6.283);c.fill();
+    sphere(c,it.x,it.y,it===MAP.hov?rad+1.5:rad,it.c||g.c);
     if(isStar(it.coin)){c.strokeStyle=COL.tx;c.lineWidth=1;c.beginPath();c.arc(it.x,it.y,rad+5.5,0,6.283);c.stroke();c.font='12px '+MONO;c.textAlign='center';c.textBaseline='middle';c.fillStyle=COL.tx;c.fillText('\u2605',it.x,it.y-rad-12)}}
   c.globalAlpha=1;c.font='700 '+(mob?10:11)+'px '+MONO;
   for(const l of mapLabels(c,mob))drawTag(c,l);

@@ -133,3 +133,9 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - Radar lens on the scan map (Lens button or the L key): drag it over the map to magnify a cluster, ring the coins under it, and read their 24h change, volume, funding and decision.
 - Starred coins, kept in this browser: star from any table, the inspector, or by right-clicking a coin on the map. The starred bar shows each one with its live P&L or last decision, jumps to it on click, and can filter the tables and the map to starred coins only.
 - Keys 1 to 5 switch views.
+
+## v20 constellation glass
+
+- Home is now a full-height star map. The account and agent panels float over its right side as glass panels, and the replay controls sit in a floating dock at the bottom.
+- Coins are glowing spheres, every decision group has a hub, the brightest stars have diffraction spikes, and map labels are rounded pills.
+- Phone: the map runs edge to edge, every table turns into stacked cards with the column names inline (no sideways scrolling), the inspector slides up from the bottom, and the starred bar hides until you star something.
