@@ -146,3 +146,11 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - **Losing streaks no longer pause paper trading.** The engine used to stop opening trades for 12 h after 2 losses in a row. For the paper account that cooldown is now off (`cooldown_enabled=False`). The streak is still counted and shown. The 24 h / week / month loss limits and the -40% drawdown stop still apply.
 - **Why trades lose.** Each closed trade now records its best and worst point in R and what BTC did while it was open. The Trades view has a *Why trades lose* card that counts the reasons across all losses and explains the latest one. Each losing row gets a *Why it lost* tag, and the trade inspector lists the reasons with the best point, worst point and BTC move. Reasons include near miss, never worked, faded, fast stop, market against it, coin-specific weakness, correlated losses, stretched entry, thin confirmation, and fees.
 - Fixed: two trades closing in the same engine tick opened the same record in the inspector. Rows are now keyed by time plus coin.
+
+
+## v22 liquid-glass menu + living sky
+
+- **Menu.** The side rail is gone. A 3-line button at the top left morphs into an X and opens a frosted liquid-glass panel with the five views. A glass pill springs to the active view. Escape, tapping outside or picking a view closes it, arrow keys move focus, and keys 1-5 still switch views. Same on phone and PC.
+- **Living sky.** A full-page canvas behind every view draws twinkling stars with glints, soft bloom, drifting light, a slow light sweep, shooting stars and a glow that follows the pointer. Motion Off or reduced-motion shows one still frame.
+- **Smoother UI.** Views fade in, and cards get a soft highlight that follows the pointer.
+- **Phone.** The header was tightened at narrow widths (the version badge and next-scan time are hidden under 480 px).

@@ -341,22 +341,72 @@ button.sm,.band button,.badge,.chip{border-radius:999px}
   #modal{padding:0;align-items:flex-end}#modal .mb{border-radius:22px 22px 0 0;max-height:92dvh}
   .card{border-radius:16px;padding:14px 14px}.pc{border-radius:16px}
 }
+/* ---------- v22: liquid-glass menu + living sky ---------- */
+body,body[data-v]{padding-left:0!important;padding-bottom:0!important}
+html{background:var(--void)}body{background-color:transparent!important;background-image:radial-gradient(1100px 650px at 72% -12%,rgba(255,255,255,.07),transparent 62%),radial-gradient(900px 600px at -8% 108%,rgba(255,255,255,.05),transparent 60%);background-size:100% 100%,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+#top{padding-left:68px}
+#menubtn{position:fixed;left:12px;top:6px;z-index:70;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 55%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 8px 24px -8px rgba(0,0,0,.8);cursor:pointer;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+#menubtn:hover{transform:scale(1.08)}#menubtn:active{transform:scale(.9)}
+#menubtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#menubtn .hl{position:relative;width:18px;height:14px;display:block}
+#menubtn .hl i{position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s,width .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 8px rgba(255,255,255,.5)}
+#menubtn .hl i:nth-child(1){top:0}#menubtn .hl i:nth-child(2){top:6px;width:12px}#menubtn .hl i:nth-child(3){top:12px}
+#menubtn:hover .hl i:nth-child(2){width:18px}
+body.menu-open #menubtn .hl i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open #menubtn .hl i:nth-child(2){opacity:0;transform:scaleX(.2)}
+body.menu-open #menubtn .hl i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#navscrim{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+body.menu-open #navscrim{opacity:1;visibility:visible;transition:opacity .35s}
+#nav,#nav:before{all:unset}
+#nav{display:block;position:fixed;left:12px;top:54px;z-index:60;width:min(272px,calc(100vw - 24px));pointer-events:none}
+#navpanel{--i:0;position:relative;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,.1) 100%);
+  -webkit-backdrop-filter:blur(30px) saturate(200%) brightness(1.15);backdrop-filter:blur(30px) saturate(200%) brightness(1.15);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -1.5px 1px rgba(255,255,255,.14),inset 0 0 26px rgba(255,255,255,.07),0 34px 80px -22px rgba(0,0,0,.9);
+  transform-origin:22px -18px;transform:scale(.12,.1);opacity:0;visibility:hidden;border-radius:40px;
+  transition:transform .6s cubic-bezier(.34,1.45,.5,1),opacity .28s,border-radius .6s,visibility 0s .6s}
+body.menu-open #navpanel{transform:none;opacity:1;visibility:visible;border-radius:28px;pointer-events:auto;transition:transform .6s cubic-bezier(.34,1.45,.5,1),opacity .25s,border-radius .6s}
+#navpanel:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 48%,transparent 62%);transform:translateX(-120%);animation:navsheen 5.5s ease-in-out 1s infinite}
+@keyframes navsheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+#navpanel .npill{position:absolute;left:8px;right:8px;top:8px;height:52px;border-radius:20px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 6px 18px -6px rgba(0,0,0,.5);transform:translateY(calc(var(--i)*56px));transition:transform .65s cubic-bezier(.34,1.56,.5,1)}
+#navpanel button{flex:none;position:relative;z-index:1;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;height:52px;padding:0 16px;border:0;border-radius:20px;background:transparent;box-shadow:none;color:rgba(255,255,255,.72);font:600 16px var(--ui);letter-spacing:0;opacity:0;transform:translateY(-10px) scale(.96);transition:opacity .4s,transform .55s cubic-bezier(.34,1.56,.64,1),color .2s}
+body.menu-open #navpanel button{opacity:1;transform:none}
+body.menu-open #navpanel button:nth-of-type(1){transition-delay:.08s,.08s,0s}body.menu-open #navpanel button:nth-of-type(2){transition-delay:.13s,.13s,0s}body.menu-open #navpanel button:nth-of-type(3){transition-delay:.18s,.18s,0s}body.menu-open #navpanel button:nth-of-type(4){transition-delay:.23s,.23s,0s}body.menu-open #navpanel button:nth-of-type(5){transition-delay:.28s,.28s,0s}
+#navpanel button svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#navpanel button:hover,#navpanel button.on{color:#fff;background:transparent;box-shadow:none}
+#navpanel button.on svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+#navpanel button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#navpanel .bdg{position:static;margin-left:auto;display:inline-block}
+#navpanel #nv-pos{display:contents}
+.view{animation:viewin .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes viewin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card,.pc{--mx:50%;--my:-40%}
+.card::after,.pc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.1),transparent 62%)}
+.card:hover::after,.pc:hover::after{opacity:1}
+@media(max-width:760px){#top{padding-left:62px}#menubtn{left:10px}#nav{left:10px}}
+@media(max-width:420px){#top .ver{display:none}}
+@media(max-width:480px){#top .tc{display:none}#top{padding-right:8px;gap:6px}#top .tl{gap:6px;flex:1 1 auto;overflow:hidden}#top .tr{gap:6px;flex:none}#vtitle{font-size:15px;overflow:hidden;text-overflow:ellipsis}#top .ver{font-size:9px;padding:0 5px;flex:none}#top #live{flex:none;padding:2px 6px}#eqbar b{font-size:14px}.mseg button{padding:4px 5px;font-size:10px;min-height:34px}.sm,.star{min-height:36px;min-width:36px}}
 html[data-still] *,html[data-still] *::before,html[data-still] *::after{animation:none!important;transition:none!important}
+html[data-still] #navpanel{transition:none!important}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=force]) *,html:not([data-motion=force]) *::before,html:not([data-motion=force]) *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="loading" data-v="over">
-<nav id="nav" aria-label="Views">
-  <div class="logo" aria-hidden="true">Q4</div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<button id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navpanel"><span class="hl"><i></i><i></i><i></i></span></button>
+<div id="navscrim" aria-hidden="true"></div>
+<nav id="nav" aria-label="Views"><div id="navpanel" role="menu"><i class="npill" aria-hidden="true"></i>
   <button data-nav="over" class="on" title="Home (key 1)" aria-keyshortcuts="1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Home</button>
   <button data-nav="pos" title="Open (key 2)" aria-keyshortcuts="2"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span id="nv-pos">Open</span></button>
   <button data-nav="feed" title="Scans (key 3)" aria-keyshortcuts="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12L18 6"/><circle cx="12" cy="12" r="1.5"/></svg>Scans</button>
   <button data-nav="trades" title="Trades (key 4)" aria-keyshortcuts="4"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Trades</button>
   <button data-nav="sys" title="System (key 5)" aria-keyshortcuts="5"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>System</button>
-</nav>
+</div></nav>
 
 <header id="top">
-  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v21</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
+  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v22</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
   <div class="tc"><span class="lbl">Next scan</span><b id="nextscan">–:––</b><span class="pill chip" id="enginechip"><i class="dot"></i><span>engine</span></span></div>
   <div class="tr"><b id="clock" class="hide-s"></b><div id="eqbar"></div><div class="mseg" id="motion" role="radiogroup" aria-label="Motion"><button type="button" role="radio" data-motion="auto" title="Follow the system reduce-motion setting">Auto</button><button type="button" role="radio" data-motion="force" title="Always animate">Force</button><button type="button" role="radio" data-motion="off" title="Freeze all motion">Off</button></div></div>
 </header>
@@ -519,9 +569,16 @@ function renderTop(){
 
 /* ============ navigation ============ */
 const TITLES={over:'Home',pos:'Open positions',feed:'Scans',trades:'Trades',sys:'System'};
-function setView(v,keep){V=v;document.body.dataset.v=v;$$('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));$('#vtitle').textContent=TITLES[v];
+function setView(v,keep){V=v;document.body.dataset.v=v;try{pillTo(v)}catch(e){}$$('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));$('#vtitle').textContent=TITLES[v];
   try{sessionStorage.setItem('nav',v)}catch(e){}if(!keep)window.scrollTo(0,0);if(S)render();if(v==='sys')logsTick(true)}
-$$('#nav [data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));
+$$('#nav [data-nav]').forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.nav);menu(false)}));
+function pillTo(v){const i=Object.keys(TITLES).indexOf(v);$('#navpanel').style.setProperty('--i',Math.max(0,i))}
+function menu(on){document.body.classList.toggle('menu-open',on);const b=$('#menubtn');b.setAttribute('aria-expanded',on?'true':'false');b.setAttribute('aria-label',on?'Close menu':'Open menu');
+  if(on){pillTo(V);const a=$('#nav .on')||$('#nav [data-nav]');setTimeout(()=>{if(document.body.classList.contains('menu-open'))a.focus({preventScroll:true})},350)}else if($('#nav').contains(document.activeElement))b.focus({preventScroll:true})}
+$('#menubtn').addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
+$('#navscrim').addEventListener('click',()=>menu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){menu(false);e.stopPropagation()}},true);
+$('#navpanel').addEventListener('keydown',e=>{const bs=$$('#navpanel [data-nav]'),i=bs.indexOf?0:bs.indexOf(document.activeElement);const k=e.key;if(k!=='ArrowDown'&&k!=='ArrowUp')return;e.preventDefault();const j=bs.indexOf(document.activeElement);bs[(j+(k==='ArrowDown'?1:bs.length-1))%bs.length].focus()});
 
 function setSub(s){SUB=s;$$('.subtabs [data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===s));$$('.sub').forEach(x=>x.classList.toggle('on',x.dataset.sub===s));if(s==='logs')logsTick(true);if(S)renderSys()}
 $$('.subtabs [data-sub]').forEach(b=>b.addEventListener('click',()=>setSub(b.dataset.sub)));
@@ -1275,6 +1332,40 @@ $$('#motion [data-motion]').forEach(b=>b.addEventListener('click',()=>setMotion(
 if(SYSRM.addEventListener)SYSRM.addEventListener('change',()=>setMotion(MOTION,false));
 setMotion(MOTION,false);
 lensToggle(LENS.on);
+
+/* ============ living sky: twinkling stars with glints, drifting light, shooting stars, pointer glow ============ */
+const SKY={c:$('#sky'),x:null,w:0,h:0,dpr:1,st:[],shoot:[],nextShoot:0,px:.5,py:.3,tx:.5,ty:.3,last:0,still:null,sy:0};
+function skyBuild(){const c=SKY.c;SKY.dpr=Math.min(SMALL()?1.5:2,devicePixelRatio||1);SKY.w=innerWidth;SKY.h=innerHeight;c.width=Math.round(SKY.w*SKY.dpr);c.height=Math.round(SKY.h*SKY.dpr);SKY.x=c.getContext('2d');SKY.x.setTransform(SKY.dpr,0,0,SKY.dpr,0,0);
+  const cnt=Math.min(SMALL()?120:260,Math.round(SKY.w*SKY.h/(SMALL()?4200:6500)));SKY.st=[];
+  for(let i=0;i<cnt;i++){const big=Math.random()<.13,z=Math.random();SKY.st.push({x:Math.random(),y:Math.random(),z,r:big?1.1+Math.random()*1.1:.35+Math.random()*.8,big,ph:Math.random()*6.28,sp:.6+Math.random()*1.8,gl:big&&Math.random()<.7})}}
+function skyFrame(now){requestAnimationFrame(skyFrame);if(document.hidden||!SKY.x)return;
+  const off=motionOff(),cap=SMALL()?33:16;if(!off&&now-SKY.last<cap)return;if(off&&SKY.still===true)return;SKY.still=off;SKY.last=now;
+  const x=SKY.x,W=SKY.w,H=SKY.h,t=off?0:now/1000;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  if(!off){SKY.px+=(SKY.tx-SKY.px)*.06;SKY.py+=(SKY.ty-SKY.py)*.06;SKY.sy+=((scrollY||0)-SKY.sy)*.1}
+  /* drifting light veils */
+  for(const [bx,by,br,sp,a] of [[.25,.2,.7,.05,.06],[.8,.75,.6,.037,.05],[.55,.5,.5,.07,.035]]){const cx=W*(bx+.08*Math.sin(t*sp*3+bx*9)),cy=H*(by+.07*Math.cos(t*sp*2.4+by*7)),R=Math.max(W,H)*br;const g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  /* slow diagonal light sweep + gentle breathing pulse */
+  if(!off){const ph=(t/22)%1,sw=(ph*1.6-.3)*(W+H),g=x.createLinearGradient(sw-H*.5,0,sw+H*.5,H),pu=.5+.5*Math.sin(t*.7);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(255,255,255,${.022+.012*pu})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  /* pointer light */
+  if(!off){const px=SKY.px*W,py=SKY.py*H,g=x.createRadialGradient(px,py,0,px,py,Math.min(W,H)*.45);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  /* stars */
+  for(const s of SKY.st){const par=.4+s.z*1.6;let sx=s.x*W-(SKY.px-.5)*14*par,sy=((s.y*H-SKY.sy*.05*par)%H+H)%H-(SKY.py-.3)*10*par;
+    const tw=off?.8:.5+.5*Math.sin(t*s.sp+s.ph),a=off?(s.big?.9:.55):.18+.82*tw*tw;let boost=0;
+    if(!off){const dx=sx-SKY.px*W,dy=sy-SKY.py*H,d2=dx*dx+dy*dy;if(d2<22500)boost=1-d2/22500}
+    const al=Math.min(1,a+boost*.6),r=s.r*(1+boost*.8);
+    x.fillStyle=`rgba(255,255,255,${al})`;x.beginPath();x.arc(sx,sy,r,0,6.283);x.fill();
+    if(s.big||boost>.2){const g=x.createRadialGradient(sx,sy,0,sx,sy,r*7+boost*10);g.addColorStop(0,`rgba(255,255,255,${.5*al})`);g.addColorStop(.4,`rgba(255,255,255,${.12*al})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(sx-r*8-12,sy-r*8-12,r*16+24,r*16+24)}
+    if(s.gl&&(off||tw>.35)){const L=(off?9:6+16*tw*tw)*(1+boost*.6);x.strokeStyle=`rgba(255,255,255,${.55*al})`;x.lineWidth=.8;x.beginPath();x.moveTo(sx-L,sy);x.lineTo(sx+L,sy);x.moveTo(sx,sy-L);x.lineTo(sx,sy+L);x.stroke()}}
+  /* shooting stars */
+  if(!off){if(now>SKY.nextShoot){SKY.nextShoot=now+4500+Math.random()*7000;const ang=.35+Math.random()*.4,sp=(.55+Math.random()*.5)*Math.max(W,H)/1000;SKY.shoot.push({x:Math.random()*W*.8,y:Math.random()*H*.45,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:0,max:900+Math.random()*500,len:90+Math.random()*90})}
+    SKY.shoot=SKY.shoot.filter(s=>s.life<s.max);for(const s of SKY.shoot){s.life+=cap;s.x+=s.vx*cap*1.4;s.y+=s.vy*cap*1.4;const f=s.life/s.max,al=Math.sin(Math.PI*f),m=Math.hypot(s.vx,s.vy),tx=s.x-s.vx/m*s.len,ty=s.y-s.vy/m*s.len;const g=x.createLinearGradient(s.x,s.y,tx,ty);g.addColorStop(0,`rgba(255,255,255,${.95*al})`);g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(tx,ty);x.stroke();
+      const hg=x.createRadialGradient(s.x,s.y,0,s.x,s.y,9);hg.addColorStop(0,`rgba(255,255,255,${.8*al})`);hg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=hg;x.fillRect(s.x-9,s.y-9,18,18)}}
+  x.globalCompositeOperation='source-over'}
+addEventListener('pointermove',e=>{SKY.tx=e.clientX/innerWidth;SKY.ty=e.clientY/innerHeight;const c=e.target.closest&&e.target.closest('.card,.pc');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+let skyRz;addEventListener('resize',()=>{clearTimeout(skyRz);skyRz=setTimeout(()=>{skyBuild();SKY.still=null},150)});
+if(SYSRM.addEventListener)SYSRM.addEventListener('change',()=>{SKY.still=null});
+$$('#motion [data-motion]').forEach(b=>b.addEventListener('click',()=>{SKY.still=null}));
+skyBuild();requestAnimationFrame(skyFrame);
 </script>
 </body>
 </html>
