@@ -202,10 +202,10 @@ body{background-color:var(--void);background-image:radial-gradient(circle,rgba(2
 th{color:var(--acc);font-family:var(--mono);font-size:11.5px}
 
 /* ---------- v18: kinetic layer ---------- */
-.mseg{display:inline-flex;border:1px solid rgba(255,255,255,.5);border-radius:3px;overflow:hidden}
-.mseg button{border:0;border-radius:0;padding:4px 10px;font:600 11.5px var(--mono);background:transparent;color:var(--tx3)}
-.mseg button:hover:not(.on){color:var(--tx);background:var(--raise)}
-.mseg button.on{background:var(--acc);color:var(--void)}
+
+
+
+
 #top::after{content:"";position:absolute;left:0;bottom:-1px;width:28%;height:2px;background:linear-gradient(90deg,transparent,var(--yel),var(--acc),transparent);transform:translateX(-110%);opacity:0;pointer-events:none}
 body.scanning #top::after{opacity:1;animation:shim 1.3s linear infinite}
 @keyframes shim{from{transform:translateX(-110%)}to{transform:translateX(370%)}}
@@ -235,7 +235,7 @@ tr.flash{animation:none}tr.flash td{animation:flashbg 1s var(--ease) 2}
   body{padding-left:0;padding-bottom:76px}
   #nav{top:auto;width:auto;right:0;bottom:0;flex-direction:row;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line)}
   #nav .logo{display:none}#nav button{flex:1;padding:8px 2px;font-size:11px}.bdg{right:calc(50% - 22px)}
-  #top{padding:0 12px;gap:8px}#vtitle{white-space:nowrap}#top .tl{gap:8px}#top .tr{gap:8px}#live{padding:2px 8px}#live span{display:none}#eqbar b{font-size:15px}#top .tc .lbl,#top .tc .chip{display:none}#top .tc{margin:0}#vtitle{font-size:16px}#eqbar em{display:none}.mseg button{padding:4px 7px;min-height:30px;font-size:11px}
+  #top{padding:0 12px;gap:8px}#vtitle{white-space:nowrap}#top .tl{gap:8px}#top .tr{gap:8px}#live{padding:2px 8px}#live span{display:none}#eqbar b{font-size:15px}#top .tc .lbl,#top .tc .chip{display:none}#top .tc{margin:0}#vtitle{font-size:16px}#eqbar em{display:none}
   main{padding:14px 12px 24px}
 
   .gg{grid-template-columns:1fr}.fr{grid-template-columns:96px 1fr 38px}
@@ -253,7 +253,7 @@ body{background-image:radial-gradient(1100px 650px at 72% -12%,rgba(255,255,255,
 th{color:var(--tx3);font:500 12px var(--ui);background:transparent}
 .reasons b{color:var(--tx);border-radius:999px}
 .ver{border-radius:999px;padding:0 8px}
-.mseg{border-radius:999px;border-color:var(--line2)}.mseg button.on{background:var(--tx);color:var(--void)}
+
 button,select,input[type=text],input[type=search]{border-radius:10px}
 button.sm,.badge,.chip{border-radius:999px}
 .sgrid b{border-radius:999px}
@@ -320,7 +320,7 @@ body.menu-open #navpanel button:nth-of-type(1){transition-delay:.08s,.08s,0s}bod
 @keyframes viewin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:760px){#top{padding-left:62px}#menubtn{left:10px}#nav{left:10px}}
 @media(max-width:420px){#top .ver{display:none}}
-@media(max-width:480px){#top .tc{display:none}#top{padding-right:8px;gap:6px}#top .tl{gap:6px;flex:1 1 auto;overflow:hidden}#top .tr{gap:6px;flex:none}#vtitle{font-size:15px;overflow:hidden;text-overflow:ellipsis}#top .ver{font-size:9px;padding:0 5px;flex:none}#top #live{flex:none;padding:2px 6px}#eqbar b{font-size:14px}.mseg button{padding:4px 5px;font-size:10px;min-height:34px}.sm,.star{min-height:36px;min-width:36px}}
+@media(max-width:480px){#top .tc{display:none}#top{padding-right:8px;gap:6px}#top .tl{gap:6px;flex:1 1 auto;overflow:hidden}#top .tr{gap:6px;flex:none}#vtitle{font-size:15px;overflow:hidden;text-overflow:ellipsis}#top .ver{font-size:9px;padding:0 5px;flex:none}#top #live{flex:none;padding:2px 6px}#eqbar b{font-size:14px}.sm,.star{min-height:36px;min-width:36px}}
 /* ---------- v23 mobile: safe areas, scroll lock, sheets, tap targets ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--top:calc(52px + env(safe-area-inset-top,0px))}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
@@ -359,9 +359,9 @@ body.ov-sheet #menubtn{opacity:.3;pointer-events:none}
   #modal .ft{padding:12px 16px calc(12px + var(--sab))}#modal .ft button{flex:1 1 0;min-height:44px}
   #m-body{min-height:0;overscroll-behavior:contain}
   /* tap targets: grow the hit area, not the look */
-  .mseg button{position:relative}
-  .mseg{overflow:visible}.mseg button::after{content:"";position:absolute;inset:-8px -1px}
-  .mseg button:first-child{border-radius:999px 0 0 999px}.mseg button:last-child{border-radius:0 999px 999px 0}
+  
+  
+  
   .star{min-height:40px;min-width:40px}
   .subtabs button,.seg2 button,.sumbar button,.tools button{min-height:40px}
   .tools{flex-wrap:wrap}.tools input[type=search]{flex:1 1 160px;min-width:0}.tools input{min-width:0}
@@ -373,19 +373,31 @@ body.ov-sheet #menubtn{opacity:.3;pointer-events:none}
   #starbar .chip{min-height:34px;align-items:center}
 }
 @media(max-width:480px){
-  .mseg button{min-height:36px}
+  
 }
 @media(max-width:340px){
-  #top{padding-left:calc(56px + var(--sal));padding-right:calc(8px + var(--sar));gap:3px}#top .tr{gap:3px}#top .tl{gap:4px}#eqbar b{font-size:13px}#eqbar em{display:none}.mseg button{padding:4px 3px;font-size:9px}#vtitle{font-size:14px}#top #live{padding:2px 4px}
+  #top{padding-left:calc(56px + var(--sal));padding-right:calc(8px + var(--sar));gap:3px}#top .tr{gap:3px}#top .tl{gap:4px}#eqbar b{font-size:13px}#eqbar em{display:none}#vtitle{font-size:14px}#top #live{padding:2px 4px}
   html .rt td .pnl,.rt td .gain,.rt td .loss{white-space:nowrap}
 }
 /* ---------- v23 sky ---------- */
 #sky{contain:strict;transform:translateZ(0)}
-/* @@v25-boot@@ boot intro: content is held (opacity only, no layout change) until the hyperspace drop-out, then fades up. CSS failsafe frees it at 2.5 s even if JS dies. */
-body.booting #top,body.booting main{opacity:0;animation:bootfail .01s linear 2.5s forwards}
-body.bootrel #top,body.bootrel main{transition:opacity .9s cubic-bezier(.22,1,.36,1)}
-@keyframes bootfail{to{opacity:1}}
-html[data-still] body.booting #top,html[data-still] body.booting main{opacity:1;animation:none}
+/* @@v25-boot@@ boot intro: content is held (opacity + transform only, no layout change) until the hyperspace drop-out, then assembles with a stagger. CSS failsafe frees everything at 3.8 s even if JS dies. */
+body.booting #top,body.booting main .view>*,body.booting .hero>*{opacity:0;transform:translateY(22px) scale(.982);animation:bootfail .01s linear 3.8s forwards}
+body.bootrel #top,body.bootrel main .view>*,body.bootrel .hero>*{transition:opacity .8s cubic-bezier(.22,1,.36,1) var(--bd,0s),transform 1s cubic-bezier(.16,1,.3,1) var(--bd,0s)}
+body.bootrel #top{--bd:0s}body.bootrel .hero>.stage{--bd:.08s}body.bootrel .hero>.wallet{--bd:.2s}body.bootrel main .view>:nth-child(2){--bd:.14s}body.bootrel main .view>:nth-child(3){--bd:.22s}body.bootrel main .view>:nth-child(n+4){--bd:.3s}
+@keyframes bootfail{to{opacity:1;transform:none}}
+html[data-still] body.booting #top,html[data-still] body.booting main .view>*,html[data-still] body.booting .hero>*{opacity:1;transform:none;animation:none}
+/* intro wordmark overlay: pure opacity/transform, aria-hidden, never takes pointer events, hidden unless body.introon (JS removes it; CSS also self-hides at 3.8 s) */
+#intro{position:fixed;inset:0;z-index:9000;display:none;place-items:center;pointer-events:none;overflow:hidden;contain:strict}
+body.introon #intro{display:grid;animation:introgone .01s linear 3.8s forwards}
+@keyframes introgone{to{opacity:0;visibility:hidden}}
+html[data-still] #intro{display:none!important}
+#intro .iw{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);will-change:transform}
+#intro .wm{position:relative;display:flex;gap:.1em;font:800 min(23vw,26vh,200px)/1 var(--ui);letter-spacing:0;color:#fff}
+#intro .il{display:inline-block;opacity:0;will-change:transform,opacity}
+#intro .ib{position:absolute;inset:-14% 0;background:linear-gradient(90deg,transparent 47%,rgba(255,255,255,.95) 50%,transparent 53%);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);opacity:0;mix-blend-mode:plus-lighter}
+#intro .iv{width:min(54vw,420px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:scaleX(0)}
+#intro .is{font:500 clamp(11px,1.5vw,14px)/1 var(--ui);letter-spacing:.52em;text-indent:.52em;text-transform:uppercase;color:rgba(255,255,255,.82);opacity:0}
 /* ---------- v23 polish (design agent: type scale, layered glass, controls, tables, KPI, states) ---------- */
 :root{--spring:cubic-bezier(.34,1.56,.64,1);--hair:rgba(255,255,255,.07);--glassb:rgba(255,255,255,.045);
   --edge:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 32%,rgba(255,255,255,.03) 66%,rgba(255,255,255,.15))}
@@ -410,8 +422,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 input[type=text]:focus,input[type=search]:focus{border-color:rgba(255,255,255,.7);background-color:rgba(255,255,255,.06)}
 button.ghost{background-image:none;box-shadow:none;border-color:rgba(255,255,255,.14)}
 button.ghost:hover:not(:disabled){border-color:rgba(255,255,255,.45)}
-.star,.mseg button{box-shadow:none}
-.mseg button{background-image:none}
+.star,
+
 select{appearance:none;-webkit-appearance:none;padding-right:32px;background-repeat:no-repeat,no-repeat;background-position:right 11px center,0 0;background-size:11px,auto;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c3c6cb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
 select option{background:#0a0b0d;color:#fff}
@@ -714,9 +726,9 @@ html button:focus-visible,html select:focus-visible,html input:focus-visible,htm
 html input[type=text]:focus,html input[type=search]:focus{border-color:#fff;background-color:transparent!important;box-shadow:0 0 16px -4px rgba(255,255,255,.35)!important}
 html button:where(.on,[aria-pressed=true]):not(.star){background-color:#fff!important;border-color:#fff;color:#000!important;box-shadow:var(--glow-live)!important}
 html button.on *,html button[aria-pressed=true]:not(.star) *{text-shadow:none}
-html .mseg button.on,html .seg2 button.on{background-color:#fff!important;color:#000!important;border-color:#fff;box-shadow:var(--glow-live)!important}
+html .seg2 button.on{background-color:#fff!important;color:#000!important;border-color:#fff;box-shadow:var(--glow-live)!important}
 html .subtabs button.on{background:none!important;color:#fff!important;border-color:transparent;border-bottom-color:#fff;box-shadow:none!important;text-shadow:var(--tglow-w,0 0 12px rgba(255,255,255,.35))}
-html .mseg,html .seg2{border-color:rgba(255,255,255,.22)}
+html .seg2{border-color:rgba(255,255,255,.22)}
 html .subtabs{box-shadow:none!important;border:0}html .subtabs button,html .seg2 button{border-color:transparent}
 html .sumbar button[aria-pressed=true]{background-color:transparent!important;color:#fff!important;border-color:transparent;box-shadow:inset 0 -2px 0 #fff,0 12px 22px -14px rgba(255,255,255,.4)!important}
 html .sumbar button{border-color:transparent}
@@ -844,11 +856,84 @@ html[data-still] .fxh::after,html[data-still] .fxr,html[data-still] #fx{display:
 html[data-still] *,html[data-still] *::before,html[data-still] *::after{animation:none!important;transition:none!important}
 html[data-still] #navpanel{transition:none!important}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=force]) *,html:not([data-motion=force]) *::before,html:not([data-motion=force]) *::after{animation:none!important;transition:none!important}}
+/* @@v26-ui@@ (owner: agent M, starship flight-deck pass: bolder type, HUD brackets and tick scales, holo position cards, holo tooltip, header warp readout; palette stays white + #3ddc97 + #ff6b80, decoration only, never transition:all) */
+html body .vhead h2{font-size:clamp(36px,6.2vw,76px);font-weight:700;letter-spacing:-.045em;text-shadow:0 0 42px rgba(255,255,255,.3)}
+html body .k .v{font-size:clamp(26px,2.9vw,38px);font-weight:700;letter-spacing:-.05em;text-shadow:0 0 24px rgba(255,255,255,.16)}
+html body .k .v.gain{text-shadow:0 0 24px rgba(61,220,151,.4)}html body .k .v.loss{text-shadow:0 0 24px rgba(255,107,128,.4)}
+.kpis{position:relative}.k{position:relative}
+.k::before{content:"";position:absolute;left:0;top:-31px;width:22px;height:1px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);opacity:.7;pointer-events:none}
+.reg>h3{display:flex;align-items:baseline;gap:10px;letter-spacing:.2em}
+.reg>h3::before{content:"";flex:none;align-self:center;width:18px;height:1px;background:currentColor;opacity:.55}
+.reg>h3 .r{letter-spacing:.02em}
+html body .pch b{font-size:clamp(28px,3.2vw,40px);font-weight:700}
+html body .pch .pnl{font-size:clamp(22px,2.6vw,32px);font-weight:700}
+html body .wallet .bignum{font-weight:700;text-shadow:0 0 46px rgba(255,255,255,.28)}
+html body .wallet .lab{letter-spacing:.24em}
+#fl26{display:block;height:1px;width:100%;max-width:420px;margin:-6px 0 8px;opacity:0;transform-origin:0 50%;background:#fff;box-shadow:0 0 12px currentColor;pointer-events:none}
+/* header: warp readout + compass, tick scale under the bar */
+#vtitle{font-weight:700;letter-spacing:-.015em}
+#top::before{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 1px,transparent 1px 10px) 0 0/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 50px) 0 0/100% 8px no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+#top .tc .wrp{display:inline-flex;align-items:center;gap:9px;margin-left:16px;padding-left:16px;border-left:1px solid rgba(255,255,255,.16);font:600 10.5px var(--mono);letter-spacing:.16em;color:var(--tx3);white-space:nowrap}
+#warp26 b{display:inline-block;min-width:6ch;text-align:left;font-weight:600;color:var(--tx)}
+#top .cmp{position:relative;flex:none;width:20px;height:20px}
+#top .cmp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#top .cmp .cr{transform-origin:50% 50%;animation:cmp26 28s linear infinite}
+#top .cmp .nd{transform-origin:50% 50%;transition:transform .6s var(--ease)}
+@keyframes cmp26{to{transform:rotate(360deg)}}
+@media(max-width:1000px){#top .tc .wrp{display:none}}
+/* LIVE heartbeat: double beat */
+.pill.ok .dot{animation-name:hb26!important;animation-duration:1.7s!important}
+@keyframes hb26{0%,100%{transform:scale(1);opacity:1}12%{transform:scale(1.55);opacity:1}24%{transform:scale(1);opacity:.85}36%{transform:scale(1.35);opacity:1}52%{transform:scale(1);opacity:.9}}
+/* scan countdown ring: rotating tick scale outside the progress arc */
+.ringw .rtk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:rot26 48s linear infinite}
+@keyframes rot26{to{transform:rotate(360deg)}}
+/* HOME flight-deck overlay: corner brackets, edge tick scales with scanning markers, vertical callsign, readouts */
+#hud26{position:fixed;left:var(--rail,0px);right:0;top:var(--top);bottom:0;z-index:3;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .7s var(--ease)}
+body[data-v=over] #hud26{opacity:1}
+body.loading #hud26,body.booting #hud26{opacity:0}
+#hud26 .c{position:absolute;width:16px;height:16px;border:0 solid rgba(255,255,255,.55);animation:cbr26 4.8s ease-in-out infinite}
+#hud26 .c1{left:6px;top:6px;border-width:1px 0 0 1px}#hud26 .c2{right:6px;top:6px;border-width:1px 1px 0 0;animation-delay:-1.2s}
+#hud26 .c3{left:6px;bottom:6px;border-width:0 0 1px 1px;animation-delay:-2.4s}#hud26 .c4{right:6px;bottom:6px;border-width:0 1px 1px 0;animation-delay:-3.6s}
+@keyframes cbr26{0%,100%{opacity:.35}50%{opacity:.8}}
+#hud26 .tk{position:absolute;overflow:hidden;opacity:.5}
+#hud26 .tk.l,#hud26 .tk.r{top:14%;bottom:14%;width:9px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);background:repeating-linear-gradient(180deg,rgba(255,255,255,.34) 0 1px,transparent 1px 10px) 0 0/5px 100% no-repeat,repeating-linear-gradient(180deg,rgba(255,255,255,.6) 0 1px,transparent 1px 50px) 0 0/10px 100% no-repeat}
+#hud26 .tk.l{left:0}#hud26 .tk.r{right:0;transform:scaleX(-1)}
+#hud26 .tk.b{left:14%;right:14%;bottom:0;height:9px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,transparent 1px 10px) 0 100%/100% 5px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 1px,transparent 1px 50px) 0 100%/100% 10px no-repeat}
+#hud26 .sc{position:absolute;inset:0}
+#hud26 .tk.l .sc,#hud26 .tk.r .sc{background:linear-gradient(#fff,#fff) 0 0/16px 1px no-repeat;animation:scy26 11s linear infinite}
+#hud26 .tk.b .sc{background:linear-gradient(#fff,#fff) 0 0/1px 100% no-repeat;animation:scx26 13s linear infinite}
+@keyframes scy26{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@keyframes scx26{from{transform:translateX(0)}to{transform:translateX(100%)}}
+#hud26 .tk.r .sc{animation-duration:15s;animation-direction:reverse}
+#hud26 .rd{position:absolute;font:600 9px var(--mono);letter-spacing:.22em;color:rgba(255,255,255,.42);white-space:nowrap;text-transform:uppercase}
+#hud26 .rd.v{right:15px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);color:rgba(255,255,255,.3)}
+#hud26 .rd.br{right:34px;bottom:11px;text-align:right}
+@media(max-width:1100px){#hud26 .rd.v{display:none}}
+@media(max-width:760px){#hud26 .tk,#hud26 .rd{display:none}#hud26 .c{width:10px;height:10px}#hud26 .c1{left:3px;top:3px}#hud26 .c2{right:3px;top:3px}#hud26 .c3{left:3px;bottom:3px}#hud26 .c4{right:3px;bottom:3px}}
+/* position cards: holo corner, scan line, glowing PnL bar */
+html body .pc.pc.pc::before{display:block!important;content:""!important;position:absolute;left:0;top:0;width:11px;height:11px;border:solid rgba(255,255,255,.6);border-width:1px 0 0 1px;background:none!important;box-shadow:none!important;pointer-events:none}
+html body .pc.pc.pc::after{display:block!important;content:""!important;position:absolute;inset:0 0 0 20px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4) 50%,transparent) 0 100%/100% 1px no-repeat!important;pointer-events:none;opacity:.7;animation:pcs26 6.5s linear infinite!important}
+html body .pc.long.pc.pc::before{border-color:rgba(61,220,151,.9)}html body .pc.short.pc.pc::before{border-color:rgba(255,107,128,.9)}
+html body .pc.long.pc.pc::after{background-image:linear-gradient(90deg,transparent,rgba(61,220,151,.5) 50%,transparent)!important}html body .pc.short.pc.pc::after{background-image:linear-gradient(90deg,transparent,rgba(255,107,128,.5) 50%,transparent)!important}
+@keyframes pcs26{0%{transform:translateY(-100%)}70%,100%{transform:translateY(0)}}
+.pc.long .pnl{text-shadow:0 0 20px rgba(61,220,151,.55)}.pc.short .pnl{text-shadow:0 0 20px rgba(255,107,128,.55)}
+.pc .pbar .z.prof{filter:drop-shadow(0 0 5px rgba(61,220,151,.95))}.pc .pbar .z.risk{filter:drop-shadow(0 0 5px rgba(255,107,128,.9))}
+.pc .pbar .mk{animation:mk26 1.9s ease-in-out infinite}
+@keyframes mk26{0%,100%{opacity:.55;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.7)}}
+/* map tooltip: plain-text holo readout, no box */
+.maptip[hidden]{display:none!important}
+html body .maptip{display:flex;flex-direction:column;gap:2px;max-width:236px;padding:0 0 0 12px;border:0!important;border-left:1px solid rgba(255,255,255,.55)!important;border-radius:0;background:none!important;box-shadow:none!important;font:600 11px/1.45 var(--mono);color:#fff;text-shadow:0 0 10px #000,0 0 3px #000,0 0 14px #000;animation:tt26 .22s var(--ease)}
+.maptip .tt1{font:700 24px/1 var(--ui);letter-spacing:-.035em;text-shadow:0 0 14px rgba(255,255,255,.35),0 0 3px #000}
+.maptip .tt2{letter-spacing:.16em;text-transform:uppercase}.maptip .tt2.g{color:var(--gain)}.maptip .tt2.l{color:var(--loss)}
+.maptip .tt3{color:rgba(255,255,255,.66);letter-spacing:.04em}
+.maptip .tt4{margin-top:6px;font-size:8.5px;letter-spacing:.22em;color:rgba(255,255,255,.4)}
+@keyframes tt26{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body class="loading" data-v="over">
-<script>/* boot intro gate: first load per tab session, never under reduced motion / Motion Off; hard 2.5 s safety release */try{var ls=localStorage,mo=ls.getItem('motion');if(mo!=='auto'&&mo!=='force'&&mo!=='off')mo=ls.getItem('still')==='1'?'off':'auto';if(!(mo==='off'||(mo==='auto'&&matchMedia('(prefers-reduced-motion: reduce)').matches))&&!sessionStorage.getItem('skyboot')&&!document.hidden){sessionStorage.setItem('skyboot','1');document.body.classList.add('booting');setTimeout(function(){document.body.classList.remove('booting')},2500)}}catch(e){}</script>
+<script>/* boot intro gate: first load per tab session, never under reduced motion / Motion Off; hard 3.6 s safety release */try{var ls=localStorage,mo=ls.getItem('motion');if(mo!=='auto'&&mo!=='force'&&mo!=='off')mo=ls.getItem('still')==='1'?'off':'auto';if(!(mo==='off'||(mo==='auto'&&matchMedia('(prefers-reduced-motion: reduce)').matches))&&!sessionStorage.getItem('skyboot')&&!document.hidden){sessionStorage.setItem('skyboot','1');document.body.classList.add('booting','introon');setTimeout(function(){document.body.classList.remove('booting','introon')},3600)}}catch(e){}</script>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="intro" aria-hidden="true"><div class="iw"><div class="wm"><span class="il">Q</span><span class="il">W</span><span class="il">E</span><span class="il">N</span><i class="ib"></i></div><i class="iv"></i><div class="is">Paper desk online</div></div></div>
 <button id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navpanel"><span class="hl"><i></i><i></i><i></i></span></button>
 <div id="navscrim" aria-hidden="true"></div>
 <nav id="nav" aria-label="Views"><div id="navpanel" role="menu"><i class="npill" aria-hidden="true"></i>
@@ -861,9 +946,9 @@ html[data-still] #navpanel{transition:none!important}
 </div></nav>
 
 <header id="top">
-  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v25</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
-  <div class="tc"><span class="lbl">Next scan</span><b id="nextscan">–:––</b><span class="pill chip" id="enginechip"><i class="dot"></i><span>engine</span></span></div>
-  <div class="tr"><b id="clock" class="hide-s"></b><div id="eqbar"></div><div class="mseg" id="motion" role="radiogroup" aria-label="Motion"><button type="button" role="radio" data-motion="auto" title="Follow the system reduce-motion setting">Auto</button><button type="button" role="radio" data-motion="force" title="Always animate">Force</button><button type="button" role="radio" data-motion="off" title="Freeze all motion">Off</button></div></div>
+  <div class="tl"><span id="vtitle">Home</span><span class="ver" title="Dashboard version">v26</span><span class="pill" id="live"><i class="dot"></i><span>connecting</span></span></div>
+  <div class="tc"><span class="lbl">Next scan</span><b id="nextscan">–:––</b><span class="pill chip" id="enginechip"><i class="dot"></i><span>engine</span></span><span class="wrp" aria-hidden="true"><i class="cmp"><svg viewBox="0 0 20 20"><g class="cr"><circle cx="10" cy="10" r="9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-dasharray="1.2 2.2"/><path d="M10 0v3M10 17v3M0 10h3M17 10h3" stroke="rgba(255,255,255,.8)" stroke-width="1"/></g><g class="nd" id="cmpn26"><path d="M10 4.2l2 5.8h-4z" fill="#fff"/><path d="M10 15.8l-2-5.8h4z" fill="rgba(255,255,255,.3)"/></g></svg></i><span id="warp26">WARP <b>0.00c</b></span></span></div>
+  <div class="tr"><b id="clock" class="hide-s"></b><div id="eqbar"></div></div>
 </header>
 <div id="stale" role="alert" hidden>No update from the panel for 15 seconds. Check that the PC is on and online. This page reconnects by itself, and the panel restarts within 5 minutes if it stopped.</div>
 
@@ -1610,6 +1695,7 @@ function mapData(force){
   const pm={};S.trading.positions.forEach(p=>{pm[p.coin]=p});MAP.nodes.forEach(it=>{if(it.pos){it.pos=pm[it.coin]||it.pos;it.vol=itemVol(it)}});
   const newest=f.length?Math.max(...f.map(r=>r.ts)):0;
   if(MAP.seen&&newest>MAP.seen){const fresh=MAP.order.filter(o=>o.r.ts>MAP.seen);
+    if(fresh.length&&!MAP.rm){MAP.surge=Math.max(MAP.surge||0,.7);try{SKYFX.surge&&SKYFX.surge()}catch(e){}}
     fresh.forEach(o=>{shock(o.it,true);MAP.pulses.push({it:o.it,u:0});if(!MAP.rm&&MAP.births.length<12)MAP.births.push({it:o.it,u:0})})}
   MAP.seen=Math.max(MAP.seen,newest);
   setT($('#map-sub'),f.length+' decisions in '+MAP.groups.length+' groups');
@@ -1627,7 +1713,9 @@ function mapMove(t){ // v25 pseudo-3D: every cluster sits at its own depth, the 
     for(const it of g.items){const ox=it.ox*br,oy=it.oy*br;pj(it,g.bx+ox*cs-oy*sn+k*Math.cos(t*it.w+it.ph)*it.or,g.by+ox*sn+oy*cs+k*Math.sin(t*it.w*1.3+it.ph)*it.or*.7,g.bz+it.oz+k*Math.sin(t*it.w*.8+it.ph)*5)}}}
 function mapStep(dt){
   MAP.t+=dt;const t=MAP.t;mapMove(t);
-  {const ag=S&&S.pipeline?S.pipeline.engine_age_s:null;if(ag!=null&&MAP.age!=null&&ag<MAP.age-2)MAP.kick=1.4;MAP.age=ag;for(const p of MAP.pulses)if(p.u===0)MAP.kick=Math.max(MAP.kick||0,.35);MAP.kick=Math.max(0,(MAP.kick||0)-dt*.7)}
+  {const ag=S&&S.pipeline?S.pipeline.engine_age_s:null;if(ag!=null&&MAP.age!=null&&ag<MAP.age-2){MAP.kick=1.4;MAP.surge=1;try{SKYFX.surge&&SKYFX.surge()}catch(e){}}MAP.age=ag;for(const p of MAP.pulses)if(p.u===0)MAP.kick=Math.max(MAP.kick||0,.35);MAP.kick=Math.max(0,(MAP.kick||0)-dt*.7)}
+  {MAP.surge=Math.max(0,(MAP.surge||0)-dt*.8);const wt=.14+Math.min(1,MAP.kick||0)*.35+MAP.ce*1.1+MAP.surge*.9+Math.min(.5,(MAP.fv||0)*.05);MAP.wv=(MAP.wv||0)+(wt-(MAP.wv||0))*Math.min(1,dt*(wt>(MAP.wv||0)?6:1.6));
+    if(MAP.sl)for(const q of MAP.sl){q.u+=dt*q.v*(.07+MAP.wv*.85);if(q.u>=1){q.u-=1;q.a=Math.random()*6.2832;q.v=.5+Math.random()}}}
   MAP.par+=(((MAP.ptr?MAP.ptr.x/MAP.w-.5:0))-MAP.par)*Math.min(1,dt*3);MAP.pary+=(((MAP.ptr?MAP.ptr.y/MAP.h-.5:0))-MAP.pary)*Math.min(1,dt*3);
   {const pe=MAP.ce;MAP.cp=Math.max(0,Math.min(1,MAP.cp+(MAP.ct?dt/.45:-dt/.55)));const p=MAP.cp;MAP.ce=p*p*(3-2*p);MAP.fv=Math.abs(MAP.ce-pe)/Math.max(dt,.001);
     const f=MAP.fly;if(f){f.t+=dt;if(!f.done){if(MAP.cp>=1||f.t>.6){f.done=f.t||.001;f.open()}}else if(f.t-f.done>.9&&!DR.open&&!$('#modal').classList.contains('on')){MAP.ct=0;MAP.fly=null}}
@@ -1721,6 +1809,31 @@ function hudPlate(c,a,b,age,n,mob){
   if(ls)c.letterSpacing=mob?'1.5px':'2.5px';c.font='700 '+(mob?14:17)+'px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif';c.fillStyle=TX;c.fillText('QWEN',x0+16,a.y+.5);
   c.font='600 '+(mob?7.5:8.5)+'px '+MONO;if(ls)c.letterSpacing='2px';c.fillStyle='rgba(255,255,255,.58)';c.fillText('SCANNER',x0+16+qw+gap,a.y+2);
   if(ls)c.letterSpacing='0px';c.font='600 '+(mob?9:10)+'px '+MONO;c.textAlign='center';c.fillStyle='rgba(255,255,255,.74)';c.fillText(n+' COINS \u00b7 '+(age==null?'NO TICK':dur(age).toUpperCase()),cx,b.y+1);c.restore()}
+/* v26 warp layer of the map: radial speed lines streaming out of the scanner (centre blends to the screen focus while flying to a coin), contracting tunnel rings during a fly-to */
+function warpFx(c,s,sb,sr,W,H,lo,mob,t){
+  const wv=MAP.wv||0,E=MAP.ce||0,N=lo?22:mob?32:60;
+  if(!MAP.sl||MAP.sl.length!==N){MAP.sl=[];for(let i=0;i<N;i++)MAP.sl.push({a:hash('sl'+i)*6.2832,u:hash('su'+i),v:.5+hash('sv'+i)})}
+  const cx=s.x+(sb.x-s.x)*E,cy=s.y+(sb.y-s.y)*E,R=Math.hypot(W,H)*.62,r0=sr*(1.5-.9*E),sl=MAP.sl,sg=MAP.surge||0;
+  c.save();c.globalCompositeOperation='lighter';c.lineCap='round';
+  for(let b=0;b<4;b++){c.beginPath();
+    for(let i=0;i<N;i++){const q=sl[i],u=q.u,e=u*u,cl=(i%11===0)?1:(i%11===5)?2:0,bk=cl===1?3:cl===2?9:u<.4?0:u<.75?1:2;if(bk!==b)continue;
+      const r1=r0+e*R,ln=Math.min(r1-r0,5+wv*110*e*q.v),cs=Math.cos(q.a),sn=Math.sin(q.a);c.moveTo(cx+cs*(r1-ln),cy+sn*(r1-ln));c.lineTo(cx+cs*r1,cy+sn*r1)}
+    const base=[.1,.2,.34][b];
+    if(b<3){c.strokeStyle='#fff';c.lineWidth=b===2?1.4:1;c.globalAlpha=Math.min(.75,base*(.35+wv*.9))}
+    else{c.strokeStyle=COL.gain;c.lineWidth=1.3;c.globalAlpha=Math.min(.6,.26*(.35+wv*.9))}
+    c.stroke()}
+  // red rim pass: a few loss-coloured streaks share the same stream
+  c.beginPath();for(let i=0;i<N;i++){if(i%11!==5)continue;const q=sl[i],e=q.u*q.u,r1=r0+e*R,ln=Math.min(r1-r0,5+wv*110*e*q.v),cs=Math.cos(q.a),sn=Math.sin(q.a);c.moveTo(cx+cs*(r1-ln),cy+sn*(r1-ln));c.lineTo(cx+cs*r1,cy+sn*r1)}
+  c.strokeStyle=COL.loss;c.lineWidth=1.3;c.globalAlpha=Math.min(.6,.26*(.35+wv*.9));c.stroke();
+  if(E>.02){c.strokeStyle='#fff';c.lineWidth=1;for(let k=0;k<5;k++){const p=((t*1.7+k/5)%1),r=R*(1-p)*(1-p)+sr;c.globalAlpha=E*Math.sin(Math.PI*p)*.3;c.beginPath();c.arc(cx,cy,r,0,6.283);c.stroke()}}
+  if(sg>.02){const z=sr*(2.5+(1-sg)*7);c.globalAlpha=Math.min(1,sg)*.5;c.drawImage(sGlow(),s.x-z,s.y-z,2*z,2*z);c.lineWidth=1.6;c.strokeStyle='#fff';c.globalAlpha=sg*.55;c.beginPath();c.arc(s.x,s.y,sr*(1+(1-sg)*9),0,6.283);c.stroke()}
+  c.restore()}
+/* v26 core idle breathing: two slow out-of-phase rings and a pair of breathing light shafts */
+function coreFx(c,s,sr,t,vit,still){
+  const bp=still?.35:(t/6)%1,b2=still?.7:((t/6)+.5)%1;c.save();c.globalCompositeOperation='lighter';c.strokeStyle='#fff';c.lineWidth=1;
+  for(const p of [bp,b2]){c.globalAlpha=(1-p)*(1-p)*.2*vit;c.beginPath();c.arc(s.x,s.y,sr*(1.1+p*5.4),0,6.283);c.stroke()}
+  const br=still?.5:.5+.5*Math.sin(t*.9);c.globalAlpha=.07+.06*br;const z=sr*(5+br*1.4);c.drawImage(sGlow(),s.x-z,s.y-z,2*z,2*z);
+  c.globalAlpha=.1+.12*br;c.drawImage(sStreak(),s.x-sr*(8+br*2),s.y-sr*.07,sr*(16+br*4),sr*.14);c.restore()}
 function mapDraw(){
   const cv=$('#map');if(!cv||MAP.w<20)return;const c=cv.getContext('2d'),W=MAP.w,H=MAP.h,t=MAP.t,s=MAP.sun,mob=W<560,still=MAP.rm,lo=PERF.q<.6,sr=(mob?30:46)*MAP.zs,TX=COL.tx,PI=Math.PI;
   const age=S&&S.pipeline?S.pipeline.engine_age_s:null,vit=age==null?.55:age<180?1:age<900?.8:.5,kick=still?0:(MAP.kick||0),fresh=age!=null&&age<60;
@@ -1737,6 +1850,7 @@ function mapDraw(){
     else{c.globalAlpha=L.a*tw;c.fillRect(x,sy0,L.sz,L.sz)}
     if(st.sp){const z=5+st.tw*3.2;c.globalAlpha=.6*tw;c.drawImage(spk,x-z,sy0-z,2*z,2*z)}}
   c.globalAlpha=1;
+  if(!still)warpFx(c,s,sbb,sr,W,H,lo,mob,t);
   // incoming data lanes flowing into the core
   c.globalCompositeOperation='lighter';c.lineWidth=1;
   for(const f of MAP.fan){c.strokeStyle=rgba(f.c,.12);c.beginPath();c.moveTo(-10,f.y);c.quadraticCurveTo(s.x*.55,f.y,s.x,s.y);c.stroke()}
@@ -1829,19 +1943,21 @@ function mapDraw(){
   // heartbeat: slow idle breath, bright expanding shockwave on every fresh tick or new scan
   {const rb=still?.4:(t*.32)%1;c.globalAlpha=.16*(1-rb)*vit;c.lineWidth=1;c.beginPath();c.arc(s.x,s.y,sr*(1.55+rb*2.4),0,6.283);c.stroke();
     if(kick>.02){const kp=1-Math.min(1,kick);c.globalAlpha=Math.min(.7,kick*.8);c.lineWidth=1.8;c.beginPath();c.arc(s.x,s.y,sr*(.7+kp*3),0,6.283);c.stroke()}}
+  coreFx(c,s,sr,t,vit,still);
   // pulses for new decisions
   for(const p of MAP.pulses){const it=p.it,q=curve(s,it),[x,y]=qpt(s,q,it,Math.min(1,p.u));c.globalAlpha=.9;c.drawImage(cGlow(it.g.c),x-14,y-14,28,28);c.globalAlpha=1;c.fillStyle=TX;c.beginPath();c.arc(x,y,2.6,0,6.283);c.fill()}
   // shockwaves and scan pings
   for(const r of MAP.rings){if(r.lag>0)continue;c.globalAlpha=Math.max(0,r.a);c.strokeStyle=r.c;c.lineWidth=r.big?2:1.2;c.beginPath();c.arc(r.x,r.y,r.r,0,6.283);c.stroke()}
   // nodes: additive glow pass (flares when swept), then bodies with specular dots
   const ord=MAP.ord=MAP.nodes.slice().sort((a,b)=>b.z-a.z); // far to near
-  for(const it of ord){const g=it.g,big=g.kind==='open',rad=(big?(mob?5.5:7):(mob?2.8:3.4))*it.s,f=it.flash||0,zz=(rad+4+f*9+(big&&!still?Math.sin(t*3+it.ph)*1.2:0))*1.9,sp=starPass(it.coin)?1:.2;
+  for(const it of ord){const g=it.g,big=g.kind==='open',rad=(big?(mob?5.5:7):(mob?2.8:3.4)*(it.vol>.66?1.45:it.vol>.33?1.12:.8))*it.s,f=it.flash||0,zz=(rad+4+f*9+(big&&!still?Math.sin(t*3+it.ph)*1.2:0))*1.9,sp=starPass(it.coin)?1:.2;
     c.globalAlpha=sp*Math.min(1,.5+.5*f)*(.45+.55*it.db);c.drawImage(cGlow(it.c||g.c),it.x-zz,it.y-zz,2*zz,2*zz);
     if(big&&it.pos){const pc=it.pos.unreal>=0?COL.gain:COL.loss,ap=still?.6:.5+.5*Math.sin(t*2.2+it.ph),az=rad*(5.5+ap*2.5);c.globalAlpha=sp*(.28+.3*ap);c.drawImage(cGlow(pc),it.x-az,it.y-az,2*az,2*az);
       c.globalAlpha=sp*.55;c.drawImage(stk,it.x-rad*10,it.y-rad*.55,rad*20,rad*1.1);c.globalAlpha=sp*.2;c.drawImage(stk,it.x-rad*5,it.y-rad*.3,rad*10,rad*.6)}
+    if(!big&&it.vol>.66){const hz=rad*(5+(still?0:Math.sin(t*2+it.ph)*.8));c.globalAlpha=sp*.55*(.5+.5*it.db);c.drawImage(spk,it.x-hz,it.y-hz,2*hz,2*hz)}
     if(it.hit>.02){const hz=rad*(3+it.hit*3);c.globalAlpha=sp*it.hit*.9;c.drawImage(spk,it.x-hz,it.y-hz,2*hz,2*hz)}}
   c.globalCompositeOperation='source-over';
-  for(const it of ord){const g=it.g,big=g.kind==='open',rad=(big?(mob?5.5:7):(mob?2.8:3.4))*it.s,f=it.flash||0,col=it.c||g.c,al=(starPass(it.coin)?1:.2)*(.55+.45*it.db);c.globalAlpha=al;
+  for(const it of ord){const g=it.g,big=g.kind==='open',rad=(big?(mob?5.5:7):(mob?2.8:3.4)*(it.vol>.66?1.45:it.vol>.33?1.12:.8))*it.s,f=it.flash||0,col=it.c||g.c,al=(starPass(it.coin)?1:.2)*(.55+.45*it.db);c.globalAlpha=al;
     if(big||it===MAP.hov)sphere(c,it.x,it.y,it===MAP.hov?rad+1.5:rad,col);else{c.fillStyle=col;c.beginPath();c.arc(it.x,it.y,rad,0,6.283);c.fill()}
     c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(it.x-rad*.3,it.y-rad*.34,Math.max(.7,rad*.3),0,6.283);c.fill();
     if(f>.05){c.globalAlpha=al*Math.min(.9,f);c.fillStyle=TX;c.beginPath();c.arc(it.x,it.y,rad*(1+f*.25),0,6.283);c.fill();c.globalAlpha=al}
@@ -1864,8 +1980,13 @@ function mapFrame(now){requestAnimationFrame(mapFrame);
 function mapHit(e){const r=$('#map').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=220;for(const it of MAP.nodes){const d=(it.x-x)**2+(it.y-y)**2;if(d<bd){bd=d;b=it}}return {b,x,y}}
 (function(){const cv=$('#map'),tip=$('#maptip');
   cv.addEventListener('pointermove',e=>{const {b,x,y}=mapHit(e);MAP.ptr={x,y};MAP.hov=b;cv.style.cursor=b?'pointer':'crosshair';
-    if(b){const r=b.r,p=b.pos;tip.textContent=p?`${b.coin} ${p.side}, open, ${fmtEur(p.unreal,{sign:true})}. Click for the full story, right-click to star.`:`${b.coin}: ${r.status.split(' ')[0].toLowerCase()}, ${r.code||''}, ${tm(r.ts)}. Click for the scan payload, right-click to star.`;
-      tip.hidden=false;const cw=cv.clientWidth;tip.style.left=Math.max(6,Math.min(cw-266,x+14))+'px';tip.style.top=(y+cv.offsetTop+14)+'px'}else tip.hidden=true;
+    if(b){const r=b.r||{status:'',code:'',ts:0},p=b.pos,key=b.coin+'|'+(p?p.unreal:r.ts);
+      if(tip._k!==key){tip._k=key;tip.textContent='';const ln=(cls,txt)=>{const d=document.createElement('span');d.className=cls;d.textContent=txt;tip.appendChild(d)};
+        ln('tt1',b.coin);
+        if(p){ln('tt2 '+(p.unreal>=0?'g':'l'),p.side+' \u00b7 OPEN \u00b7 '+fmtEur(p.unreal,{sign:true}));ln('tt3','ROI '+(p.roi_pct>=0?'+':'')+n(p.roi_pct,1)+'%  \u00b7  '+n(p.leverage,1)+'\u00d7')}
+        else{const st=String(r.status||'').split(' ')[0].toUpperCase();ln('tt2 '+(/PASS|OK|TRADE|OPEN/.test(st)?'g':/REJ|SKIP|FILTER|BLOCK/.test(st)?'l':''),st||'SCAN');ln('tt3',(r.code||'')+'  \u00b7  '+tm(r.ts))}
+        ln('tt4',MAP.rm||motionOff()?'CLICK TO INSPECT':'CLICK TO WARP IN \u00b7 RIGHT-CLICK TO STAR')}
+      tip.hidden=false;const cw=cv.clientWidth;tip.style.left=Math.max(6,Math.min(cw-236,x+18))+'px';tip.style.top=(y+cv.offsetTop+14)+'px'}else tip.hidden=true;
     if(MAP.rm)mapDraw()},{passive:true});
   cv.addEventListener('contextmenu',e=>{const {b}=mapHit(e);if(b){e.preventDefault();toggleStar(b.coin)}});
   cv.addEventListener('pointerleave',()=>{MAP.hov=null;MAP.ptr=null;tip.hidden=true;if(MAP.rm)mapDraw()});
@@ -2128,7 +2249,7 @@ function hovApply(){if(!HOV.dirty)return;HOV.dirty=false;const el=HOV.el;if(!el|
   else{el.style.setProperty('--mx',(HOV.x-r.left)+'px');el.style.setProperty('--my',(HOV.y-r.top)+'px')}}
 function mgTrack(t,x,y){
   let b=t&&t.closest?t.closest('button'):null;
-  if(b&&(b.disabled||b.closest('.mseg,#navpanel,#starbar,th,#modal,#drawer')||b.hasAttribute('data-star')))b=null;
+  if(b&&(b.disabled||b.closest('#navpanel,#starbar,th,#modal,#drawer')||b.hasAttribute('data-star')))b=null;
   if(b!==mgEl){if(mgEl){const s=MG.get(mgEl);if(s){s.tx=0;s.ty=0}}mgEl=b;
     if(b){let s=MG.get(b);if(!s){s={x:0,y:0,tx:0,ty:0};MG.set(b,s)}const r=b.getBoundingClientRect();s.cx=r.left+r.width/2-s.x;s.cy=r.top+r.height/2-s.y;s.hw=Math.max(8,r.width/2);s.hh=Math.max(8,r.height/2)}}
   if(b){const s=MG.get(b);s.tx=clamp((x-s.cx)/s.hw,-1,1)*6;s.ty=clamp((y-s.cy)/s.hh,-1,1)*6}}
@@ -2206,9 +2327,42 @@ FX._state=function(){return{dec:DEC.length,mg:MG.size,cur:!!CUR.cv,p:CUR.P.lengt
 FX._open=openView;
 }())}catch(e){window.UIFX=window.UIFX||{on:false,off(){}};console.warn('UIFX failed',e)}
 /* @@v25-fx-js@@ (owner: agent C, put the UI motion FX module just above this marker) */
+/* ============ v26 flight deck (agent M): HUD overlay, ring ticks, warp readout, equity flash, row reveal sweeps. Decoration only. ============ */
+try{(function(){
+const U={on:true,cost:0,n:0};window.UI26=U;
+const NS='http://www.w3.org/2000/svg';
+function hud(){if($('#hud26'))return;const d=document.createElement('div');d.id='hud26';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><i class="tk l"><i class="sc"></i></i><i class="tk r"><i class="sc"></i></i><i class="tk b"><i class="sc"></i></i><span class="rd v">QWEN PAPER DESK \u00b7 SCANNER LINK ESTABLISHED</span><span class="rd br" id="rd26">VEL 0.00c \u00b7 HDG 000\u00b0</span>';
+  document.body.appendChild(d)}
+function ringTicks(){const w=$('.ringw');if(!w||w.querySelector('.rtk'))return;const s=document.createElementNS(NS,'svg');s.setAttribute('class','rtk');s.setAttribute('viewBox','0 0 56 56');s.setAttribute('aria-hidden','true');
+  let p='',q='';for(let k=0;k<60;k++){const a=k*Math.PI/30,c=Math.cos(a),n=Math.sin(a),mj=k%5===0,r1=mj?28.6:29.6,r2=mj?32.6:31.2,t=`M${(28+c*r1).toFixed(2)} ${(28+n*r1).toFixed(2)}L${(28+c*r2).toFixed(2)} ${(28+n*r2).toFixed(2)}`;if(mj)q+=t;else p+=t}
+  s.innerHTML='<path d="'+p+'" stroke="rgba(255,255,255,.28)" stroke-width=".6" fill="none"/><path d="'+q+'" stroke="rgba(255,255,255,.7)" stroke-width=".9" fill="none"/>';w.appendChild(s)}
+function flashLine(el,up){if(!el||motionOff())return;try{el.style.color=up?'#3ddc97':'#ff6b80';el.style.background='currentColor';
+  el.animate([{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(1)',offset:.35},{opacity:0,transform:'scaleX(1)'}],{duration:1100,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
+let lastEq=null,eqT=0;
+function eqWatch(){const big=$('#eqbig');if(!big||big._w26)return;big._w26=1;
+  const ln=document.createElement('i');ln.id='fl26';ln.setAttribute('aria-hidden','true');big.insertAdjacentElement('afterend',ln);
+  new MutationObserver(()=>{clearTimeout(eqT);eqT=setTimeout(()=>{const m=big.textContent.replace(/[^\d.,-]/g,'');const v=parseFloat(m.replace(/,(?=\d{3}\b)/g,'').replace(',','.'));if(!isFinite(v))return;if(lastEq!=null&&Math.abs(v-lastEq)>=.005)flashLine(ln,v>lastEq);lastEq=v},320)}).observe(big,{childList:true,characterData:true,subtree:true})}
+function readouts(){const t0=performance.now();
+  try{const rm=MAP.rm||motionOff();let w=rm?0:(MAP.wv||0);try{const hw=SKYFX&&SKYFX._state&&SKYFX._state().hw;if(typeof hw==='number'&&isFinite(hw)&&hw>=0&&hw<20)w=Math.max(w,hw)}catch(e){}
+    const wb=$('#warp26 b');if(wb)wb.textContent=(rm?'--':w.toFixed(2)+'c');
+    const hd=((Math.round((MAP.yaw||0)*57.2958)%360)+360)%360,nd=$('#cmpn26');if(nd)nd.style.transform='rotate('+hd+'deg)';
+    const r=$('#rd26');if(r&&document.body.dataset.v==='over')r.textContent='VEL '+(rm?'0.00':w.toFixed(2))+'c \u00b7 HDG '+String(hd).padStart(3,'0')+'\u00b0 \u00b7 '+(MAP.nodes?MAP.nodes.length:0)+' CONTACTS'}catch(e){}
+  U.cost=U.cost*.9+(performance.now()-t0)*.1;U.n++}
+let sweepT=0;
+function sweep(){clearTimeout(sweepT);sweepT=setTimeout(()=>{if(motionOff()||!U.on)return;const v=document.body.dataset.v,sec=[...document.querySelectorAll('.view')].find(s=>s.dataset.v===v);if(!sec)return;
+  const rows=[...sec.querySelectorAll('tr')].filter(r=>!r.querySelector('th')&&r.offsetHeight>0).slice(0,18);
+  rows.forEach((r,i)=>{try{r.animate([{clipPath:'inset(0 100% 0 0)',opacity:.35},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:620,delay:120+i*34,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}catch(e){}})},90)}
+function init(){hud();ringTicks();eqWatch();readouts();
+  new MutationObserver(r=>{for(const m of r)if(m.attributeName==='data-v')sweep()}).observe(document.body,{attributes:true,attributeFilter:['data-v']});
+  setInterval(()=>{if(!document.hidden&&U.on)readouts()},300);
+  setTimeout(()=>{ringTicks();eqWatch()},1500)}
+U.off=()=>{U.on=false;const h=$('#hud26');if(h)h.remove()};U._read=readouts;U._sweep=sweep;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+}())}catch(e){console.warn('UI26 failed',e)}
 /* @@v24-warp-js@@ (owner: agent B, put the wallet star-warp module just above this marker) */
 /* ============ living sky v25 (agent B): 4 depth layers, spikes, aurora ribbon, hyperspace boot + view jump, event novas (SKYFX) ============ */
-const SKY={c:$('#sky'),x:null,w:0,h:0,dpr:1,deep:[],far:[],mid:[],near:[],nodes:[],spr:null,shoot:[],comet:null,parts:[],rings:[],flash:null,nextShoot:0,nextComet:0,nextFlash:0,px:.5,py:.3,tx:.5,ty:.3,gx:0,gy:0,tgx:0,tgy:0,last:0,still:null,sy:0,zv:0,act:0,kick:0,pw:0,ptrAt:-1e9,cost:0,frames:0,wf:null,hw:0,jump:null,boot:null,fl:null,novas:[],dimv:0,vt:0,freeze:false};
+const SKY={c:$('#sky'),x:null,w:0,h:0,dpr:1,deep:[],far:[],mid:[],near:[],nodes:[],spr:null,shoot:[],comet:null,parts:[],rings:[],flash:null,nextShoot:0,nextComet:0,nextFlash:0,px:.5,py:.3,tx:.5,ty:.3,gx:0,gy:0,tgx:0,tgy:0,last:0,still:null,sy:0,zv:0,act:0,kick:0,pw:0,ptrAt:-1e9,cost:0,frames:0,wf:null,hw:0,jump:null,boot:null,fl:null,novas:[],dimv:0,vt:0,freeze:false,sp:.42,spm:1,sg:null,nextSurge:0,tp:0,_ie:null};
 const SKY_TINT=[[255,255,255],[255,255,255],[255,255,255]];/* v24 void: neutral white stars only, no warm/cool tint */
 const SKY_CC=['255,255,255','61,220,151','255,107,128'];/* white / win green / loss red (novas only) */
 function skyMk(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c}
@@ -2237,11 +2391,11 @@ function skyBuild(){const c=SKY.c,sm=SMALL();SKY.dpr=Math.min(sm?1.5:2,devicePix
   const k=sm?Math.min(1.15,Math.max(.7,SKY.w*SKY.h/(375*812))):Math.min(1.6,Math.max(.55,SKY.w*SKY.h/(1280*800))),R=Math.random,pick=()=>{const u=R();return u<.62?0:u<.82?1:2};
   SKY.deep=[];SKY.far=[];SKY.mid=[];SKY.near=[];
   const nD=Math.round((sm?150:320)*k);for(let i=0;i<nD;i++)SKY.deep.push({x:R(),y:R(),p:.05+R()*.12,a:.18+R()*.34,ph:R()*6.28,sp:.3+R()*1.4});
-  const nF=Math.round((sm?200:480)*k),ax=-.05,ay=.85,bx=1.05,by=.1,dx=bx-ax,dy=by-ay,dl=Math.hypot(dx,dy),nx=-dy/dl,ny=dx/dl;
+  const nF=Math.round((sm?90:170)*k),ax=-.05,ay=.85,bx=1.05,by=.1,dx=bx-ax,dy=by-ay,dl=Math.hypot(dx,dy),nx=-dy/dl,ny=dx/dl;
   for(let i=0;i<nF;i++){let x,y;if(R()<.5){const u=R(),v=(R()+R()+R()-1.5)*.1;x=ax+dx*u+nx*v;y=ay+dy*u+ny*v}else{x=R();y=R()}
     SKY.far.push({x:(x%1+1)%1,y:(y%1+1)%1,p:.25+R()*.3,r:1.2+R()*2.1,a:.25+R()*.5,ph:R()*6.28,sp:.5+R()*2.6,t:pick(),sx:0,sy:0})}
-  const nM=Math.round((sm?58:140)*k);for(let i=0;i<nM;i++)SKY.mid.push({x:R(),y:R(),p:.7+R()*.5,r:3.4+R()*5.4,a:.45+R()*.45,ph:R()*6.28,sp:.4+R()*1.6,t:pick(),sx:0,sy:0,act:0});
-  const nN=sm?7:13;for(let i=0;i<nN;i++){const big=i<3;SKY.near.push({x:.06+R()*.88,y:.05+R()*.9,p:1.4+R()*.8,r:big?44+R()*22:26+R()*16,a:.6+R()*.3,ph:R()*6.28,sp:.35+R()*.8,t:pick(),g:i%2===0,sx:0,sy:0,act:0})}
+  const nM=Math.round((sm?26:52)*k);for(let i=0;i<nM;i++)SKY.mid.push({x:R(),y:R(),p:.7+R()*.5,r:3.4+R()*5.4,a:.45+R()*.45,ph:R()*6.28,sp:.4+R()*1.6,t:pick(),sx:0,sy:0,act:0});
+  const nN=sm?5:9;for(let i=0;i<nN;i++){const big=i<3;SKY.near.push({x:.06+R()*.88,y:.05+R()*.9,p:1.4+R()*.8,r:big?44+R()*22:26+R()*16,a:.6+R()*.3,ph:R()*6.28,sp:.35+R()*.8,t:pick(),g:i%2===0,sx:0,sy:0,act:0})}
   SKY.nodes=SKY.near.concat(SKY.mid.slice(0,sm?10:22));
   if(!SKY.parts.length){for(let i=0;i<(sm?90:170);i++)SKY.parts.push({on:0,x:0,y:0,vx:0,vy:0,l:0,m:1,r:1,k:0,c:0});for(let i=0;i<4;i++)SKY.rings.push({on:0,x:0,y:0,l:0,m:1})}
   skyWarpInit()}
@@ -2250,17 +2404,62 @@ function skyBurst(x,y){const rg=SKY.rings.find(r=>!r.on);if(rg){rg.on=1;rg.x=x;r
 function skyStreak(x,D,spr,px,py,ang,len,h,a){const c=Math.cos(ang),s=Math.sin(ang);x.setTransform(c*D,s*D,-s*D,c*D,px*D,py*D);x.globalAlpha=a;x.drawImage(spr,-len,-h/2,len,h);x.setTransform(D,0,0,D,0,0)}
 function skyRing(x,cx,cy,r,w,a,col){if(r<1||a<.005)return;x.strokeStyle=col;x.lineWidth=w*4;x.globalAlpha=a*.14;x.beginPath();x.arc(cx,cy,r,0,6.2832);x.stroke();x.lineWidth=w;x.globalAlpha=a;x.stroke()}
 
-/* ---- hyperspace field: perspective stars streaked radially from the screen centre (boot intro + view jump) ---- */
-function skyWarpInit(){const n=SMALL()?240:400,R=Math.random,F={n,a:new Float32Array(n),r:new Float32Array(n),z:new Float32Array(n)};for(let i=0;i<n;i++){F.a[i]=R()*6.2832;F.r[i]=.05+Math.pow(R(),.75)*.95;F.z[i]=.05+R()*.95}SKY.wf=F}
-function skyWarp(x,W,H,hw,dt){const F=SKY.wf;if(!F||hw<.01)return;const cx=W/2,cy=H/2,dg=Math.hypot(W,H),R0=dg*.1,lim=dg*.62,n=Math.floor(F.n*Math.max(.6,Math.min(1,PERF.q||1))),dz=hw*1.5*dt/1000,sl=.7*hw,A=Math.min(1,hw*1.5),wd=SMALL()?.85:1;
-  const bk=[[],[],[]];for(let i=0;i<n;i++){let z=F.z[i]-dz;if(z<.04){z=.85+Math.random()*.15;F.a[i]=Math.random()*6.2832;F.r[i]=.05+Math.pow(Math.random(),.75)*.95}F.z[i]=z;
-    const a=F.a[i],rr=F.r[i]*R0,hr=rr/z;if(hr>lim){F.z[i]=.85+Math.random()*.15;continue}const tr=rr/(z*(1+sl)),c=Math.cos(a),s=Math.sin(a);bk[i%3].push(cx+c*tr,cy+s*tr,cx+c*hr,cy+s*hr)}
+/* ---- non-stop hyperspace: a perspective star-field is ALWAYS in flight (cruise <-> surge). The boot intro drives the same field to warp 9. ---- */
+const SKY_CRUISE=.42,SKY_WW=[.7,1.15,1.8],SKY_AL=[.07,.15,.26,.4,.56,.78];
+const sst=(a,b,v)=>{v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
+function skyWarpSpawn(F,i,init){const R=Math.random,f=.012+.1*Math.pow(R(),1.5),a=R()*6.2832,zm=f/.62;F.r[i]=f;F.a[i]=a;F.cs[i]=Math.cos(a);F.sn[i]=Math.sin(a);F.z[i]=init?zm+R()*(1-zm):.82+R()*.18;F.b[i]=.45+R()*.55;const u=R();F.c[i]=u<.5?0:u<.85?1:2}
+function skyWarpInit(){const sm=SMALL(),n=sm?220:420,R=Math.random,nb=18,F={n,a:new Float32Array(n),r:new Float32Array(n),z:new Float32Array(n),b:new Float32Array(n),cs:new Float32Array(n),sn:new Float32Array(n),c:new Uint8Array(n),B:[],K:[],bn:new Int32Array(nb),kn:new Int32Array(nb),h:[]};
+  for(let i=0;i<n;i++)skyWarpSpawn(F,i,true);
+  for(let i=0;i<nb;i++){F.B.push(new Float32Array(n*4));F.K.push(new Float32Array(n*4))}
+  for(let i=0;i<(sm?4:7);i++)F.h.push({a:R()*6.2832,r:.025+R()*.07,z:.25+R()*.75,b:.65+R()*.35});
+  SKY.wf=F}
+/* sp = flight speed (z-units/s), A = global streak alpha, core = alpha floor in the dim centre zone, (vx,vy) vanishing point, rl/shx/shy camera roll + shake */
+function skyWarp(x,W,H,D,S,dt,sp,A,core,vx,vy,rl,shx,shy){const F=SKY.wf;if(!F||A<.01)return;
+  const cx=W/2,cy=H/2,dg=Math.hypot(W,H),hd=dg*.5,n=Math.floor(F.n*Math.max(.55,Math.min(1,PERF.q||1))),dz=sp*dt/1000,lag=sp*.13+.004,wd=SMALL()?.85:1,Bn=F.bn,Kn=F.kn,cr=1-core,cc=Math.cos(rl),ss=Math.sin(rl);
+  Bn.fill(0);Kn.fill(0);
+  x.setTransform(cc*D,ss*D,-ss*D,cc*D,(cx-cc*cx+ss*cy+shx)*D,(cy-ss*cx-cc*cy+shy)*D);
+  for(let i=0;i<n;i++){const f=F.r[i];const z=F.z[i]-dz;if(z<f/.62){skyWarpSpawn(F,i,false);continue}F.z[i]=z;
+    const rr=f*dg,hr=rr/z,tr=rr/(z+lag),co=F.cs[i],si=F.sn[i],hx=vx+co*hr,hy=vy+si*hr;
+    if(hx<-70||hx>W+70||hy<-70||hy>H+70){if(dz>0)skyWarpSpawn(F,i,false);continue}
+    const ddx=hx-cx,ddy=hy-cy,d=Math.sqrt(ddx*ddx+ddy*ddy)/hd,m=core+cr*sst(.25,.8,d),df=Math.min(1,(1-z)*1.7),al=A*m*df*df*F.b[i];
+    if(al<.05)continue;
+    const ab=al<.11?0:al<.21?1:al<.33?2:al<.47?3:al<.65?4:5,k=F.c[i]*6+ab,tx=vx+co*tr,ty=vy+si*tr,L=F.B[k],j=Bn[k],K=F.K[k],q=Kn[k];
+    L[j]=tx;L[j+1]=ty;L[j+2]=hx;L[j+3]=hy;Bn[k]=j+4;K[q]=tx+(hx-tx)*.62;K[q+1]=ty+(hy-ty)*.62;K[q+2]=hx;K[q+3]=hy;Kn[k]=q+4}
   x.lineCap='round';x.strokeStyle='#fff';
-  for(let b=0;b<3;b++){const L=bk[b];if(!L.length)continue;x.lineWidth=(.7+b*.55)*wd;
-    x.globalAlpha=A*(.26+.06*b);x.beginPath();for(let i=0;i<L.length;i+=4){x.moveTo(L[i],L[i+1]);x.lineTo(L[i+2],L[i+3])}x.stroke();
-    x.globalAlpha=A*(.8+.06*b);x.beginPath();for(let i=0;i<L.length;i+=4){const mx=L[i]+(L[i+2]-L[i])*.55,my=L[i+1]+(L[i+3]-L[i+1])*.55;x.moveTo(mx,my);x.lineTo(L[i+2],L[i+3])}x.stroke()}
-  x.lineCap='butt'}
-function skyBootRelease(){try{const b=document.body;if(!b.classList.contains('booting'))return;b.classList.add('bootrel');b.classList.remove('booting');setTimeout(()=>b.classList.remove('bootrel'),1200)}catch(e){}}
+  for(let k=0;k<18;k++){const cnt=Bn[k];if(!cnt)continue;const w=SKY_WW[(k/6)|0]*wd,a=SKY_AL[k%6],L=F.B[k],K=F.K[k],kc=Kn[k];
+    x.lineWidth=w;x.globalAlpha=a;x.beginPath();for(let i=0;i<cnt;i+=4){x.moveTo(L[i],L[i+1]);x.lineTo(L[i+2],L[i+3])}x.stroke();
+    x.lineWidth=w*1.35;x.globalAlpha=Math.min(1,a*1.9);x.beginPath();for(let i=0;i<kc;i+=4){x.moveTo(K[i],K[i+1]);x.lineTo(K[i+2],K[i+3])}x.stroke()}
+  x.lineCap='butt';x.setTransform(D,0,0,D,0,0);
+  /* hero stars: a few big bright ones with diffraction spikes and long tails (same flight, positions rotated by the camera by hand) */
+  for(const h of F.h){h.z-=dz*1.05;const rr=h.r*dg;if(h.z<h.r/.58){h.z=.8+Math.random()*.2;h.a=Math.random()*6.2832;h.r=.03+Math.random()*.08;h.b=.65+Math.random()*.35;continue}
+    const hr=rr/h.z,tr=rr/(h.z+lag*1.15),c0=Math.cos(h.a),s0=Math.sin(h.a);let hx=vx+c0*hr,hy=vy+s0*hr,tx=vx+c0*tr,ty=vy+s0*tr;
+    if(rl||shx||shy){let u=hx-cx,v=hy-cy;hx=cx+u*cc-v*ss+shx;hy=cy+u*ss+v*cc+shy;u=tx-cx;v=ty-cy;tx=cx+u*cc-v*ss+shx;ty=cy+u*ss+v*cc+shy}
+    if(hx<-60||hx>W+60||hy<-60||hy>H+60){if(dz>0)h.z=.85;continue}
+    const ddx=hx-cx,ddy=hy-cy,d=Math.sqrt(ddx*ddx+ddy*ddy)/hd,m=core+cr*sst(.25,.8,d),df=Math.min(1,(1-h.z)*1.6),al=Math.min(1,A*m*df*h.b*1.2);if(al<.04)continue;
+    const len=Math.hypot(hx-tx,hy-ty),ang=Math.atan2(hy-ty,hx-tx),sz=6+54*Math.pow(1-h.z,2.4);
+    skyStreak(x,D,S.tail,hx,hy,ang,Math.max(8,len),2.5+6*(1-h.z),al*.75);x.globalAlpha=al;x.drawImage(S.spike[0],hx-sz,hy-sz,sz*2,sz*2)}}
+/* intro tunnel: concentric light rings rushing at the viewer (drawn under the camera transform) */
+function skyTunnel(x,W,H,D,vx,vy,k,sp,dt,rl,shx,shy){if(k<.01)return;const cx=W/2,cy=H/2,dg=Math.hypot(W,H),cc=Math.cos(rl),ss=Math.sin(rl);SKY.tp=(SKY.tp+sp*dt*.00034)%1;
+  x.setTransform(cc*D,ss*D,-ss*D,cc*D,(cx-cc*cx+ss*cy+shx)*D,(cy-ss*cx-cc*cy+shy)*D);
+  for(let i=0;i<13;i++){const ph=((i/13-SKY.tp)%1+1)%1,r=dg*.014/(ph*ph+.011),a=k*.5*(1-sst(.5,.95,r/dg))*(1-sst(.72,1,ph));if(a>.01)skyRing(x,vx,vy,r,.8+5*Math.min(1,r/dg),a,'#ffffff')}
+  x.setTransform(D,0,0,D,0,0)}
+/* intro wordmark (DOM, #intro): driven from the same clock as the canvas so _step() and the real loop agree */
+function skyIntroEl(){const e=SKY._ie;if(e&&e.r&&e.r.isConnected)return e;const r=$('#intro');return SKY._ie={r,w:$('#intro .iw'),L:$$('#intro .il'),b:$('#intro .ib'),s:$('#intro .is'),v:$('#intro .iv')}}
+function skyIntroHide(){try{document.body.classList.remove('introon');const e=skyIntroEl();if(e.r){e.r.style.opacity='';e.r.style.display='none'}}catch(x){}}
+function skyIntroDom(l){const e=skyIntroEl();if(!e.r||!e.w)return;const cl=v=>v<0?0:v>1?1:v,es=v=>1-Math.pow(1-v,3),dv=cl((l-2500)/520),r=e.r.style;
+  if(r.display==='none')r.display='';
+  const zoom=dv>0?1+Math.pow(dv,2.2)*9:1+.07*cl((l-1250)/1250);e.w.style.transform=`scale(${zoom.toFixed(3)})`;r.opacity=(dv>0?1-Math.pow(dv,1.3):1).toFixed(3);
+  const sw=cl((l-1950)/560),p=-.25+1.5*(sw*sw*(3-2*sw));
+  for(let i=0;i<e.L.length;i++){const s0=1250+i*120,pr=cl((l-s0)/760),en=es(pr),sh=en*en,g=sw>0&&sw<1?Math.exp(-Math.pow((p-(i+.5)/e.L.length)/.13,2)):0;
+    const st=e.L[i].style;st.opacity=Math.min(1,pr*2.4).toFixed(3);st.transform=`translateY(${((1-en)*-14).toFixed(1)}px) scale(${(1+2.2*(1-en)).toFixed(3)})`;
+    st.color=`rgba(255,255,255,${sh.toFixed(3)})`;st.textShadow=`0 0 ${(4+(1-en)*30+g*20).toFixed(1)}px rgba(255,255,255,${(.22+.55*(1-sh)+g*.7).toFixed(3)}),0 0 ${(2+g*9).toFixed(1)}px rgba(255,255,255,${(.18+g*.6).toFixed(3)})`}
+  if(e.b){e.b.style.opacity=(sw>0&&sw<1?Math.sin(Math.PI*sw):0).toFixed(3);e.b.style.transform=`translateX(${((p-.5)*100).toFixed(1)}%)`}
+  const sa=es(cl((l-1800)/420));if(e.s){e.s.style.opacity=sa.toFixed(3);e.s.style.transform=`translateY(${((1-sa)*10).toFixed(1)}px)`}
+  if(e.v)e.v.style.transform=`scaleX(${es(cl((l-1650)/650)).toFixed(3)})`}
+function skyBootEnd(){SKY.boot=null;skyBootRelease();skyIntroHide();removeEventListener('pointerdown',skyBootSkip);removeEventListener('keydown',skyBootKey)}
+function skyBootSkip(){if(!SKY.boot)return;SKY.fl=null;SKY.sg={l:0,m:900,a:2.4};skyBootEnd()}
+function skyBootKey(e){if(e.key==='Escape')skyBootSkip()}
+function skyBootRelease(){try{const b=document.body;if(!b.classList.contains('booting'))return;b.classList.add('bootrel');b.classList.remove('booting');setTimeout(()=>b.classList.remove('bootrel'),1800)}catch(e){}}
 
 /* ---- event novas: full-screen-scale bursts for win / loss / open / tp1 ---- */
 const NOVA_C={win:['#3ddc97',1],tp1:['#3ddc97',1],loss:['#ff6b80',2],open:['#ffffff',0]};
@@ -2294,22 +2493,37 @@ function skyNovaDraw(x,D,S,gain){for(const N of SKY.novas){const u=N.l/N.m,[col,
 function skyFrame(now){requestAnimationFrame(skyFrame);if(SKY.freeze||document.hidden||!SKY.x)return;skyDraw(now,false)}
 function skyDraw(now,force){
   const off=motionOff(),cap=SMALL()?33:16;if(!force){if(!off&&now-SKY.last<cap-2)return;if(off&&SKY.still===true)return}SKY.still=off;
-  const dt=off?16:(SKY.last?Math.min(80,now-SKY.last):16);SKY.last=now;const t0=performance.now();
+  const dt=off?0:(SKY.last?Math.min(80,now-SKY.last):16);SKY.last=now;const t0=performance.now();
   const x=SKY.x,W=SKY.w,H=SKY.h,D=SKY.dpr,S=SKY.spr,t=off?9:now/1000,sm=SMALL(),cx=W/2,cy=H/2;
-  let hw=0,bootDim=0;
-  if(off){if(SKY.boot||SKY.jump||SKY.fl||SKY.novas.length){SKY.boot=SKY.jump=SKY.fl=null;SKY.novas.length=0;SKY.dimv=0;skyBootRelease()}SKY.zv=0}
+  let amb=1,sp=SKY_CRUISE,A=.5,core=.16,tun=0,roll=0,shx=0,shy=0,bl=-1,hw=0;
+  if(off){if(SKY.boot||SKY.sg||SKY.fl||SKY.novas.length){if(SKY.boot)skyBootEnd();SKY.sg=SKY.fl=null;SKY.novas.length=0;SKY.dimv=0;skyBootRelease();skyIntroHide()}SKY.zv=0;sp=.55;A=.85;SKY.sp=0}
   else{SKY.px+=(SKY.tx-SKY.px)*.06;SKY.py+=(SKY.ty-SKY.py)*.06;SKY.gx+=(SKY.tgx-SKY.gx)*.05;SKY.gy+=(SKY.tgy-SKY.gy)*.05;
     const sc=(scrollY||0)-SKY.sy;SKY.sy+=sc*.1;SKY.zv+=(Math.max(-1,Math.min(1,sc/70))-SKY.zv)*.12;SKY.kick*=.94;SKY.act=Math.max(SKY.act*.96,Math.min(1,Math.abs(sc)/14),SKY.kick);
     SKY.pw+=((now-SKY.ptrAt<2400?1:0)-SKY.pw)*.05;
-    const B=SKY.boot;
-    if(B&&!B.d&&!SKY.freeze&&!document.body.classList.contains('booting')&&!B.man){SKY.boot=null;skyBootRelease()}/* safety already freed the page: don't play a late intro */
-    else if(B){B.l+=dt;const l=B.l;hw=l<560?Math.min(1,.6+l/150):l<1030?Math.pow(1-(l-560)/470,2.2):0;bootDim=.92;
-      if(l>=1000&&!B.d){B.d=1;SKY.fl={l:0,m:720};skyBootRelease()}
-      if(l>=1750||(!SKY.freeze&&performance.now()-B.t0>3400)){SKY.boot=null;skyBootRelease()}}
-    const J=SKY.jump;if(J&&!B){J.l+=dt;const u=J.l/J.m;if(u>=1)SKY.jump=null;else{hw=.9*(u<.2?1-(1-u/.2)*(1-u/.2):Math.pow(1-(u-.2)/.8,2));bootDim=.7}}
+    let B=SKY.boot;
+    if(B&&!B.d&&!SKY.freeze&&!document.body.classList.contains('booting')&&!B.man){skyBootEnd();B=null}/* safety already freed the page: don't play a late intro */
+    if(B){B.l+=dt;const l=bl=B.l,pre=l<2500;
+      /* Act1 ignition 0-600 / Act2 punch-in 600-1750 (exp ramp) / Act3 wordmark hold 1750-2500 / Act4 drop-out at 2500 (violent decel) */
+      sp=l<600?.05+.03*l/600:l<1750?.08*Math.pow(62.5,(l-600)/1150):pre?5+1.4*(l-1750)/750:SKY_CRUISE+(6.4-SKY_CRUISE)*Math.exp(-(l-2500)/65);SKY.sp=sp;
+      const af=sst(600,950,l),ci=pre?sst(600,1700,l):0,po=pre?0:Math.exp(-(l-2500)/150);
+      amb=pre?0:sst(2500,3200,l);tun=pre?sst(700,1100,l):Math.exp(-(l-2500)/110);
+      A=Math.max(af*(pre?1:Math.max(.5,1-(l-2500)/900)),pre?0:.5);core=pre?.14+.3*af:.44-.28*sst(2500,3300,l);
+      roll=Math.sin(l*.0034)*.016*ci+po*.035*Math.sin((l-2500)*.03);shx=(Math.random()-.5)*2.4*ci+(Math.random()-.5)*14*po;shy=(Math.random()-.5)*2.4*ci+(Math.random()-.5)*14*po;
+      if(l>=2500&&!B.d){B.d=1;SKY.fl={l:0,m:900,shock:1};skyBootRelease()}
+      skyIntroDom(l);
+      if(l>=3300||(!SKY.freeze&&performance.now()-B.t0>3500))skyBootEnd()}
+    else{
+      /* flight: cruise breathes, a surge every 6-12 s, view-switch jump = big surge, scroll adds speed */
+      if(!SKY.nextSurge)SKY.nextSurge=now+3500;
+      if(!SKY.sg&&now>SKY.nextSurge){SKY.nextSurge=now+6000+Math.random()*6000;SKY.sg={l:0,m:2300+Math.random()*1500,a:2.4+Math.random()*1.6}}
+      let su=0;const G=SKY.sg;if(G){G.l+=dt;const u=G.l/G.m;if(u>=1)SKY.sg=null;else{const s0=u/.2;su=G.a*(u<.2?s0*s0*(3-2*s0):Math.pow(1-(u-.2)/.8,2))}}
+      const cr=SKY_CRUISE*SKY.spm*(1+.16*Math.sin(t*.37)+.08*Math.sin(t*.91+1)),tg=cr*(1+su+Math.abs(SKY.zv)*1.1);
+      SKY.sp+=(tg-SKY.sp)*(1-Math.exp(-dt/(tg>SKY.sp?170:480)));sp=SKY.sp;
+      A=.5+.28*Math.min(1,Math.max(0,(sp/SKY_CRUISE-1)/3.5));A*=1-SKY.dimv*.6}
     skyNovaStep(dt)}
-  SKY.hw=hw;
-  const pw=off?0:SKY.pw,pxp=SKY.px*W,pyp=SKY.py*H,gain=(off?1:.92+.08*Math.sin(t*.4))*(1-hw*bootDim)*(1-SKY.dimv),q=Math.max(.55,Math.min(1,PERF.q||1));
+  hw=Math.min(1,Math.max(0,(sp-SKY_CRUISE)/4.5));SKY.hw=hw;
+  const pw=off?0:SKY.pw,pxp=SKY.px*W,pyp=SKY.py*H,gain=(off?1:.92+.08*Math.sin(t*.4))*amb*(1-hw*.45)*(1-SKY.dimv),q=Math.max(.55,Math.min(1,PERF.q||1));
+  const dr=bl>=0&&bl<2600?.25:1,vx=cx+((SKY.px-.5)*W*.14+SKY.gx*W*.05+Math.sin(t*.09)*W*.03)*dr,vy=cy+((SKY.py-.3)*H*.1+SKY.gy*H*.04+Math.sin(t*.07+1)*H*.025)*dr;
   const ox=-(SKY.px-.5)*18-SKY.gx*18,oy=-(SKY.py-.3)*12-SKY.gy*14,scr=SKY.sy*.06,zk=SKY.zv*.04;
   /* place a star: parallax + scroll z-drift (toward the viewer when scrolling down) + pointer gravity (springs back as pw fades) */
   const place=(s,gr,gp)=>{let sx=s.x*W+ox*s.p,sy=s.y*H-scr*s.p+oy*s.p;sx-=Math.floor(sx/W)*W;sy-=Math.floor(sy/H)*H;
@@ -2321,9 +2535,6 @@ function skyDraw(now,force){
   /* deep layer: 1px pinpricks, slowest parallax */
   {const Dp=SKY.deep;x.fillStyle='#fff';for(let i=0;i<Dp.length;i++){const s=Dp[i];let sx=s.x*W+ox*s.p,sy=s.y*H-scr*s.p+oy*s.p;sx-=Math.floor(sx/W)*W;sy-=Math.floor(sy/H)*H;if(zk){const e=1+zk*s.p;sx=cx+(sx-cx)*e;sy=cy+(sy-cy)*e}
     x.globalAlpha=Math.min(1,s.a*(.45+.55*(.5+.5*Math.sin(t*s.sp+s.ph)))*gain);x.fillRect(sx,sy,1,1)}}
-  /* aurora ribbon: white only, ~7% peak alpha, drawn as a rippling curtain of slices */
-  {const n=sm?14:26,sw=S.aur.width/n,dw=W*1.3/n,ah=H*.3;for(let i=0;i<n;i++){const f=i/n,y=H*.18+f*H*.12+Math.sin(t*.16+i*.5)*H*.025+Math.sin(t*.07+i*.19)*H*.04+oy*.4;
-    x.globalAlpha=.07*(.55+.45*Math.sin(t*.21+i*.33))*gain;x.drawImage(S.aur,i*sw,0,sw,128,-W*.15+i*dw+ox*.4,y,dw+2,ah*(.85+.15*Math.sin(t*.29+i*.41)))}}
   /* far dust: faint pinpricks that shimmer */
   {const F=SKY.far,n=Math.floor(F.length*q);for(let i=0;i<n;i++){const s=F[i];place(s,150,7);
     const a=s.a*(.4+.6*(.5+.5*Math.sin(t*s.sp+s.ph)))*(1+.3*Math.sin(t*s.sp*2.7+s.ph*3.1));x.globalAlpha=Math.min(1,a*gain);x.drawImage(S.dot[s.t],s.sx-s.r,s.sy-s.r,s.r*2,s.r*2)}}
@@ -2341,25 +2552,29 @@ function skyDraw(now,force){
   {const nd=SKY.nodes,rr=sm?150:190;let any=false;for(let i=0;i<nd.length;i++){const s=nd[i];let tg=SKY.act*.85;if(pw>.02){const ddx=s.sx-pxp,ddy=s.sy-pyp,d=Math.sqrt(ddx*ddx+ddy*ddy);if(d<230)tg=Math.max(tg,(1-d/230)*pw)}s.act+=(tg-s.act)*.08;if(s.act>.02)any=true}
     if(any&&!off){x.strokeStyle='#fff';x.lineWidth=.8;for(let i=0;i<nd.length;i++){const A=nd[i];if(A.act<.02)continue;for(let j=i+1;j<nd.length;j++){const B=nd[j];if(B.act<.02)continue;const ddx=A.sx-B.sx,ddy=A.sy-B.sy,d2=ddx*ddx+ddy*ddy;if(d2>rr*rr)continue;const f=1-Math.sqrt(d2)/rr;x.globalAlpha=Math.min(A.act,B.act)*f*.38*gain;x.beginPath();x.moveTo(A.sx,A.sy);x.lineTo(B.sx,B.sy);x.stroke()}}
       for(let i=0;i<nd.length;i++){const s=nd[i];if(s.act>.05){const r=9+s.act*9;x.globalAlpha=s.act*.45;x.drawImage(S.bloom[0],s.sx-r,s.sy-r,r*2,r*2)}}}}
+  /* NON-STOP WARP (also the static reduced-motion frame): tunnel rings under the streaks during the intro, ignition point in Act 1 */
+  if(tun>.01)skyTunnel(x,W,H,D,vx,vy,tun,sp,dt,roll,shx,shy);
+  skyWarp(x,W,H,D,S,dt,sp,A,core,vx,vy,roll,shx,shy);
+  if(bl>=0&&bl<2600){const dg=Math.hypot(W,H),ig=bl<600?bl/600:1;
+    if(bl<2500){const s0=bl<600?4+34*ig*ig:38+(bl<1750?150*sst(600,1750,bl):150);x.globalAlpha=bl<600?ig*.95:(bl<1750?.5:.28);x.drawImage(S.bloom[0],vx-s0,vy-s0,s0*2,s0*2);if(bl<900){const s1=2+6*ig;x.globalAlpha=1;x.drawImage(S.dot[0],vx-s1,vy-s1,s1*2,s1*2)}}
+    for(const p0 of [160,380,560]){const v=(bl-p0)/760;if(v>0&&v<1)skyRing(x,vx,vy,8+dg*.22*skyEase(v),1.6*(1-v)+.6,Math.pow(1-v,1.5)*.55,'#ffffff')}}
   if(!off){
-    /* hyperspace field (boot intro / view jump) */
-    if(hw>.01){skyWarp(x,W,H,hw,dt);if(SKY.boot){const gs=Math.min(W,H)*(.35+.25*hw);x.globalAlpha=.16*hw*hw;x.drawImage(S.bloom[0],cx-gs,cy-gs,gs*2,gs*2)}}
-    /* white drop-out flash at the end of the intro */
-    if(SKY.fl){const f=SKY.fl;f.l+=dt;const u=f.l/f.m;if(u>=1)SKY.fl=null;else{const env=u<.08?u/.08:Math.exp(-(u-.08)*5.5),dg=Math.hypot(W,H);x.globalAlpha=.42*env;x.drawImage(S.veil,cx-dg*.55,cy-dg*.55,dg*1.1,dg*1.1);skyRing(x,cx,cy,dg*.55*skyEase(u),3*(1-u)+.6,env*.6,'#ffffff')}}
+    /* white drop-out flash + shockwave at the end of the intro */
+    if(SKY.fl){const f=SKY.fl;f.l+=dt;const u=f.l/f.m;if(u>=1)SKY.fl=null;else{const env=u<.03?u/.03:Math.exp(-(u-.03)*17),dg=Math.hypot(W,H);x.globalAlpha=.55*env;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=.6*env;x.drawImage(S.veil,cx-dg*.55,cy-dg*.55,dg*1.1,dg*1.1);skyRing(x,cx,cy,dg*.6*skyEase(u),4*(1-u)+.8,env*.7+(1-u)*.3,'#ffffff');if(f.shock&&u>.08)skyRing(x,cx,cy,dg*.5*skyEase((u-.08)/.92),2*(1-u)+.5,(1-u)*.5,'#ffffff')}}
     /* shooting stars with tapered tails and glowing heads */
-    if(now>SKY.nextShoot){SKY.nextShoot=now+4500+Math.random()*7500;if(SKY.shoot.length<2){const ang=.3+Math.random()*.45,sp=(.8+Math.random()*.7)*Math.max(.7,Math.max(W,H)/1100);SKY.shoot.push({x:Math.random()*W*.8,y:Math.random()*H*.45,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,ang,l:0,m:750+Math.random()*450,len:190+Math.random()*130})}}
+    if(now>SKY.nextShoot&&!SKY.boot){SKY.nextShoot=now+4500+Math.random()*7500;if(SKY.shoot.length<2){const ang=.3+Math.random()*.45,sp=(.8+Math.random()*.7)*Math.max(.7,Math.max(W,H)/1100);SKY.shoot.push({x:Math.random()*W*.8,y:Math.random()*H*.45,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,ang,l:0,m:750+Math.random()*450,len:190+Math.random()*130})}}
     for(let i=SKY.shoot.length-1;i>=0;i--){const s=SKY.shoot[i];s.l+=dt;if(s.l>=s.m){SKY.shoot.splice(i,1);continue}s.x+=s.vx*dt;s.y+=s.vy*dt;const al=Math.sin(Math.PI*s.l/s.m);
       skyStreak(x,D,S.tail,s.x,s.y,s.ang,s.len,15,.85*al*gain);skyStreak(x,D,S.streak,s.x,s.y,s.ang,s.len*.45,7,.9*al*gain);x.globalAlpha=.55*al;x.drawImage(S.bloom[0],s.x-16,s.y-16,32,32);x.globalAlpha=.95*al;x.drawImage(S.dot[0],s.x-7,s.y-7,14,14);
       if(Math.random()<.3){const u=Math.random()*s.len*.7;skyPart(s.x-Math.cos(s.ang)*u,s.y-Math.sin(s.ang)*u,(Math.random()-.5)*.012,(Math.random()-.5)*.012,380+Math.random()*420,1.4+Math.random()*1.6,1)}}
     /* comet: long tapered ion tail, curved dust tail, sparkles */
-    if(!SKY.comet&&now>SKY.nextComet){SKY.nextComet=now+(sm?40000:26000)+Math.random()*22000;const ang=.22+Math.random()*.3,sp=(Math.max(W,H)+500)/13000;SKY.comet={x:-120,y:H*(.08+Math.random()*.4),vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,ang,l:0}}
+    if(!SKY.comet&&!SKY.boot&&now>SKY.nextComet){SKY.nextComet=now+(sm?40000:26000)+Math.random()*22000;const ang=.22+Math.random()*.3,sp=(Math.max(W,H)+500)/13000;SKY.comet={x:-120,y:H*(.08+Math.random()*.4),vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,ang,l:0}}
     if(SKY.comet){const c=SKY.comet;c.l+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;const tl=sm?220:320,fi=Math.min(1,c.l/1200),sh=.85+.15*Math.sin(c.l*.012);
       skyStreak(x,D,S.tail,c.x,c.y,c.ang,tl,sm?20:26,.8*fi*sh*gain);skyStreak(x,D,S.tail,c.x,c.y,c.ang-.07,tl*.7,16,.32*fi*gain);
       x.globalAlpha=.9*fi;x.drawImage(S.bloom[0],c.x-20,c.y-20,40,40);x.globalAlpha=fi;x.drawImage(S.dot[0],c.x-7,c.y-7,14,14);
       if(Math.random()<.5){const u=Math.random()*tl*.8;skyPart(c.x-Math.cos(c.ang)*u,c.y-Math.sin(c.ang)*u,(Math.random()-.5)*.02,(Math.random()-.5)*.02,500+Math.random()*700,1.8+Math.random()*2.2,1)}
       if(c.x>W+tl+80||c.y>H+80)SKY.comet=null}
     /* occasional supernova flash on a random mid star */
-    if(!SKY.flash&&SKY.mid.length&&now>SKY.nextFlash){SKY.nextFlash=now+14000+Math.random()*16000;SKY.flash={s:SKY.mid[(Math.random()*SKY.mid.length)|0],l:0,m:1900}}
+    if(!SKY.flash&&!SKY.boot&&SKY.mid.length&&now>SKY.nextFlash){SKY.nextFlash=now+14000+Math.random()*16000;SKY.flash={s:SKY.mid[(Math.random()*SKY.mid.length)|0],l:0,m:1900}}
     if(SKY.flash){const f=SKY.flash;f.l+=dt;const u=f.l/f.m;if(u>=1)SKY.flash=null;else{const env=u<.1?u/.1:Math.exp(-(u-.1)*4.2),sz=40+210*env;x.globalAlpha=Math.min(.8,env)*gain;x.drawImage(S.spike[0],f.s.sx-sz,f.s.sy-sz,sz*2,sz*2);const rs=18+240*(1-Math.pow(1-u,2));x.globalAlpha=(1-u)*.4;x.drawImage(S.ring,f.s.sx-rs,f.s.sy-rs,rs*2,rs*2)}}
     /* event novas */
     if(SKY.novas.length){x.lineCap='round';skyNovaDraw(x,D,S,1);x.lineCap='butt'}
@@ -2372,16 +2587,19 @@ function skyDraw(now,force){
 
 /* ---- public effects API ---- */
 const SKYFX=window.SKYFX={
-  jump(ms){if(motionOff()||!SKY.x||document.hidden||SKY.boot)return;SKY.jump={l:0,m:Math.max(250,Math.min(900,ms||450))}},
+  jump(ms){if(motionOff()||!SKY.x||document.hidden||SKY.boot)return;SKY.sg={l:0,m:Math.max(500,Math.min(1800,(ms||450)*2)),a:6,j:1}},
+  surge(ms,amp){if(motionOff()||!SKY.x||document.hidden||SKY.boot)return;SKY.sg={l:0,m:Math.max(300,Math.min(6000,+ms||2200)),a:Math.max(.5,Math.min(9,+amp||3.2))}},
+  speed(v){if(v!=null&&isFinite(v))SKY.spm=Math.max(.2,Math.min(6,+v));return SKY.sp},
+  skip(){skyBootSkip()},
   nova(kind,x,y,coin){if(motionOff()||!SKY.x||document.hidden)return;
     if((x==null||y==null)&&coin){try{const p=window.MAPFX&&MAPFX.project&&MAPFX.project(coin);if(p){const px=Array.isArray(p)?p[0]:p.x,py=Array.isArray(p)?p[1]:p.y;if(isFinite(px)&&isFinite(py)&&px>=0&&py>=0&&px<=SKY.w&&py<=SKY.h){x=px;y=py}}}catch(e){}}
     if(coin){try{window.MAPFX&&MAPFX.nova&&MAPFX.nova(coin,kind)}catch(e){}}
     if(x==null||y==null||!isFinite(x)||!isFinite(y)){x=SKY.w/2;y=SKY.h/2}
     skyNovaSpawn(kind,Math.max(0,Math.min(SKY.w,x)),Math.max(0,Math.min(SKY.h,y)))},
-  boot(man){if(motionOff()||!SKY.x||SKY.boot)return false;skyWarpInit();SKY.boot={l:0,d:0,man:!!man,t0:performance.now()};return true},
+  boot(man){if(motionOff()||!SKY.x||SKY.boot)return false;skyWarpInit();SKY.sg=null;SKY.tp=0;SKY.boot={l:0,d:0,man:!!man,t0:performance.now()};document.body.classList.add('introon');skyIntroDom(0);addEventListener('pointerdown',skyBootSkip,{passive:true});addEventListener('keydown',skyBootKey,{passive:true});return true},
   _step(ms){SKY.freeze=true;if(!SKY.vt)SKY.vt=SKY.last||performance.now();const n=Math.max(1,Math.round(ms/16));for(let i=0;i<n;i++){SKY.vt+=ms/n;skyDraw(SKY.vt,true)}return SKY.hw},
   _resume(){SKY.freeze=false;SKY.vt=0;SKY.last=0},
-  _state(){return {hw:SKY.hw,boot:SKY.boot&&SKY.boot.l,jump:!!SKY.jump,novas:SKY.novas.length,fl:!!SKY.fl,dim:SKY.dimv,cost:SKY.cost,frozen:SKY.freeze}}
+  _state(){return {hw:SKY.hw,sp:SKY.sp,boot:SKY.boot&&SKY.boot.l,jump:!!(SKY.sg&&SKY.sg.j),surge:!!SKY.sg,novas:SKY.novas.length,fl:!!SKY.fl,dim:SKY.dimv,cost:SKY.cost,frozen:SKY.freeze}}
 };
 addEventListener('pointermove',e=>{SKY.tx=e.clientX/innerWidth;SKY.ty=e.clientY/innerHeight;SKY.ptrAt=performance.now();const c=e.target.closest&&e.target.closest('.card,.pc');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
 addEventListener('pointerdown',e=>{SKY.tx=e.clientX/innerWidth;SKY.ty=e.clientY/innerHeight;SKY.ptrAt=performance.now();if(!motionOff()&&SKY.x)skyBurst(e.clientX,e.clientY)},{passive:true});
@@ -2392,7 +2610,7 @@ if(SYSRM.addEventListener)SYSRM.addEventListener('change',()=>{SKY.still=null});
 $$('#motion [data-motion]').forEach(b=>b.addEventListener('click',()=>{SKY.still=null}));
 skyBuild();requestAnimationFrame(skyFrame);
 /* boot intro: first load per tab session only (the <body> class is set by the inline head script); never leaves the page hidden */
-try{if(document.body.classList.contains('booting')){if(motionOff()||document.hidden)skyBootRelease();else SKYFX.boot()||skyBootRelease()}}catch(e){skyBootRelease()}
+try{if(document.body.classList.contains('booting')){if(motionOff()||document.hidden){skyBootRelease();skyIntroHide()}else if(!SKYFX.boot()){skyBootRelease();skyIntroHide()}}}catch(e){skyBootRelease();skyIntroHide()}
 </script>
 </body>
 </html>

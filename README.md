@@ -184,3 +184,10 @@ Home now opens on a scan map: the Qwen scanner sits on the left as a glowing nod
 - Scan map 2.0: pseudo-3D camera with slow orbit and pointer parallax, constellation lines, comets with ion tails, fly-to camera when a coin is clicked, glowing aura and PnL ring on open positions, accretion ring on the scanner core.
 - Sky: a warp-speed boot intro (first load per tab), a hyperspace pulse on every view change, green/red/white novas on trade events, four depth layers and a faint white aurora.
 - UI: heading scan-line reveal, number decode on change, list stagger, pointer light on rows, magnetic buttons, star cursor with trail on desktop. Everything is skipped under Motion Off or reduced motion.
+
+
+## v26 warp flight
+
+- The sky is now a permanent hyperspace star-field with periodic speed surges; the boot intro is a four-act ~3 s sequence (ignition, punch-in tunnel, QWEN wordmark, drop-out) that any tap or Escape skips.
+- The Auto/Force/Off motion buttons are removed. Motion follows the OS reduce-motion setting only.
+- Scan map speed lines, flight-deck HUD marks, holographic position cards, plain-text hover readouts and a warp-speed readout in the header.
