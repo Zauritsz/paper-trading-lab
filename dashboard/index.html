@@ -931,7 +931,7 @@ html body .maptip{display:flex;flex-direction:column;gap:2px;max-width:236px;pad
 </style>
 </head>
 <body class="loading" data-v="over">
-<script>/* boot intro gate: first load per tab session, never under reduced motion / Motion Off; hard 3.6 s safety release */try{var ls=localStorage,mo=ls.getItem('motion');if(mo!=='auto'&&mo!=='force'&&mo!=='off')mo=ls.getItem('still')==='1'?'off':'auto';if(!(mo==='off'||(mo==='auto'&&matchMedia('(prefers-reduced-motion: reduce)').matches))&&!sessionStorage.getItem('skyboot')&&!document.hidden){sessionStorage.setItem('skyboot','1');document.body.classList.add('booting','introon');setTimeout(function(){document.body.classList.remove('booting','introon')},3600)}}catch(e){}</script>
+<script>/* boot intro gate: first load per tab session, never under reduced motion / Motion Off; hard 3.6 s safety release */try{var ls=localStorage,mo=ls.getItem('motion');if(mo!=='auto'&&mo!=='force'&&mo!=='off')mo=ls.getItem('still')==='1'?'off':'force';if(!(mo==='off'||(mo==='auto'&&matchMedia('(prefers-reduced-motion: reduce)').matches))&&!sessionStorage.getItem('skyboot')&&!document.hidden){sessionStorage.setItem('skyboot','1');document.body.classList.add('booting','introon');setTimeout(function(){document.body.classList.remove('booting','introon')},3600)}}catch(e){}</script>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="intro" aria-hidden="true"><div class="iw"><div class="wm"><span class="il">Q</span><span class="il">W</span><span class="il">E</span><span class="il">N</span><i class="ib"></i></div><i class="iv"></i><div class="is">Paper desk online</div></div></div>
 <button id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navpanel"><span class="hl"><i></i><i></i><i></i></span></button>
@@ -1591,7 +1591,7 @@ try{const s=sessionStorage.getItem('nav');if(s&&TITLES[s])setView(s,true)}catch(
 
 /* ============ motion mode: auto follows the OS, force always animates, off freezes everything ============ */
 const SYSRM=matchMedia('(prefers-reduced-motion: reduce)');
-let MOTION='auto';try{const m=localStorage.getItem('motion');if(m==='auto'||m==='force'||m==='off')MOTION=m;else if(localStorage.getItem('still')==='1')MOTION='off'}catch(e){}
+let MOTION='auto';try{const m=localStorage.getItem('motion');if(m==='auto'||m==='force'||m==='off')MOTION=m;else if(localStorage.getItem('still')==='1')MOTION='off';else MOTION='force'}catch(e){MOTION='force'}
 const motionOff=()=>MOTION==='off'||(MOTION==='auto'&&SYSRM.matches);
 const SMALL=()=>innerWidth<=768;
 

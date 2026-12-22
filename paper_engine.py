@@ -285,9 +285,77 @@ def evaluate(coin, ctx, c1h, c15, btc, whales, oi_chg, info=None, btc4=None):
     if score < CFG["min_score"]:
         return None, f"score {score:.1f} < {CFG['min_score']} {pts}"
 
-    return dict(coin=coin, side=side, setup=setup, entry=entry, sl=sl, tp1=tp1, tp2=tp2,
-                stop_pct=stop_pct, net_rr=net_rr, score=score, pts=pts, rsi=r, atr=a,
-                funding_hr=f_hr, oi_chg=oi_chg), "ok"
+    sig = dict(coin=coin, side=side, setup=setup, entry=entry, sl=sl, tp1=tp1, tp2=tp2,
+               stop_pct=stop_pct, net_rr=net_rr, score=score, pts=pts, rsi=r, atr=a,
+               funding_hr=f_hr, oi_chg=oi_chg)
+    blocked = learned_gate(sig)  # rules promoted by learn_loop.py after a walk-forward back-test
+    if blocked:
+        return None, blocked
+    learned_exits(sig)  # exit targets promoted by research.py (entries unchanged)
+    return sig, "ok"
+
+
+# ----------------------------------------------------------------------------- learned rules (learn_loop.py)
+LEARNED = Path(__file__).resolve().parent / "learned_rules.json"
+_LEARNED = {"mt": None, "rules": []}
+
+
+def learned_rules():
+    """Rules promoted by learn_loop.py (walk-forward tested). Delete learned_rules.json to switch them all off."""
+    try:
+        mt = LEARNED.stat().st_mtime
+    except OSError:
+        return []
+    if mt != _LEARNED["mt"]:
+        try:
+            _LEARNED["rules"] = [r for r in json.loads(LEARNED.read_text(encoding="utf-8")).get("rules", []) if isinstance(r, dict)]
+        except Exception:
+            _LEARNED["rules"] = []
+        _LEARNED["mt"] = mt
+    return _LEARNED["rules"]
+
+
+def learned_gate(s):
+    """Only tightens (can block a setup, never loosens a rule). Unknown rule ids are ignored."""
+    for r in learned_rules():
+        k = r.get("id")
+        try:
+            if k == "min_score" and s["score"] < float(r["value"]):
+                return f"learned rule: score {s['score']:.1f} < {r['value']}"
+            if k == "require_pt" and not (s["pts"].get(r["key"], 0) > 0):
+                return f"learned rule: needs the {r['key']} point"
+            if k == "min_net_rr" and s["net_rr"] < float(r["value"]):
+                return f"learned rule: net R:R {s['net_rr']:.2f} < {r['value']}"
+            if k == "min_stop_pct" and s["stop_pct"] < float(r["value"]):
+                return f"learned rule: stop {s['stop_pct']*100:.2f}% < {float(r['value'])*100:.1f}%"
+            if k == "side_min_score" and s["side"] == r["side"] and s["score"] < float(r["value"]):
+                return f"learned rule: {s['side'].lower()} needs score {r['value']}+"
+            if k == "side_off" and s["side"] == r["side"]:
+                return f"learned rule: {s['side'].lower()}s are off"
+            if k == "rsi_band" and ((s["side"] == "LONG" and s["rsi"] > float(r["long_max"])) or (s["side"] == "SHORT" and s["rsi"] < float(r["short_min"]))):
+                return f"learned rule: RSI {s['rsi']:.0f} outside the learned band"
+        except (KeyError, TypeError, ValueError):
+            continue
+    return None
+
+
+def learned_exits(s):
+    """Exit-target rule promoted by research.py (walk-forward + 3 splits + neighbouring params, after fees).
+    Entries are unchanged (the net R:R filter above still uses CFG tp1_r/tp2_r); only where TP1/TP2 sit moves."""
+    for r in learned_rules():
+        if r.get("id") != "exit_targets":
+            continue
+        try:
+            a, b = float(r["tp1_r"]), float(r["tp2_r"])
+            if not (1.0 <= a <= 3.0 and a < b <= 6.0):
+                continue
+            d = 1 if s["side"] == "LONG" else -1
+            R = abs(s["entry"] - s["sl"])
+            s["tp1"], s["tp2"] = s["entry"] + d * a * R, s["entry"] + d * b * R
+            s["exit_rule"] = f"learned exits {a:g}R/{b:g}R"
+        except (KeyError, TypeError, ValueError):
+            continue
+    return s
 
 
 # ----------------------------------------------------------------------------- state

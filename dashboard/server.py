@@ -31,6 +31,7 @@ import threading
 import time
 import urllib.request
 from datetime import datetime
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -751,7 +752,7 @@ def config_state():
 
 def build_state():
     return cached("state", 1.5, lambda: {
-        "ts": time.time(), "ui_v": int((HERE / "index.html").stat().st_mtime), "model": model_state(), "trading": trading_state(), "pipeline": pipeline_state(),
+        "ts": time.time(), "ui_v": int((HERE / "index.html").stat().st_mtime), "model": cached("model", 15, model_state), "trading": trading_state(), "pipeline": pipeline_state(),
         "config": config_state(), "feed": decisions(50)})
 
 
@@ -872,6 +873,8 @@ class H(BaseHTTPRequestHandler):
         try:
             if u.path in ("/", "/index.html"):
                 return self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+            if u.path in ("/overview", "/overview.html"):  # read-only all-in-one view (overview.html)
+                return self._send(200, (HERE / "overview.html").read_bytes(), "text/html; charset=utf-8")
             if u.path == "/api/state":
                 return self._send(200, build_state())
             if u.path == "/api/stream":
