@@ -4,7 +4,7 @@
 >
 > **Paper trading only.** Nothing here places real orders, holds keys or touches real money. It is **not financial advice** and the strategies are **not proven profitable**. Do not use it to trade real funds.
 
-A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬100 ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬1,000" paper challenge, and grew into:
+A small research lab for crypto perpetual-futures **paper trading** on [Hyperliquid](https://hyperliquid.xyz) market data (public, read-only API, no account or API key needed). It started as a way to see how a local LLM agent would do in a "€100 → €1,000" paper challenge, and grew into:
 
 | Piece | File | What it does |
 |---|---|---|
@@ -13,6 +13,23 @@ A small research lab for crypto perpetual-futures **paper trading** on [Hyperliq
 | Scanner | `fast_scanner.py` | Optional: pulls public Hyperliquid leaderboard / fills to flag "elite wallet" confluence (a small score bonus). |
 | Backtest | `backtest.py` | Replays the engine's exact rules on historical candles and compares variants. |
 | Dashboard | `dashboard/` | Local, dark-mode web control panel: both accounts side by side, open positions with a live chart and a plain-language "why taken / why held", decision feed, equity curve, logs. Phone-friendly. |
+
+### Newer experiments (December 2026)
+
+| Piece | File | What it does |
+|---|---|---|
+| Patient account | `patient_account.py` | The engine's signals, but it waits for a better price and only trades with Bitcoin's 50-day trend. |
+| Sprint account | `sprint_account.py` | The same with far more risk, up to 10x leverage, in a 14-day race. It is built to show how often that goes broke. |
+| Fast account | `fast_account.py` | The engine's entries with exits that read the chart. |
+| Slow Bitcoin accounts | `btc50_account.py`, `btc50s_account.py` | Hold Bitcoin only above its 50-day average. |
+| Learning loop | `learn_loop.py` | Once a day, tests at most one stricter rule on unseen candles before the engine may use it. |
+| Day trader | `stocks/day.py` | Many short paper trades with leverage on 140 US stocks, or on 40 coins with `--crypto`. Eight traders share one memory and the weakest gets replaced. |
+| Slow stock trader | `stocks/engine.py` | Daily plan for shares, no leverage. |
+| Ideas, news and charts | `stocks/skills.py`, `news.py`, `charts.py`, `coach.py`, `brain.py` | Optional: a local model on `127.0.0.1:8080` judges headlines and reads charts. |
+| Watchdog | `watch.py` | Reads every account, changes nothing, and reports numbers that can't be right. |
+
+None of these has shown that it makes money. Put a file called `STOP` in `stocks/` to pause new trades there. `charts.py` also needs `pillow`.
+Tests: run `test_patient.py`, `test_sprint.py`, `test_watch.py`, `stocks/test_day.py` and `stocks/test_stocks.py`.
 
 ## Quick start
 
@@ -54,7 +71,7 @@ Every evaluation (including every "no") is logged with a reason code and the num
 
 ## Honest results so far
 
-- **There are no live results worth quoting.** Only a couple of paper trades have run; none had closed when this was written.
+- **There are no live results worth quoting.** The accounts have run for days, not months, and all of it is pretend money.
 - **Backtest (50 days, 20 coins, 15m candles, fees included):**
   - the original rules had **no edge** (about -0.02R per trade, profit factor 0.96);
   - adding the 4H-trend and BTC-4H filters gave about **+0.10R per trade, profit factor ~1.2**, positive in both halves of the period;

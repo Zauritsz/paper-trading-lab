@@ -28,3 +28,16 @@ __pycache__/
 *.key
 *.pem
 panel_history.jsonl
+
+# state of the newer accounts
+*_account/
+learning/
+learned_rules.json
+race.json
+trade_watch.json
+pylib/
+stocks/*.json
+stocks/cache/
+stocks/charts/
+stocks/STOP
+*.lock
