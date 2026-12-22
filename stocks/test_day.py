@@ -15,6 +15,7 @@ g0 = random.Random(3)
 for _ in range(300):  # no skill may look ahead or break, whatever numbers the coach picks inside the limits
     c = [100.0]; [c.append(c[-1] * (1 + g0.gauss(0, .003))) for _ in range(g0.randint(1, 380))]; n = g0.choice(list(K.SKILLS)); p = {k: g0.uniform(l, h) for k, (_, l, h) in K.SKILLS[n][2].items()}; q = K.valid(n, p); assert q; assert K.SKILLS[n][0](c, dict(spy=c[:], prev=c[0] * .98, left=50, tone=1), q) in (-1, 0, 1)
 assert K.valid("breakout", {"minutes": 45})["edge"] == .0005 and not any(K.valid(*a) for a in (("breakout", {"minutes": 999}), ("breakout", {"size": 5}), ("x", {}), ("breakout", {"minutes": "45"}), ("breakout", {"minutes": True})))
+real_edge = d.edge; d.edge = lambda mem, k: "yes"  # the tests below are about everything else; the proof a kind of trade needs is tested at the end
 s, m = d.fresh(), {}; assert d.step(s, m, mk(40, now, AAA=up), now, log=log); p = s["positions"]["AAA"]; assert len(s["ideas"]) == 3 and abs(p["size"] - 8) < 1e-9 and p["side"] == 1 and s["equity"] < 100
 d.step(s, m, mk(40, now + 30, AAA=up), now + 30, log=log); assert len(s["ideas"]) == 3 and len(s["positions"]) == 1, "the same idea twice"
 q = now + 60; e0 = s["balance"]; d.step(s, m, mk(40, q, AAA=flat + [102.0]), q, log=log); assert L[-1]["why"] == "target" and abs(L[-1]["pnl"] - 8 * (1.012 * .9995 / 1.0005 - 1)) < 1e-3 and abs(s["balance"] - e0 - L[-1]["pnl"]) < 1e-3 and s["followed"] == 3 and sum(b[0] for k in m.values() for b in k.values()) == 3
@@ -78,11 +79,12 @@ R0, DAY = d.RACE0, 86400; assert d.race(R0 - 9)[2] == 100 and abs(d.race(R0 + 7 
 gk = {f"breakout, with the market, {h} min": B(.0005, 5, 30, .004) for h in (5, 20, 60)}; assert d.verdict(gk, "breakout, with the market, 5 min")[0] == "good"; sh = (R0 // DAY + 3) * DAY + 60000
 def at(t, c): return {k: dict(t=[t - 60 * (len(v) - 1 - i) for i in range(len(v))], c=v, start=t - 9000, end=t + 9000) for k, v in dict(SPY=[100 + i * .01 for i in range(40)], AAA=c).items()}
 def size(eq, mem): s = d.fresh(); s["balance"] = s["equity"] = eq; d.step(s, mem, at(sh, up), sh); return s["positions"]["AAA"]["size"] / eq, s["behind"], s["team"]["explorer"]["positions"]["AAA"]["size"]
-d.LEV_MAX = 40.0; a0, a1 = size(1000.0, gk), size(100.0, gk); assert not a0[1] and a1[1] and abs(a0[0] - .2) < .01 and abs(a1[0] - 1) < .01 and a1[2] <= 8.01, (a0, a1)
+d.LEV_MAX = 40.0; a0, a1 = size(1000.0, gk), size(100.0, gk); assert not a0[1] and a1[1] and abs(a0[0] - .2) < .01 and abs(a1[0] - .2) < .01 and a1[2] <= 8.01, (a0, a1)  # behind, but not proven: no extra
+pk = {k: B(.002, 5, 30, .004) for k in gk}; b0, b1 = size(1000.0, pk), size(100.0, pk); assert d.verdict(pk, "breakout, with the market, 5 min")[0] == "proven" and b1[0] > b0[0] * 1.5, (b0, b1)
 assert abs(size(100.0, {})[0] - .08) < .001, "being behind must not raise bets on unproven trades"; d.LEV_MAX = 5.0
 s = d.fresh(); J = []; d.step(s, gk, at(sh, up), sh, log=lambda **k: J.append(k)); s["balance"] = 250.0; e2 = sh + 14 * DAY; d.step(s, gk, at(e2, flat), e2, log=lambda **k: J.append(k)); assert s["race"] == 2 and s["races"][0]["left"] > 240 and not s.get("runs") and s["balance"] == 100 and s["added"] < -140 and s["team"]["runner"]["race"] == 2
 # plans and evolution
-c = lambda kind, state="trying", e=.1, n=50, warned=False, style="": ((state, 0, 0, 2), e, n, warned, dict(kind=kind), style); wm, am = "breakout, with the market, 5 min", "snap back v3, against the market, 5 min"
+c = lambda kind, state="trying", e=.1, n=50, warned=False, style="": ((state, 0, 0, 2), e, n, warned, dict(kind=kind), style, "yes"); wm, am = "breakout, with the market, 5 min", "snap back v3, against the market, 5 min"
 assert d.allowed(TEAM["follower"], c(wm)) and not d.allowed(TEAM["follower"], c(am)) and d.allowed(TEAM["reverser"], c(am)) and not d.allowed(TEAM["reverser"], c(wm)) and d.allowed(TEAM["picky"], c(wm)) and not d.allowed(TEAM["picky"], c(wm, n=10)) and not d.allowed(TEAM["picky"], c(wm, e=-.1))
 assert not any(d.allowed(p, c(wm, "stopped")) for p in TEAM.values()) and [w for w in TEAM if d.allowed(TEAM[w], c(wm, warned=True))] == ["explorer"]
 g = random.Random(5)
@@ -101,4 +103,33 @@ Q["picky"]["plan_sum"] = -60.0; n0 = len(s["evolution"]); d.step(s, m, at(sh + 6
 coin.UNI = [f"C{i}" for i in range(40)]; ms = {x: 1.0 for x in coin.UNI}; N = []; o = coin.merge({}, ms, Z, Z + 6000, lambda x, a: N.append(x) or [(Z + 60 * i, 1.0) for i in range(100)]); assert 22 <= len(N) <= 26 and len(o) == len(N); o2 = coin.merge(o, ms, Z, Z + 6030, lambda x, a: N.append(x) or [(Z + 60 * i, 1.0) for i in range(100)]); assert len(o2) == 40
 def boom(x, a): raise OSError("429")
 kp = {}; o3 = coin.merge({"C1": dict(t=[Z], c=[2.0])}, ms, Z, Z + 6000, boom, kp); assert o3 == {} and list(kp) == ["C1"]; d.CRYPTO = True; assert d.cost(5, .001) == .001; d.CRYPTO = False; assert d.cost(5, .001) == .002
+# proof before money
+d.edge = real_edge; E = lambda r, n, b: d.edge({"k": B(r, n, b)}, "k")
+assert d.edge({}, "k") == "no" and E(.002, 5, 10) == "yes" and E(.002, 5, 3) == "maybe" and E(.002, 2, 3) == "no" and E(-.001, 10, 10) == "no" and E(.0002, 20, 10) == "maybe" and E(.01, 50, 2) == "no"
+d.COST, d.UNI, d.REF, d.LEV_MAX, d.CRYPTO, d.TEAM, d.STYLES = .0005, ["AAA"], "SPY", 5.0, False, TEAM, STYLES; kk = "breakout, with the market, 20 min"
+s, m = d.fresh(), {}; d.step(s, m, at(sh, up), sh); assert len(s["ideas"]) == 7 and [w for w, a in [("steady", s), *s["team"].items()] if a["positions"]] == ["explorer"], "unknown kinds are followed, only the explorer pays"
+s = d.fresh(); d.step(s, {kk: B(.003, 5, 3)}, at(sh, up), sh); assert abs(s["positions"]["AAA"]["size"] - 2) < .01 and s["positions"]["AAA"]["kind"] == kk, "a promising kind gets a small test trade"
+s = d.fresh(); d.step(s, {kk: B(.003, 5, 8)}, at(sh, up), sh); assert s["positions"]["AAA"]["size"] > 7.9, "a kind that earned it gets real size"
+s = d.fresh(); d.step(s, {}, at(sh, [1.0] * 40 + [1.01]), sh); assert not s["ideas"] and not s["team"]["explorer"]["positions"], "a 1 dollar share costs more than it can win"
+# a file another program is reading must not lose a round
+real, tries = os.replace, []
+def busy(a, b):
+    tries.append(1)
+    if len(tries) < 4: raise PermissionError("in use")
+    return real(a, b)
+os.replace = busy; f = d.H / "busy.json"; d.write(f, [7]); assert d.read(f, 0) == [7] and len(tries) == 4
+def never(a, b): raise PermissionError("in use")
+os.replace = never; sleep, d.time.sleep = d.time.sleep, lambda x: None
+try: d.write(f, [8]); raise SystemExit("a save that failed must be reported")
+except PermissionError: pass
+os.replace, d.time.sleep = real, sleep; assert d.read(f, 0) == [7]
+# when the account cannot be saved, the journal may not know about the round either
+d.step = _st; d.UNI = ["AAA"]; s = d.fresh(); d.step(s, {}, at(sh, up), sh); d.write(d.F, s); d.JR.write_text("", encoding="utf-8"); clock, d.time.time = d.time.time, lambda: sh + 60; pp, d.prices = d.prices, lambda: at(sh + 60, flat + [98.0]); ww = d.write
+def full(p, x):
+    if p == d.F: raise PermissionError("in use")
+    ww(p, x)
+d.write = full
+try: d.tick(); raise SystemExit("must fail")
+except PermissionError: pass
+assert d.JR.read_text(encoding="utf-8") == ""; d.write = ww; d.tick(); J = [d.json.loads(l) for l in d.JR.read_text(encoding="utf-8").splitlines()]; assert len(J) == 1 and J[0]["who"] == "explorer" and abs(d.read(d.F, 0)["team"]["explorer"]["balance"] - 100 - J[0]["pnl"]) < .001; d.time.time, d.prices = clock, pp
 print("ALL TESTS PASSED")

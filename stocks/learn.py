@@ -11,7 +11,7 @@ day = lambda t: time.strftime("%Y-%m-%d", time.gmtime(t))
 def read(p, d):
     try: return json.loads(p.read_text(encoding="utf-8"))
     except FileNotFoundError: return d
-def write(p, x): t = p.with_suffix(".tmp"); t.write_text(json.dumps(x), encoding="utf-8"); os.replace(t, p)
+def write(p, x): t = p.with_suffix(".tmp"); t.write_text(json.dumps(x), encoding="utf-8"); data.swap(t, p)
 memory = lambda: read(MEM, {}); book = lambda: read(SH, {"open": {}, "new": {}, "closed": 0, "seen": {}})
 def weekdays(a, b):
     """Trading days from date a to date b (holidays count as days, which only shortens a trade)."""

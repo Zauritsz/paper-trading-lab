@@ -93,5 +93,5 @@ def main():
             with open(LOG, "a", encoding="utf-8") as g: g.write(json.dumps(r) + "\n")
         except Exception as e: err = f"{x}: {str(e)[:120]}"; o and res.append(o)
         print(x, res[-1].get("trend") if res else None, res[-1].get("misread") if res else None, flush=True)
-    t = OUT.with_suffix(".tmp"); t.write_text(json.dumps(dict(ts=int(now), model=bool(up), read=read, error=err, scores=score(now), views=res)), encoding="utf-8"); os.replace(t, OUT); (err and not read) and sys.exit("no chart could be read: " + err); print(f"charts finished: {read} read, model {'on' if up else 'off'}", err or "")
+    t = OUT.with_suffix(".tmp"); t.write_text(json.dumps(dict(ts=int(now), model=bool(up), read=read, error=err, scores=score(now), views=res)), encoding="utf-8"); data.swap(t, OUT); (err and not read) and sys.exit("no chart could be read: " + err); print(f"charts finished: {read} read, model {'on' if up else 'off'}", err or "")
 if __name__ == "__main__": main()

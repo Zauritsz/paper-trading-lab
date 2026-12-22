@@ -58,7 +58,7 @@ def tick():
         N["stocks"][s] = dict(j, ts=int(time.time()), newest=max(x["ts"] for x in a), headlines=[dict(title=x["title"], ts=x["ts"], url=x["url"] if x["url"].startswith("https://") else "") for x in a[:3]]); done += 1; rows.append(dict(t=int(time.time()), sym=s, tone=j["tone"], why=j["why"], titles=[x["title"] for x in a]))
     ok = len(fails) < len(UNI) / 2 and (done or bad == 0)
     if ok: N["ts"] = int(time.time())
-    N.update(left=max(0, len(todo) - done), failed=fails[:10], with_news=sum(bool(a) for a in A.values()), unreadable=bad); t = F.with_suffix(".tmp"); t.write_text(json.dumps(N), encoding="utf-8"); os.replace(t, F)
+    N.update(left=max(0, len(todo) - done), failed=fails[:10], with_news=sum(bool(a) for a in A.values()), unreadable=bad); t = F.with_suffix(".tmp"); t.write_text(json.dumps(N), encoding="utf-8"); data.swap(t, F)
     with open(LOG, "a", encoding="utf-8") as f: f.writelines(json.dumps(r) + "\n" for r in rows)
     c = [s for s in N["stocks"] if tone(s, N=N)]; print(f"{len(A)} stocks checked, {N['with_news']} with news from the last {limit // 3600} hours, {done} judged now, {N['left']} left, {bad} unreadable answers, {len(fails)} sources failed, {time.time() - t0:.0f} s")
     print("good:", [s for s in c if N["stocks"][s]["tone"] > 0], "bad:", [s for s in c if N["stocks"][s]["tone"] < 0], "market:", (N.get("market") or {}).get("tone"), (N.get("market") or {}).get("why")); return ok

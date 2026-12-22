@@ -16,7 +16,7 @@ def load():
             if k not in s["accounts"]: s["accounts"][k] = dict(fresh(), since=int(time.time())); s["planned"] = None  # a new account needs a plan today
         return s
     return dict(since=int(time.time()), spy0=None, planned=None, market={}, accounts={k: fresh() for k in strategy.RULES}, curve=[], notes=[])
-def save(s): t = F.with_suffix(".tmp"); t.write_text(json.dumps(s), encoding="utf-8"); os.replace(t, F)
+def save(s): t = F.with_suffix(".tmp"); t.write_text(json.dumps(s), encoding="utf-8"); data.swap(t, F)
 def log(**r):
     with open(J, "a", encoding="utf-8") as f: f.write(json.dumps(r) + "\n")
 def finished(bars, live, now):

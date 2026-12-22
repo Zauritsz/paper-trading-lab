@@ -27,5 +27,5 @@ def prices():
     def fill(x, since): return [(k["t"] / 1000, float(k["c"])) for k in ask({"type": "candleSnapshot", "req": {"coin": x, "interval": "1m", "startTime": int(since * 1000), "endTime": int(now * 1000)}})]
     try: old = json.loads(F.read_text(encoding="utf-8"))
     except (OSError, ValueError): old = {}
-    keep = {}; out = merge(old, mids, start, now, fill, keep); t = F.with_suffix(".tmp"); t.write_text(json.dumps({**keep, **out}), encoding="utf-8"); os.replace(t, F)
+    keep = {}; out = merge(old, mids, start, now, fill, keep); t = F.with_suffix(".tmp"); t.write_text(json.dumps({**keep, **out}), encoding="utf-8"); data.swap(t, F)
     return {x: dict(v, start=start, end=start + 86400, prev=None, lev=lev[x], cost=cost[x]) for x, v in out.items()}

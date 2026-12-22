@@ -11,6 +11,13 @@ ETFS = "SPY QQQ IWM EFA EEM TLT IEF GLD XLK XLF XLE XLV XLI XLY XLP XLU XLB".spl
 OLD = ("AAPL ABT AEP AMGN AMZN AXP BA BAC BAX BMY C CAT CL CMCSA COF COP COST CPB CSCO CVS CVX DD DIS DVN EMR ETR EXC F FDX GD GE GILD GOOGL GS HAL HD HON HPQ IBM INTC "
        "JNJ JPM KO LMT LOW MCD MDT MET MMM MO MRK MS MSFT NKE NOV NSC ORCL OXY PEP PFE PG QCOM RF RTX SLB SO SPG T TGT TXN UNH UPS USB VZ WFC WMB WMT WY XOM XRX").split()
 NEW = "NVDA META TSLA AVGO AMD NFLX LLY V MA CRM".split()  # added for live trading only
+def swap(t, p, tries=40):
+    """Windows refuses to replace a file while another program reads it. That lasts a moment, so wait for it: a lost save means the next round does the same trades again."""
+    for i in range(tries):
+        try: return os.replace(t, p)
+        except PermissionError:
+            if i == tries - 1: raise
+            time.sleep(.1)
 def get(url, timeout=20, tries=3):
     for i in range(tries):
         try:

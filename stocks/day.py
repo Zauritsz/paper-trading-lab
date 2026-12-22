@@ -1,6 +1,6 @@
 """The day trader: many short paper trades with leverage, buying and shorting, to learn fast. Paper only, pretend money, no orders to anyone.
 Twice a minute it reads fresh prices of 140 US stocks and uses its skills (skills.py) to look for ideas. Every idea is followed seven times, with different exits, whether the account takes it or not, and every result teaches it. It starts knowing nothing and uses no price history from before today's session.
-Eight traders use one memory. Four fixed ones: steady (5 to 60 minutes), quick (tight stop, 5 or 20 minutes), runner (wide stop, 1 to 3 hours) and explorer (takes the kinds of trades it knows least). Four more start as follower, reverser, picky and bold, and evolve: every four hours the weakest gets a changed copy of the best plan. brain.py adds what the other market has learned. Each picks its own leverage: 2x while it is trying, and for kinds of trades whose results are clearly above zero as much as their results justify (half of what the Kelly rule says, counted from the cautious end of the average), up to the market's maximum: 5x on stocks (the EU limit for private CFD traders), on crypto what the exchange allows per coin, 3x to 40x. It has no loss limit (the owner's wish, for testing): under 1 euro it is broke and starts a new run with 100 euro, and it keeps everything it has learned. Every trader races from 100 to 1000 euro in 14 days; who is behind the plan bets more on kinds of trades with a positive average, never on losing ones. If half of the margin is gone everything is closed, as at a real broker. All is closed 10 minutes before the session ends (stocks: market close, crypto: midnight UTC).
+Eight traders use one memory. Four fixed ones: steady (5 to 60 minutes), quick (tight stop, 5 or 20 minutes), runner (wide stop, 1 to 3 hours) and explorer (takes the kinds of trades it knows least). Four more start as follower, reverser, picky and bold, and evolve: every four hours the weakest gets a changed copy of the best plan. brain.py adds what the other market has learned. Each picks its own leverage: 2x while it is trying, and for kinds of trades whose results are clearly above zero as much as their results justify (half of what the Kelly rule says, counted from the cautious end of the average), up to the market's maximum: 5x on stocks (the EU limit for private CFD traders), on crypto what the exchange allows per coin, 3x to 40x. It has no loss limit (the owner's wish, for testing): under 1 euro it is broke and starts a new run with 100 euro, and it keeps everything it has learned. Every trader races from 100 to 1000 euro in 14 days; who is behind the plan bets more on kinds of trades that are clearly above zero, never on others. Only the explorer pays to try unknown kinds; the others wait until the followed ideas show a profit after costs (edge below). If half of the margin is gone everything is closed, as at a real broker. All is closed 10 minutes before the session ends (stocks: market close, crypto: midnight UTC).
   day.py            rounds 30 seconds apart for about a minute and a half (started by Hermes every one to two minutes)
   day.py --report   the account in words
   --crypto          the same trader on 40 coins, day and night, with its own account and its own memory"""
@@ -16,6 +16,8 @@ FRESH, PAUSE = 180, 600; STYLES = {"": (.006, .012, (5, 20, 60)), " tight stop":
 TEAM = {"steady": dict(style=""), "quick": dict(style=" tight stop"), "runner": dict(style=" wide stop"), "explorer": dict(explore=True), "follower": dict(skills="follow", side="with"), "reverser": dict(skills="reverse"), "picky": dict(proof=30), "bold": dict(size=.2, lev=4.0)}
 FIXED = ("steady", "quick", "runner", "explorer"); REVERSE = ("snap back", "gap closing", "catching up"); PLAN_TRADES = 40
 START, GOAL = 100.0, 1000.0
+COSTLY = .3  # an idea whose costs, in and out, are more than this part of its target is left alone: it can hardly win. A share of 1 dollar costs 2% per trade, more than the whole target.
+EDGE_N, EDGE_BLOCKS, EDGE = 30, 4, .0005; TEST_N, TEST_BLOCKS, TEST_SIZE = 15, 3, .02  # real size needs 30 results in 4 quarters of an hour and 0.05% left after costs; a positive start gets a small test trade
 SIZE, LEV, LEV_MAX, BROKE = .08, 2.0, 5.0, 1.0; ENOUGH, BLOCKS, KEEP = 40, 10, 400
 MORE = "PLTR UBER SHOP COIN HOOD MU MRVL SMCI ARM SNOW CRWD PANW NET DDOG ABNB DASH RBLX SPOT MELI SE BABA PDD TSM ASML DELL ANET NOW INTU ADSK LRCX KLAC AMAT ON MSTR CCL DAL UAL MAR BKNG CMG LULU PINS AFRM RKLB VRT GEV CEG VST FCX NEM".split()  # lively and liquid; no company news is read for these
 UNI, REF, CRYPTO = data.OLD + data.NEW + MORE, "SPY", False
@@ -26,7 +28,7 @@ day = lambda t: time.strftime("%Y-%m-%d", time.gmtime(t))
 def read(p, d):
     try: return json.loads(p.read_text(encoding="utf-8"))
     except FileNotFoundError: return d
-def write(p, x): t = p.with_suffix(".tmp"); t.write_text(json.dumps(x), encoding="utf-8"); os.replace(t, p)
+def write(p, x): t = p.with_suffix(".tmp"); t.write_text(json.dumps(x), encoding="utf-8"); data.swap(t, p)
 def fresh(): return dict(since=None, balance=START, equity=START, peak=START, day=None, day_start=START, stopped=None, positions={}, ideas={}, last={}, trades=0, won=0, today=0, followed=0, curve=[], ts=0)
 def prices():
     """symbol -> {t: [times], c: [closes], start, end}. Minute prices of today, eight questions for 141 symbols."""
@@ -49,6 +51,9 @@ def verdict(mem, k):
     elif low <= 0: s = "good"
     else: s, lev = "proven", max(LEV, min(LEV_MAX, .5 * low / max(var, 1e-7)))
     return s, 100 * avg, n, lev
+def edge(mem, k):
+    """"yes": this kind of trade has earned real size. "maybe": a positive start, small test trades. "no": unknown or losing; every idea is followed anyway, so learning costs nothing."""
+    B = list(mem.get(k, {}).values()); n = sum(b[0] for b in B); low = sum(b[1] for b in B) / (n + ENOUGH); return "yes" if n >= EDGE_N and len(B) >= EDGE_BLOCKS and low > EDGE else "maybe" if n >= TEST_N and len(B) >= TEST_BLOCKS and low > 0 else "no"
 def leave(p, px, now, end):
     g = p["side"] * (px / p["entry"] - 1); return "stop" if g <= -p.get("stop", .006) else "target" if g >= p.get("target", .012) else "time is up" if now - p["opened"] >= p["hold"] * 60 else "market closes soon" if now >= end - 600 else None
 def cost(px, own=None): return own or COST if CRYPTO else max(COST, .01 / px)  # a cheap stock costs at least a cent each way
@@ -70,9 +75,10 @@ def race(now):
     n = max(0, int((now - RACE0) // (RACE_DAYS * 86400))); d = max(0.0, (now - RACE0) / 86400 - n * RACE_DAYS); return n + 1, d, START * (GOAL / START) ** (d / RACE_DAYS)
 def account(): return {k: v for k, v in fresh().items() if k not in ("ideas", "last", "followed")}
 def allowed(plan, c):
-    """Does this way of trading an idea fit the plan? c = (verdict, expected %, evidence, warned, order, style)"""
-    (state, _, _, _), e, n, warned, o, style = c; name, side, _ = o["kind"].rsplit(", ", 2); back = name.startswith(REVERSE)
+    """Does this way of trading an idea fit the plan? c = (verdict, expected %, evidence, warned, order, style, edge)"""
+    (state, _, _, _), e, n, warned, o, style, has = c; name, side, _ = o["kind"].rsplit(", ", 2); back = name.startswith(REVERSE)
     if state == "stopped" or plan.get("explore"): return state != "stopped"
+    if has == "no": return False
     return not (state == "trying" and warned) and plan.get("style") in (None, style) and (not plan.get("side") or side.startswith(plan["side"])) and (not plan.get("skills") or back == (plan["skills"] == "reverse")) and (not plan.get("proof") or n >= plan["proof"] and e > 0)
 def about(plan):
     if plan.get("explore"): return "tries what the brain knows least"
@@ -118,19 +124,19 @@ def trade(a, who, new, P, px, now, end, log, halt):
     n, _, pace = race(now)
     if a.setdefault("race", n) != n: restart(a, now, close, "the 14 days are over", "races"); a["race"] = n; value()
     a["behind"] = a["equity"] < .98 * pace
-    plan = a["plan"]; a["about"] = about(plan); want, explore = [], bool(plan.get("explore")); size0, lev0 = plan.get("size", SIZE), plan.get("lev", LEV)
+    plan = a["plan"]; a["about"] = about(plan) + ("" if plan.get("explore") else ", waits for proof"); want, explore = [], bool(plan.get("explore")); size0, lev0 = plan.get("size", SIZE), plan.get("lev", LEV)
     for choices in new:
         C = [c for c in choices if allowed(plan, c)]
         if C and explore: c = min(C, key=lambda c: c[2]); want.append((c[2], c))
         elif C: key = lambda c: (c[0][0] == "proven", c[1], -c[2]); c = max(C, key=key); want.append((key(c), c))
     gross = sum(p["size"] for p in a["positions"].values())
     for _, c in sorted(want, key=lambda b: b[0], reverse=not explore) if not halt else []:
-        (state, _, _, lev), o = c[0], c[4]
+        (state, _, _, lev), o = c[0], c[4]; test = c[6] == "maybe" and not explore
         if explore: state, lev = "trying", LEV
         elif state == "trying": lev = min(lev0, LEV_MAX)
-        elif a["behind"] and state == "good": lev = min(10.0, .75 * LEV_MAX)  # behind the plan: dare more, but only where the results are positive
-        elif a["behind"] and state == "proven": lev = min(LEV_MAX, 2 * lev)
+        elif a["behind"] and state == "proven": lev = min(LEV_MAX, 2 * lev)  # behind the plan: dare more, but only where the results are clearly above zero
         size = min((size0 if state == "trying" else max(size0, lev / 10)) * a["equity"], lev * a["equity"] - gross, (a["equity"] - margin()) * top(o["sym"]))
+        if test: size = min(size, TEST_SIZE * a["equity"])
         if o["sym"] in a["positions"] or size < .02: continue
         a["positions"][o["sym"]] = dict(o, size=size, mark=o["entry"], state=state, lev=top(o["sym"])); gross += size
     value(); a["leverage"] = round(sum(p["size"] for p in a["positions"].values()) / max(a["equity"], .01), 2)
@@ -159,25 +165,29 @@ def step(s, mem, P, now, tone=lambda x: 0, log=lambda **k: None, halt=False, V=N
                 if now - s["last"].get(f"{name}|{x}", 0) < (3600 if name.startswith("news") else PAUSE): continue
                 s["last"][f"{name}|{x}"] = int(now); L = []; new.append(L)
                 for style, (stop, target, holds) in STYLES.items():
+                    if 2 * cost(px[x], P[x].get("cost")) > COSTLY * target: continue
                     for h in holds:
                         if h * 30 > end - 600 - now: continue  # less than half of its time is left today
                         k = f"{name}, {'with' if d * market > 0 else 'against'} the market, {h} min{style}"; o = dict(sym=x, side=d, entry=px[x], opened=int(now), hold=h, kind=k, stop=stop, target=target, cost=cost(px[x], P[x].get("cost"))); s["ideas"][f"{name}|{x}|{h}{style}|{int(now)}"] = o
-                        if k not in seen: v = verdict(mem, k); n, e, warned = hint(k); seen[k] = v, (v[1] * v[2] + e * n) / (v[2] + n + ENOUGH), v[2] + n, warned
-                        L.append((*seen[k], o, style))
+                        if k not in seen: v = verdict(mem, k); n, e, warned = hint(k); seen[k] = v, (v[1] * v[2] + e * n) / (v[2] + n + ENOUGH), v[2] + n, warned, edge(mem, k)
+                        L.append((*seen[k][:4], o, style, seen[k][4]))
     if better: s["evolved"] = int(now); evolve(s, now, lambda w: closer(T[w], w, P, px, now, log), random)
     for w, a in team: trade(a, w, new, P, px, now, end, log, halt)
     s["ts"] = int(now); s["market_open"] = True; return True
 def table(mem): return sorted([dict(kind=k, state=v[0], avg_pct=round(v[1], 3), n=v[2], lev=round(v[3], 1), won=sum(b[2] for b in mem[k].values())) for k in mem for v in [verdict(mem, k)]], key=lambda r: -r["avg_pct"])
 def tick():
     s, mem, N = read(F, None) or fresh(), read(MEM, {}), None if CRYPTO else news.read()
+    lines = []
     def log(**r):
         D = s.setdefault("days", {}).setdefault(day(r["t"]), [0, 0.0, 0]); D[0] += 1; D[1] = round(D[1] + r["pct"], 4); D[2] += r["pnl"] > 0  # the learning curve: trades, sum of %, won
-        with open(JR, "a", encoding="utf-8") as f: f.write(json.dumps(r) + "\n")
+        lines.append(json.dumps(r) + "\n")
     def tone(x): t = None if CRYPTO else news.tone(x, N=N); return t["tone"] if t else 0
     now = time.time(); P = prices(); now = time.time(); market = "crypto" if CRYPTO else "stocks"; ok = step(s, mem, P, now, tone, log, any(p.exists() for p in STOPS), skills.versions(), brain.hints(market, mem, brain.read(brain.MEM[brain.other(market)], {})))
     if not ok: s["market_open"] = False; s["ts"] = int(now)
-    else: write(MEM, mem)
-    s["kinds"] = table(mem); s["skills"] = [dict(v, text=skills.SKILLS[v["skill"]][1]) for v in skills.versions()]; write(F, s)
+    s["kinds"] = table(mem); s["skills"] = [dict(v, text=skills.SKILLS[v["skill"]][1]) for v in skills.versions()]; write(F, s)  # the account first: when this fails nothing has been written and the next round starts from the same point
+    if ok: write(MEM, mem)
+    if lines:
+        with open(JR, "a", encoding="utf-8") as f: f.write("".join(lines))
     if CRYPTO: write(brain.F, brain.summary(now))  # this one runs day and night
     return s
 def report(s=None):
