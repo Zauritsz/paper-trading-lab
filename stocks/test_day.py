@@ -23,7 +23,7 @@ s, m = d.fresh(), {}; d.step(s, m, mk(40, now, BBB=flat + [99.8]), now, log=log)
 s, m = d.fresh(), {}; assert not d.step(s, m, mk(40, now - 600, AAA=up), now) and not d.step(s, m, mk(40, END + 5, AAA=up), END + 5) and not s["positions"], "old prices or closed market"
 d.step(s, m, mk(40, now, AAA=up), now, halt=True); assert s["ideas"] and not s["positions"], "the emergency stop must hold it"
 s, m = d.fresh(), {}; d.step(s, m, mk(40, now, AAA=up), now, log=log); d.step(s, m, mk(40, END - 590, AAA=up), END - 590, log=log); assert not s["positions"] and not s["ideas"] and L[-1]["why"] in ("time is up", "market closes soon")
-B = lambda r, n, b, j=0: {str(i): [n, n * (r + (j if i % 2 else -j)), n] for i in range(b)}; V = lambda *a: d.verdict({"k": B(*a)}, "k"); v = lambda *a: V(*a)[0]
+B = lambda r, n, b, j=0: {str(24 * i): [n, n * (r + (j if i % 2 else -j)), n] for i in range(b)}; V = lambda *a: d.verdict({"k": B(*a)}, "k"); v = lambda *a: V(*a)[0]
 assert v(-.001, 3, 12) == "trying" and v(-.001, 5, 12) == "stopped" and v(-.001, 50, 3) == "trying" and v(.0001, 5, 70, .05) == "good" and V(.0001, 5, 70, .05)[3] == 2 and v(.002, 5, 12, .002) == "proven" and V(.002, 5, 12, .002)[3] == 5 and 2 <= V(.0009, 5, 70, .0035)[3] < 5 and V(.001, 5, 12, .0017)[3] <= 5
 d.UNI = [f"S{i}" for i in range(60)]; s, m = d.fresh(), {}; W = {x: up for x in d.UNI}; d.step(s, m, mk(40, now, **W), now); assert s["leverage"] <= 2.02 and len(s["positions"]) == 25 and len(s["ideas"]) == 180, (s["leverage"], len(s["positions"]))
 m = {f"breakout, with the market, {h} min": B(.002, 5, 70) for h in d.HOLDS}; s = d.fresh(); d.step(s, m, mk(40, now, **W), now); assert 4.8 < s["leverage"] <= 5.05, s["leverage"]
@@ -105,11 +105,13 @@ def boom(x, a): raise OSError("429")
 kp = {}; o3 = coin.merge({"C1": dict(t=[Z], c=[2.0])}, ms, Z, Z + 6000, boom, kp); assert o3 == {} and list(kp) == ["C1"]; d.CRYPTO = True; assert d.cost(5, .001) == .001; d.CRYPTO = False; assert d.cost(5, .001) == .002
 # proof before money
 d.edge = real_edge; E = lambda r, n, b: d.edge({"k": B(r, n, b)}, "k")
+one = {str(96 * 5 + i): [10, .1, 10] for i in range(40)}; assert d.edge({"k": one}, "k") == "maybe" and d.verdict({"k": one}, "k")[0] == "good" and d.verdict({"k": one}, "k")[3] == d.LEV, "one great day, however many results, is one event: only small tests, no extra leverage"
+two = {**one, "0": [5, -.001, 0], "96": [5, -.001, 0]}; assert not d.lasting({"k": two}, "k") and d.lasting({"k": {**two, "0": [5, .001, 5]}}, "k"), "most days must be good"
 assert d.edge({}, "k") == "no" and E(.002, 5, 10) == "yes" and E(.002, 5, 3) == "maybe" and E(.002, 2, 3) == "no" and E(-.001, 10, 10) == "no" and E(.0002, 20, 10) == "maybe" and E(.01, 50, 2) == "no"
 d.COST, d.UNI, d.REF, d.LEV_MAX, d.CRYPTO, d.TEAM, d.STYLES = .0005, ["AAA"], "SPY", 5.0, False, TEAM, STYLES; kk = "breakout, with the market, 20 min"
 s, m = d.fresh(), {}; d.step(s, m, at(sh, up), sh); assert len(s["ideas"]) == 7 and [w for w, a in [("steady", s), *s["team"].items()] if a["positions"]] == ["explorer"], "unknown kinds are followed, only the explorer pays"
 s = d.fresh(); d.step(s, {kk: B(.003, 5, 3)}, at(sh, up), sh); assert abs(s["positions"]["AAA"]["size"] - 2) < .01 and s["positions"]["AAA"]["kind"] == kk, "a promising kind gets a small test trade"
-s = d.fresh(); d.step(s, {kk: B(.003, 5, 8)}, at(sh, up), sh); assert s["positions"]["AAA"]["size"] > 7.9, "a kind that earned it gets real size"
+s = d.fresh(); d.step(s, {kk: B(.003, 5, 12)}, at(sh, up), sh); assert s["positions"]["AAA"]["size"] > 7.9 and s["team"]["explorer"]["positions"]["AAA"]["size"] < 2.01, "a kind that earned it gets real size"
 s = d.fresh(); d.step(s, {}, at(sh, [1.0] * 40 + [1.01]), sh); assert not s["ideas"] and not s["team"]["explorer"]["positions"], "a 1 dollar share costs more than it can win"
 # a file another program is reading must not lose a round
 real, tries = os.replace, []

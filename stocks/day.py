@@ -17,8 +17,8 @@ TEAM = {"steady": dict(style=""), "quick": dict(style=" tight stop"), "runner": 
 FIXED = ("steady", "quick", "runner", "explorer"); REVERSE = ("snap back", "gap closing", "catching up"); PLAN_TRADES = 40
 START, GOAL = 100.0, 1000.0
 COSTLY = .3  # an idea whose costs, in and out, are more than this part of its target is left alone: it can hardly win. A share of 1 dollar costs 2% per trade, more than the whole target.
-EDGE_N, EDGE_BLOCKS, EDGE = 30, 4, .0005; TEST_N, TEST_BLOCKS, TEST_SIZE = 15, 3, .02  # real size needs 30 results in 4 quarters of an hour and 0.05% left after costs; a positive start gets a small test trade
-SIZE, LEV, LEV_MAX, BROKE = .08, 2.0, 5.0, 1.0; ENOUGH, BLOCKS, KEEP = 40, 10, 400
+EDGE_N, EDGE_BLOCKS, EDGE = 30, 4, .0005; DAYS, GOOD_DAYS = 3, .6; TEST_N, TEST_BLOCKS, TEST_SIZE = 15, 3, .02  # real size needs 30 results in 4 quarters of an hour and 0.05% left after costs; a positive start gets a small test trade. Since 22 December 2026 also 3 separate days, 60% of them good: one rally fills many quarters of an hour but is one event. Replayed over 28 days of coin prices the rule without days turned 100 into 54, with days into 88: it loses less, it does not earn
+SIZE, LEV, LEV_MAX, BROKE = .08, 2.0, 5.0, 1.0; ENOUGH, BLOCKS, KEEP = 40, 10, 700
 MORE = "PLTR UBER SHOP COIN HOOD MU MRVL SMCI ARM SNOW CRWD PANW NET DDOG ABNB DASH RBLX SPOT MELI SE BABA PDD TSM ASML DELL ANET NOW INTU ADSK LRCX KLAC AMAT ON MSTR CCL DAL UAL MAR BKNG CMG LULU PINS AFRM RKLB VRT GEV CEG VST FCX NEM".split()  # lively and liquid; no company news is read for these
 UNI, REF, CRYPTO = data.OLD + data.NEW + MORE, "SPY", False
 def use_crypto():
@@ -48,12 +48,17 @@ def verdict(mem, k):
     avg = sum(b[1] for b in B) / n; A = [b[1] / b[0] for b in B]; m = sum(A) / len(A); var = sum((x - m) ** 2 for x in A) / max(1, len(A) - 1); low = m - 2 * (var / len(A)) ** .5; lev = LEV
     if n < ENOUGH or len(B) < BLOCKS: s = "trying"
     elif avg <= 0 or m <= 0: s = "stopped"
-    elif low <= 0: s = "good"
+    elif low <= 0 or not lasting(mem, k): s = "good"
     else: s, lev = "proven", max(LEV, min(LEV_MAX, .5 * low / max(var, 1e-7)))
     return s, 100 * avg, n, lev
+def lasting(mem, k):
+    """Did it work on at least three separate days, and on most of them?"""
+    D = {}
+    for b, v in mem.get(k, {}).items(): d = D.setdefault(int(b) // 96, [0, 0.0]); d[0] += v[0]; d[1] += v[1]
+    return len(D) >= DAYS and sum(v[1] > 0 for v in D.values()) >= GOOD_DAYS * len(D)
 def edge(mem, k):
     """"yes": this kind of trade has earned real size. "maybe": a positive start, small test trades. "no": unknown or losing; every idea is followed anyway, so learning costs nothing."""
-    B = list(mem.get(k, {}).values()); n = sum(b[0] for b in B); low = sum(b[1] for b in B) / (n + ENOUGH); return "yes" if n >= EDGE_N and len(B) >= EDGE_BLOCKS and low > EDGE else "maybe" if n >= TEST_N and len(B) >= TEST_BLOCKS and low > 0 else "no"
+    B = list(mem.get(k, {}).values()); n = sum(b[0] for b in B); low = sum(b[1] for b in B) / (n + ENOUGH); return "yes" if n >= EDGE_N and len(B) >= EDGE_BLOCKS and low > EDGE and lasting(mem, k) else "maybe" if n >= TEST_N and len(B) >= TEST_BLOCKS and low > 0 else "no"
 def leave(p, px, now, end):
     g = p["side"] * (px / p["entry"] - 1); return "stop" if g <= -p.get("stop", .006) else "target" if g >= p.get("target", .012) else "time is up" if now - p["opened"] >= p["hold"] * 60 else "market closes soon" if now >= end - 600 else None
 def cost(px, own=None): return own or COST if CRYPTO else max(COST, .01 / px)  # a cheap stock costs at least a cent each way
@@ -131,7 +136,7 @@ def trade(a, who, new, P, px, now, end, log, halt):
         elif C: key = lambda c: (c[0][0] == "proven", c[1], -c[2]); c = max(C, key=key); want.append((key(c), c))
     gross = sum(p["size"] for p in a["positions"].values())
     for _, c in sorted(want, key=lambda b: b[0], reverse=not explore) if not halt else []:
-        (state, _, _, lev), o = c[0], c[4]; test = c[6] == "maybe" and not explore
+        (state, _, _, lev), o = c[0], c[4]; test = explore or c[6] == "maybe"  # the explorer only tries: every idea is followed anyway, so bigger tries teach nothing extra
         if explore: state, lev = "trying", LEV
         elif state == "trying": lev = min(lev0, LEV_MAX)
         elif a["behind"] and state == "proven": lev = min(LEV_MAX, 2 * lev)  # behind the plan: dare more, but only where the results are clearly above zero

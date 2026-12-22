@@ -19,11 +19,11 @@ A small research lab for crypto perpetual-futures **paper trading** on [Hyperliq
 | Piece | File | What it does |
 |---|---|---|
 | Patient account | `patient_account.py` | The engine's signals, but it waits for a better price and only trades with Bitcoin's 50-day trend. |
-| Sprint account | `sprint_account.py` | The same with far more risk, up to 10x leverage, in a 14-day race. It is built to show how often that goes broke. |
+| Sprint account | `sprint_account.py` | The same with far more risk, up to 10x leverage, in a 14-day race. One trade per direction, because several coins shorted together are one bet. It is built to show how often that goes broke. |
 | Fast account | `fast_account.py` | The engine's entries with exits that read the chart. |
 | Slow Bitcoin accounts | `btc50_account.py`, `btc50s_account.py` | Hold Bitcoin only above its 50-day average. |
 | Learning loop | `learn_loop.py` | Once a day, tests at most one stricter rule on unseen candles before the engine may use it. |
-| Day trader | `stocks/day.py` | Many short paper trades with leverage on 140 US stocks, or on 40 coins with `--crypto`. Eight traders share one memory and the weakest gets replaced. Every idea is followed on paper for free; real (pretend) money goes only to kinds of trades that were still positive after costs, and only the explorer tries unknown ones. |
+| Day trader | `stocks/day.py` | Many short paper trades with leverage on 140 US stocks, or on 40 coins with `--crypto`. Eight traders share one memory and the weakest gets replaced. Every idea is followed on paper for free; real (pretend) money goes only to kinds of trades that were still positive after costs on at least three separate days (before that: tiny test trades), and only the explorer tries unknown ones. |
 | Slow stock trader | `stocks/engine.py` | Daily plan for shares, no leverage. |
 | Ideas, news and charts | `stocks/skills.py`, `news.py`, `charts.py`, `coach.py`, `brain.py` | Optional: a local model on `127.0.0.1:8080` judges headlines and reads charts. |
 | Watchdog | `watch.py` | Reads every account, changes nothing, and reports numbers that can't be right. |
