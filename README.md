@@ -25,7 +25,7 @@ A small research lab for crypto perpetual-futures **paper trading** on [Hyperliq
 | Learning loop | `learn_loop.py` | Once a day, tests at most one stricter rule on unseen candles before the engine may use it. |
 | Day trader | `stocks/day.py` | Many short paper trades with leverage on 140 US stocks, or on 40 coins with `--crypto`. Eight traders share one memory and the weakest gets replaced. Every idea is followed on paper for free; real (pretend) money goes only to kinds of trades that were still positive after costs on at least three separate days (before that: tiny test trades), and only the explorer tries unknown ones. |
 | Slow stock trader | `stocks/engine.py` | Daily plan for shares, no leverage. |
-| Ideas, news and charts | `stocks/skills.py`, `news.py`, `charts.py`, `coach.py`, `brain.py` | Optional: a local model on `127.0.0.1:8080` judges headlines and reads charts. |
+| Ideas, news and charts | `stocks/skills.py`, `news.py`, `charts.py`, `coach.py`, `brain.py` | Optional: a local model on `localhost:8080` judges headlines and reads charts. |
 | Watchdog | `watch.py` | Reads every account, changes nothing, and reports numbers that can't be right. |
 
 None of these has shown that it makes money. Put a file called `STOP` in `stocks/` to pause new trades there. `charts.py` also needs `pillow`.
@@ -43,7 +43,7 @@ python paper_engine.py --report     # account summary
 
 # 2. run it on a schedule (every 5 minutes) with cron / Windows Task Scheduler. Example wrapper for the Hermes agent scheduler: examples/
 
-# 3. the dashboard (http://127.0.0.1:8765)
+# 3. the dashboard (http://localhost:8765)
 python dashboard/server.py          # or: powershell -File dashboard/start_dashboard.ps1
 
 # 4. backtest the live rules on the last 50 days of the 20 most liquid perps (takes ~1 minute)
@@ -82,8 +82,8 @@ Every evaluation (including every "no") is logged with a reason code and the num
 
 ## Dashboard notes
 
-- Binds to `127.0.0.1` by default and has **no login**. Do not expose it to the internet.
-- `PANEL_REMOTE=1` also accepts connections from the **Tailscale range (100.64.0.0/10) only**, strictly **read-only** (control buttons hidden, `POST` refused). You still need a firewall rule allowing that range on the port.
+- Only this computer (`localhost`) can open it by default, and it has **no login**. Do not expose it to the internet.
+- `PANEL_REMOTE=1` also accepts connections from the **Tailscale network only**, strictly **read-only** (control buttons hidden, `POST` refused). You still need a firewall rule allowing your Tailscale devices on the port.
 - The "Qwen / model health" panel reads a local Ollama and Hermes agent if you have them and **degrades gracefully if you don't**; the trading sections work on their own.
 - Control buttons: *force scan* and *emergency close* act on this project's paper accounts only. *Pause/resume* control the Hermes scheduler job and do nothing useful without Hermes.
 
